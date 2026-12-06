@@ -1,0 +1,120 @@
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">D</div>
+      <div>
+        <h1>Dreamland Virtual Office</h1>
+        <p>Dreamland Studios Hollywood · built on the Operations City blueprint</p>
+      </div>
+    </div>
+    <span class="badge-sim" title="Bot activity on this page is a simulation generated from a seeded schedule. It does not reflect the bots' real work unless wired in through window.officeAPI.">Simulated activity</span>
+    <div class="spacer"></div>
+    <div class="clock" aria-live="off">
+      <div>
+        <div class="time" id="clockTime">--:--</div>
+        <div class="date" id="clockDate">Pacific Time</div>
+      </div>
+      <span class="pill live" id="modePill">Live</span>
+    </div>
+    <div class="seg" role="group" aria-label="Time controls">
+      <button type="button" data-speed="pause" aria-pressed="false" title="Pause">⏸ Pause</button>
+      <button type="button" data-speed="live" aria-pressed="true" title="Real time (Pacific)">● Live</button>
+      <button type="button" data-speed="4" aria-pressed="false" title="Preview at 4× speed">4×</button>
+      <button type="button" data-speed="60" aria-pressed="false" title="Preview at 60× speed">60×</button>
+    </div>
+    <button type="button" class="btn mail" id="btnMail" aria-label="Executive HQ mailbox">✉ Mailbox <span class="mbadge" id="mailBadge" hidden>0</span></button>
+    <button type="button" class="btn" id="btnOrg">Org chart</button>
+    <button type="button" class="btn" id="btnAddDept">＋ Department</button>
+    <button type="button" class="btn gold" id="btnHire">＋ Hire a bot</button>
+    <div class="menu">
+      <button type="button" class="btn ghost" id="btnData" aria-haspopup="true" aria-expanded="false">Data ▾</button>
+      <div class="menu-list" id="dataMenu" role="menu">
+        <button type="button" role="menuitem" data-act="export">Export JSON</button>
+        <button type="button" role="menuitem" data-act="import">Import JSON</button>
+        <button type="button" role="menuitem" data-act="bubbles">Speech bubbles: <span id="bubbleMode">Smart</span></button>
+        <button type="button" role="menuitem" data-act="api">Connect real data (officeAPI)</button>
+        <button type="button" role="menuitem" data-act="reset">Reset to default</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="strip" id="strip" aria-label="Department utilization"></nav>
+
+  <main class="main">
+    <section class="floor-wrap" id="floorWrap" aria-label="Office floor plan">
+      <div class="floor-tools">
+        <div class="seg" role="group" aria-label="Zoom">
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" id="zoomFit" aria-label="Fit to width">Fit</button>
+          <button type="button" id="zoomIn" aria-label="Zoom in">＋</button>
+        </div>
+      </div>
+      <div class="sizer" id="sizer"><div class="floor" id="floor"></div></div>
+    </section>
+
+    <aside class="side" aria-label="Activity feed">
+      <div class="side-h">
+        <h2>Activity feed <span class="badge-sim" style="font-weight:500">Simulated</span></h2>
+        <p id="feedSub">Last 12 hours, Pacific Time. Generated from each bot's seeded schedule, so every device shows the same history.</p>
+        <div class="chips" role="group" aria-label="Filter feed">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="work" aria-pressed="false">Work</button>
+          <button type="button" class="chip" data-filter="handoff" aria-pressed="false">Handoffs</button>
+          <button type="button" class="chip" data-filter="meeting" aria-pressed="false">Meetings</button>
+          <button type="button" class="chip" data-filter="break" aria-pressed="false">Breaks</button>
+        </div>
+      </div>
+      <div id="away"></div>
+      <div class="feed" id="feed" aria-live="polite" aria-relevant="additions"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+  <div class="dh"><div id="drawerHead"></div><button type="button" class="x" id="drawerClose" aria-label="Close panel">✕</button></div>
+  <div class="db" id="drawerBody"></div>
+</section>
+<section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="mbox">
+    <div class="dh"><h2 id="modalTitle">Form</h2><button type="button" class="x" id="modalClose" aria-label="Close dialog">✕</button></div>
+    <div class="mbody" id="modalBody"></div>
+    <div class="mfoot" id="modalFoot"></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="overlay mailview" id="mailview" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+  <div class="oh">
+    <button type="button" class="btn mail-back" id="mailBack">← Back</button>
+    <h2 id="mailTitle">Executive HQ Mailbox</h2>
+    <span class="note hide-sm">Only real reports, GitHub issues, and items you or a bot submit appear here.</span>
+    <span id="mailSync" class="mail-sync"></span>
+    <button type="button" class="x" id="mailClose" aria-label="Close mailbox" style="margin-left:auto">✕</button>
+  </div>
+  <div id="mailAway"></div>
+  <div class="mail-grid" id="mailGrid">
+    <nav class="mail-folders" id="mailFolders" aria-label="Mailbox folders"></nav>
+    <section class="mail-list" aria-label="Message list">
+      <div class="mail-tools">
+        <input type="search" id="mailSearch" placeholder="Search mail…" aria-label="Search mail">
+        <select id="mailDept" aria-label="Filter by department"><option value="">All departments</option></select>
+        <button type="button" class="btn" id="mailSelectToggle" aria-pressed="false">Select</button>
+      </div>
+      <div class="mail-bulk" id="mailBulk" hidden></div>
+      <div class="mail-items" id="mailItems"></div>
+    </section>
+    <article class="mail-read" id="mailRead" aria-label="Reading pane"><p class="empty">Select a message.</p></article>
+  </div>
+</section>
+
+<section class="overlay" id="orgview" role="dialog" aria-modal="true" aria-labelledby="orgTitle">
+  <div class="oh">
+    <h2 id="orgTitle">Org chart <span class="badge-sim" style="font-weight:500">Simulated</span></h2>
+    <span class="note">Built from each bot's reportsTo line. Click a person to open their profile.</span>
+    <button type="button" class="x" id="orgClose" aria-label="Close org chart" style="margin-left:auto">✕</button>
+  </div>
+  <div class="org-wrap" id="orgWrap"></div>
+</section>
+
