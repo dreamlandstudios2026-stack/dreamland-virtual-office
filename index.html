@@ -1792,6 +1792,14 @@ function refreshDrawer(full){
     const key='bot|'+b.id+'|'+(st?st.type+st.a.task:'')+'|'+Math.floor(t/60000);
     const needProfile=full||drawer.key!==key;
     if(!needProfile){if(typeof renderBotChat==='function')renderBotChat(b,t,false);return;}
+    if(typeof harvestChatDraft==='function') harvestChatDraft();
+    const chatMount=$('#botChat');
+    const chatTa=chatMount&&chatMount.querySelector('#botChatNote');
+    const chatHadFocus=!!(chatTa&&document.activeElement===chatTa);
+    const chatSel=chatHadFocus?[chatTa.selectionStart,chatTa.selectionEnd]:null;
+    const keepChat=!!(chatTa&&(chatHadFocus||chatTa.value||(typeof chatUI!=='undefined'&&chatUI.draft)));
+    const keptChat=keepChat?chatMount:null;
+    if(keptChat) keptChat.remove();
     drawer.key=key;
     const d=IX.dept.get(b.department),up=b.reportsTo&&IX.byId.get(b.reportsTo),reports=cfg.bots.filter(x=>x.reportsTo===b.id);
     const leads=cfg.departments.filter(x=>x.headBotId===b.id);
@@ -1814,7 +1822,12 @@ function refreshDrawer(full){
       ${b.human?'':`<div class="sec">Recent activity (simulated)</div><ul class="mini">${evs.map(e=>`<li><time>${fmtTime.format(new Date(e.t))}</time>${e.bot===b.id?'':`<b>${esc(IX.byId.get(e.bot).name)}</b> `}${esc(e.text)}</li>`).join('')||'<li>No activity in the last 6 hours.</li>'}</ul>`}
       ${typeof commandDrawerBot==='function'?commandDrawerBot(b,t):''}
       <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button type="button" class="btn" data-edit-bot="${esc(b.id)}">Edit bot</button><button type="button" class="btn danger" data-remove-bot="${esc(b.id)}">Remove</button></div>`;
-    if(typeof renderBotChat==='function') renderBotChat(b,t,true);
+    if(keptChat){
+      const slot=$('#botChat'); if(slot) slot.replaceWith(keptChat);
+      const ta=keptChat.querySelector('#botChatNote');
+      if(chatHadFocus&&ta){ta.focus(); if(chatSel) try{ta.setSelectionRange(chatSel[0],chatSel[1]);}catch(err){}}
+    }
+    if(typeof renderBotChat==='function') renderBotChat(b,t,!keptChat);
   } else if(drawer.kind==='dept'){
     const d=IX.dept.get(drawer.id);if(!d){closeDrawer();return;}
     const mem=cfg.bots.filter(b=>b.department===d.id);const c=deptCounts(d);
@@ -2489,7 +2502,7 @@ function issueUrlFor(e,opts){
   const subject=e.action==='direct'?'Direct chat':String(e.re||'(no subject)').slice(0,160);
   const titleBit=e.action==='direct'?directionSnippet(e.text):subject;
   const title='[To: '+who+'] '+word+': '+titleBit;
-  let msg=String(e.text||''), cut=false;
+  let msg=String(e.text||''), original=msg, cut=false, cutChars=0;
   const build=()=>{
     const payload={to_id:bot.id,teammate_id:bot.teammateId,action:e.action,message:msg,re_subject:subject,re_message_id:e.reId,sent_at:new Date(e.at).toISOString()};
     if(e.priority) payload.priority=e.priority;
@@ -2503,8 +2516,12 @@ function issueUrlFor(e,opts){
   };
   let r=build();
   while(r.url.length>MAX_ISSUE_URL&&msg.length>0){cut=true;msg=msg.slice(0,Math.max(0,msg.length-Math.max(60,Math.ceil((r.url.length-MAX_ISSUE_URL)/2))));r=build();}
-  if(cut){msg=msg.replace(/\s+$/,'')+' … [truncated]';r=build();}
-  r.truncated=cut;
+  if(cut){msg=msg.replace(/\s+$/,'');cutChars=original.length-msg.length;msg=msg+' … [truncated]';r=build();}
+  r.truncated=cut; r.cutChars=cutChars;
+  return r;
+}
+function warnTruncated(r){
+  if(r&&r.truncated) toast('Message too long for one issue, the last '+(r.cutChars||0)+' characters were cut');
   return r;
 }
 function openUrl(url){
@@ -2710,6 +2727,7 @@ function paintMail(){
   paintReading(t,model);
 }
 function paintReading(t,model){
+  harvestMailDraft();
   const pane=$('#mailRead');
   model=model||mailModel(t);
   const m=[...model.list,...Object.values(model.kids).flat()].find(x=>x.id===mailUI.id)||findMsg(mailUI.id);
@@ -2779,6 +2797,11 @@ function paintReading(t,model){
   const canReal=can&&isRealSendable(m);
   const csig=[m.id,mailUI.mode,can,canReal,target?target.id:''].join('|');
   const comp=$('#rdComposer');
+  harvestMailDraft();
+  const prevMailTa=$('#mailNote');
+  const keepMailFocus=!!(prevMailTa&&document.activeElement===prevMailTa);
+  const mailSel=keepMailFocus?[prevMailTa.selectionStart,prevMailTa.selectionEnd]:null;
+  const keepMailComposer=!!(prevMailTa&&(keepMailFocus||prevMailTa.value||mailUI.draft));
   if(comp._sig!==csig){
     comp._sig=csig;
     const modeName={reply:'Reply',approve:'Approve',deny:'Deny',changes:'Request changes'}[mailUI.mode]||'Reply';
@@ -2800,6 +2823,8 @@ function paintReading(t,model){
         <div class="send-row"><select id="mailAssign" aria-label="Assign to bot"><option value="">Choose a bot…</option>${botsOpt}</select>
         <button type="button" class="abtn" data-mail-act="assign">Assign / forward</button></div></div>
     </div>`;
+    const newTa=$('#mailNote');
+    if(keepMailFocus&&newTa){newTa.focus(); if(mailSel) try{newTa.setSelectionRange(mailSel[0],mailSel[1]);}catch(err){}}
   }
 }
 
@@ -2824,7 +2849,8 @@ function doAct(act){
 }
 function submitComposer(real){
   const m=findMsg(mailUI.id); if(!m) return;
-  const ta=$('#mailNote'), text=(ta?ta.value:'').trim(), mode=mailUI.mode||'reply';
+  harvestMailDraft();
+  const ta=$('#mailNote'), text=liveComposerText('#mailNote', mailUI.draft).trim(), mode=mailUI.mode||'reply';
   if(mode==='reply'&&!text){toast('Write a reply first');if(ta)ta.focus();return;}
   if(real&&!isRealSendable(m)){toast(realSendError(m));return;}
   const e=addEntry(m,mode,text,{quiet:true});
@@ -2832,7 +2858,8 @@ function submitComposer(real){
   if(real){
     try{r=sendEntry(e);}catch(err){persistMail();toast(err.message);mailUI.draft='';mailUI.mode='reply';$('#rdComposer')._sig='';paintMail();return;}
   } else persistMail();
-  if(real&&!r) toast('No real teammate is linked to this bot. Saved here only.');
+  if(r&&r.truncated) warnTruncated(r);
+  else if(real&&!r) toast('No real teammate is linked to this bot. Saved here only.');
   else if(r) toast('GitHub opened in a new tab. Press “Submit new issue” there to send it.');
   mailUI.draft='';mailUI.mode='reply';$('#rdComposer')._sig='';
   paintMail();
@@ -2926,6 +2953,14 @@ const DIR_CHIPS=[
   {id:'handoff',label:'Hand this off to: ',text:'Hand this off to: '}
 ];
 const chatUI={draft:'',priority:'normal',botId:'',edit:false};
+function harvestChatDraft(){const ta=$('#botChatNote'); if(ta) chatUI.draft=ta.value; return chatUI.draft;}
+function harvestMailDraft(){const ta=$('#mailNote'); if(ta) mailUI.draft=ta.value; return mailUI.draft;}
+function liveComposerText(id, fallback){const ta=$(id); return ta?ta.value:(fallback||'');}
+function syncComposerDraft(e){
+  const t=e&&e.target; if(!t||!t.id) return;
+  if(t.id==='botChatNote') chatUI.draft=t.value;
+  if(t.id==='mailNote') mailUI.draft=t.value;
+}
 function grokBotHref(b){
   if(b.chatUrl&&isChatLink(b.chatUrl)) return b.chatUrl;
   if(b.teammateId) return 'grokbot://app/v1/agent?id='+encodeURIComponent(b.teammateId);
@@ -3023,8 +3058,11 @@ function chatItemHTML(it){
 function renderBotChat(b,t,full){
   const root=$('#botChat'); if(!root||!b) return;
   t=t||simNow();
+  harvestChatDraft();
   if(chatUI.botId!==b.id){chatUI.botId=b.id;chatUI.draft='';chatUI.priority='normal';chatUI.edit=false;}
-  if(full||!root.querySelector('.bot-chat')){
+  const existingTa=$('#botChatNote');
+  const keepComposer=!!(existingTa&&(document.activeElement===existingTa||existingTa.value||chatUI.draft));
+  if((full||!root.querySelector('.bot-chat'))&&!keepComposer){
     const can=!(!b.human&&b.teammateId);
     const canCompose=!b.human&&!!b.teammateId;
     const href=grokBotHref(b);
@@ -3063,7 +3101,7 @@ function renderBotChat(b,t,full){
     };
     syncChatPriButtons();
   } else {
-    const ta=$('#botChatNote'); if(ta&&document.activeElement!==ta) ta.value=chatUI.draft;
+    // Live textarea is the source of truth — never overwrite it from a stale draft.
     syncChatPriButtons();
   }
   const th=$('#botChatThread');
@@ -3089,22 +3127,24 @@ function openBotChat(id,opener){
 }
 function submitDirect(real){
   const b=IX.byId.get(drawer.id); if(!b) return;
-  const text=(($('#botChatNote')||{}).value||chatUI.draft||'').trim();
+  harvestChatDraft();
+  const text=liveComposerText('#botChatNote', chatUI.draft).trim();
   if(!text){toast('Write a direction first');return;}
   const msg=findMsg('chat|'+b.id);
   const e=addEntry(msg,'direct',text,{quiet:true});
   e.priority=chatUI.priority||'normal';
-  if(real){const r=sendEntry(e);toast(r?'GitHub opened in a new tab. Press “Submit new issue” there to send it.':'No real teammate is linked to this bot.');}
+  let r=null;
+  if(real){r=sendEntry(e); if(r&&r.truncated) warnTruncated(r); else toast(r?'GitHub opened in a new tab. Press “Submit new issue” there to send it.':'No real teammate is linked to this bot.');}
   else persistMail();
   chatUI.draft='';
   if($('#botChatNote')) $('#botChatNote').value='';
   renderBotChat(b,simNow(),false);
-  toast(real?'Direction sent — awaiting relay.':'Saved here only. The simulated bot will acknowledge it.');
+  if(!(r&&r.truncated)) toast(real?'Direction sent — awaiting relay.':'Saved here only. The simulated bot will acknowledge it.');
 }
 
 
 /* ---------- API ---------- */
-function apiResult(e){const r=issueUrlFor(e,{quiet:true});return {entryId:e.id,delivery:e.delivery,sendable:!!r,issueUrl:r?r.url:null,title:r?r.title:null,truncated:r?r.truncated:false};}
+function apiResult(e){const r=issueUrlFor(e,{quiet:true});return {entryId:e.id,delivery:e.delivery,sendable:!!r,issueUrl:r?r.url:null,title:r?r.title:null,truncated:r?r.truncated:false,cutChars:r&&r.cutChars||0};}
 if(window.officeAPI){
   officeAPI.report=function(spec,opts){
     const from=(spec&&spec.from), type=String((spec&&spec.type)||'report').toLowerCase();
@@ -3154,7 +3194,7 @@ if(window.officeAPI){
     const pri=String((opts.priority||'normal')).toLowerCase();
     e.priority=pri==='urgent'?'urgent':'normal';
     persistMail();
-    if(opts.open) sendEntry(e);
+    if(opts.open){const sent=sendEntry(e); if(sent&&sent.truncated) warnTruncated(sent);}
     paintOpenChat();
     const r=apiResult(e); r.priority=e.priority; return r;
   };
@@ -3214,7 +3254,8 @@ document.addEventListener('change',e=>{
   else if(t.id==='mailAssign'){mailUI.assignTo=t.value;}
   else if(t.matches&&t.matches('[data-issue-for]')){const en=findEntry(t.getAttribute('data-issue-for'));if(en){en.issue=String(t.value||'').replace(/[^0-9]/g,'');persistMail();setTimeout(paintMail,0);toast(en.issue?'Linked to issue #'+en.issue+'. Real replies that name it will thread here.':'Issue link cleared');}}
 });
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='mailNote')mailUI.draft=e.target.value;if(e.target&&e.target.id==='botChatNote')chatUI.draft=e.target.value;});
+['input','change','compositionend','compositionupdate'].forEach(ev=>document.addEventListener(ev,syncComposerDraft));
+document.addEventListener('blur',syncComposerDraft,true);
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
   if($('#mailview').classList.contains('open')){e.stopPropagation();closeMail();e.preventDefault();}
