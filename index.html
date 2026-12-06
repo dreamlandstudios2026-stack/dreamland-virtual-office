@@ -650,7 +650,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9,
+  version: 9.3,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -797,6 +797,24 @@ const CONFIG = {
       catchphrase:'Paper first, profits later. Watching the candles.',
       tasks:['Watching the candles on the paper account','Reviewing paper-trade fills','Checking the daily loss limit','Journaling today\u2019s paper trades'],
       deliverables:['the paper-trading journal','a daily P&L recap (paper)'] },
+
+    { id:'traderscout', teammateId:'6e6760de-d032-4c97-a144-75d1e0ca370e', name:'Trader Scout', employeeNo:'', role:'Trader Scout (Finds & Verifies US-Stock Traders)', department:'ventures', reportsTo:'jamel', chatUrl:'',
+      bio:'Finds and verifies US-stock traders. Does not place trades.',
+      look:{ skinTone:'#C4966A', hairStyle:'fade', hairColor:'#1A140F', hairExtras:['swoop'], outfit:'overshirt', top:'#2C4A3E', inner:'#E8E4D8', tie:'', pants:'#2A2D33', shoes:'#17171C', accent:'#C4783A', glasses:'wire', headset:'one-ear', rolledSleeves:true, monitors:2, screen:'chart' },
+      props:[{type:'magnifier',label:'Magnifier resting on a printed track record'},{type:'folders',label:'Stack of verification folders'},{type:'clipboard',label:'Clipboard with a checklist'}],
+      personality:'precise', gestures:['leans in to compare two pages','taps the clipboard','pushes up the glasses','nods when a record checks out'],
+      catchphrase:'Verify first. Then decide.',
+      tasks:['Verifying a trader\'s track record','Checking a US-stock trader\'s public record','Comparing a candidate\'s stated results to public sources','Writing a verification note for Jamel'],
+      deliverables:['a verification note on a trader candidate','a public-record checklist','a shortlist of verified traders'] },
+
+    { id:'strategylab', teammateId:'7ea45570-c8a4-4242-8cbc-424a6c82154c', name:'Strategy Lab', employeeNo:'', role:'Strategy Lab (Research, Models & Paper Portfolio)', department:'ventures', reportsTo:'jamel', chatUrl:'',
+      bio:'Research desk for models, the paper portfolio, and gated proposals to Day Trader Bot.',
+      look:{ skinTone:'#B88862', hairStyle:'undercut', hairColor:'#1C1612', hairExtras:[], outfit:'cardigan', top:'#3D4A63', inner:'#F3EFE6', tie:'', pants:'#2C3038', shoes:'#17171C', accent:'#4C8DFF', glasses:'round', headset:'', pencil:true, monitors:2, screen:'bars3' },
+      props:[{type:'blueprint',label:'Model diagram on a rolled blueprint'},{type:'book',label:'Research notebook'},{type:'sticky-notes',label:'Sticky notes of model assumptions'}],
+      personality:'focused', gestures:['steeples the fingers over a printout','taps a model assumption on a sticky note','tilts the head at a chart','pushes up the glasses'],
+      catchphrase:'Test it on paper before it leaves this desk.',
+      tasks:['Backtesting a model on paper','Updating the paper portfolio notes','Drafting a gated proposal for Day Trader Bot','Researching a model assumption'],
+      deliverables:['a paper backtest write-up','an updated paper-portfolio note','a gated proposal for Day Trader Bot'] },
 
     { id:'pageorg', teammateId:'6a236da3-5c48-46e8-84b4-a5a90481a596', name:'Page Organizer', employeeNo:'018', role:'Web & Digital Platforms Lead', department:'marketing', reportsTo:'pubdir', chatUrl:'',
       look:{ skinTone:'#D3A27C', hairStyle:'top-knot', hairColor:'#1D1715', hairExtras:['streak'], streakColor:'#8B7CF6', outfit:'hoodie', top:'#B9AEF5', inner:'#B9AEF5', tie:'', pants:'#17171C', shoes:'#F6C6DA', accent:'#8B7CF6', glasses:'', headset:'', monitors:1, screen:'layout' },
@@ -1244,6 +1262,11 @@ function migrate(c){
   }
   if((c.version||0)<9){
     c.version=9;
+  }
+  if((c.version||0)<9.3){
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
+    c.version=9.3;
   }
   return c;
 }
