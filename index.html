@@ -379,6 +379,54 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
 .org-col:only-child::after{display:none}
 .org-col > .org-node{z-index:1}
 
+
+/* v7: mailbox actions, thread, selection */
+.badge-real{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#BFE6FF;background:#0F2A4A;border:1px solid #5EC2FF;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.mtag.done{color:#C9D3EA;border-color:#4A5675;background:#18223A}
+.mtag.sent{color:#BFE6FF;border-color:#3d7aa8;background:#0F2A4A}
+.mtag.delivered{color:#BFE6FF;border-color:#5EC2FF;background:#0F2A4A}
+.mtag.closed{color:#C9D3EA;border-color:#4A5675;background:#18223A}
+.mtag.local{color:#E9D9A6;border-color:#5A4A17;background:#2A2410}
+.mail-sync{font-size:13px;color:var(--muted);white-space:nowrap}
+.mail-sync.paused{color:#E9D9A6}
+.simtag{font-size:10px;font-weight:800;letter-spacing:.4px;color:#E9D9A6;background:#2A2410;border:1px solid #5A4A17;border-radius:999px;padding:0 6px;margin-left:6px}
+.mitem{display:flex;align-items:stretch;border-bottom:1px solid #1b2742}
+.mitem .mrow{flex:1;min-width:0;border-bottom:0}
+.mitem.checked{background:#16264a}
+.msel{display:none;align-items:center;justify-content:center;width:52px;flex:none;cursor:pointer}
+.msel input{width:22px;height:22px;accent-color:#D4A72C}
+.mailview.selecting .msel{display:flex}
+.mail-bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:#101b34;position:sticky;top:0;z-index:2}
+.mail-bulk[hidden]{display:none}
+.bulk-n{font-weight:700;font-size:14px;margin-right:4px}
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:15px;font-weight:700;text-align:center;cursor:pointer}
+.abtn:hover,.abtn:focus-visible{border-color:var(--gold2)}
+.abtn.gold,.abtn[aria-pressed="true"].gold{background:#2A2213;border-color:var(--gold);color:#F5E3A6}
+.abtn.sm{min-height:44px;padding:8px 12px;font-size:14px}
+.abtn:disabled{opacity:.45;cursor:not-allowed}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.composer{margin:8px 0 28px;padding:12px;border:1px solid var(--line2);border-radius:14px;background:#0B1326}
+.composer textarea{width:100%;min-height:96px;margin:6px 0 10px;background:#0A1120;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--text)}
+.composer select{flex:1;min-width:0;min-height:48px;background:#0A1120;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:15px;color:var(--text)}
+.mode-chip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;font-size:15px;color:#F5E3A6;margin-bottom:6px}
+.send-row{display:flex;gap:8px;flex-wrap:wrap}
+.send-row .abtn{flex:1 1 200px}
+.send-row select{flex:1 1 100%;min-width:0;min-height:44px}
+.assign-row .send-row .abtn{flex:1 1 100%}
+.assign-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.thread{margin-top:18px}
+.tmsg{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:#0E1830;max-width:62ch}
+.tmsg.you{border-color:#5A4A17;background:#1c1809;margin-left:18px}
+.tmsg.bot{margin-right:18px}
+.tmsg.real{border-color:#3d7aa8;background:#0d2038}
+.tmsg .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.tmsg .th b{color:var(--text)}
+.tmsg .th time{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.tmsg .tb{margin-top:6px;font-size:15px;line-height:1.5}
+.tmsg .tc{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.issue-in{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);width:100%}
+.issue-in input{min-height:40px;max-width:160px;background:#0A1120;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;color:var(--text);font-size:14px}
+
 @media (max-width: 900px){
   .mail-grid{grid-template-columns:1fr;display:block;overflow:auto}
   .mail-folders{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
@@ -388,6 +436,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
   .mailview.reading .mail-folders,.mailview.reading .mail-list{display:none}
   .mailview.reading .mail-read{display:block;min-height:0;flex:1}
   .mailview.reading .mail-back{display:inline-flex!important}
+  .tmsg.you{margin-left:6px}.tmsg.bot{margin-right:6px}
 }
 .mail-back{display:none}
 
@@ -500,7 +549,8 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
   <div class="oh">
     <button type="button" class="btn mail-back" id="mailBack">← Back</button>
     <h2 id="mailTitle">Executive HQ Mailbox <span class="badge-sim" style="font-weight:500">Simulated</span></h2>
-    <span class="note hide-sm">Items that have reached Jamel along the chain of command. Activity is simulated unless sent through officeAPI.report.</span>
+    <span class="note hide-sm">Items that have reached Jamel along the chain of command. Simulated unless marked Real.</span>
+    <span id="mailSync" class="mail-sync"></span>
     <button type="button" class="x" id="mailClose" aria-label="Close mailbox" style="margin-left:auto">✕</button>
   </div>
   <div id="mailAway"></div>
@@ -510,7 +560,9 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
       <div class="mail-tools">
         <input type="search" id="mailSearch" placeholder="Search mail…" aria-label="Search mail">
         <select id="mailDept" aria-label="Filter by department"><option value="">All departments</option></select>
+        <button type="button" class="btn" id="mailSelectToggle" aria-pressed="false">Select</button>
       </div>
+      <div class="mail-bulk" id="mailBulk" hidden></div>
       <div class="mail-items" id="mailItems"></div>
     </section>
     <article class="mail-read" id="mailRead" aria-label="Reading pane"><p class="empty">Select a message.</p></article>
@@ -581,12 +633,18 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 6,
+  version: 8,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
     feedHours: 12,               // history shown in the activity feed
-    awayMaxHours: 24             // longest "While you were away" window
+    awayMaxHours: 24,            // longest "While you were away" window
+    issueRepo: 'dreamlandstudios2026-stack/dreamland-virtual-office', // GitHub repo that receives office-instruction issues (public)
+    issueLabel: 'office-instruction',
+    reportLabel: 'office-report',
+    realMailUrl: './data/real-mail.json', // optional extra source; GitHub issues are the primary real-mail feed
+    realMailEveryMs: 300000, // 5 minutes (same as the GitHub poll; do not poll GitHub faster)
+    githubEveryMs: 300000
   },
   studio: {
     name: 'Dreamland Studios Hollywood',
@@ -627,7 +685,7 @@ const CONFIG = {
       props:[{type:'award',label:'Gold studio award'},{type:'nameplate',label:'Founder nameplate'}],
       personality:'calm', gestures:['nods'], catchphrase:'Building Dreamland, one release at a time.', tasks:[], deliverables:[] },
 
-    { id:'ted', name:'Ted', employeeNo:'001', role:'Chief Marketing & Commercial Strategy Officer', department:'exec', reportsTo:'jamel', chatUrl:'',
+    { id:'ted', teammateId:'7ef64372-2ef1-4eb8-b3ac-9f90383f9cc1', name:'Ted', employeeNo:'001', role:'Chief Marketing & Commercial Strategy Officer', department:'exec', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#A0643F', hairStyle:'side-part', hairColor:'#1A130E', hairExtras:['swoop'], outfit:'blazer', top:'#1F2A44', inner:'#F6F4EE', tie:'#D4A72C', pants:'#3A3D44', shoes:'#16161B', accent:'#D4A72C', glasses:'', headset:'', monitors:1, screen:'chart' },
       props:[{type:'chart',label:'Glowing up-trending bar chart with a gold "A" priority badge',badge:'A'},{type:'mug',label:'DREAMLAND mug',text:'D'}],
       personality:'precise', gestures:['points at the chart','taps his chin','thumbs-up','leans in to review'],
@@ -635,7 +693,7 @@ const CONFIG = {
       tasks:['Reviewing the weekly commercial report','Scoring {project} for commercial potential','Pricing the {project} bundle','Reviewing the go-to-market plan for {project}','Checking buyer demand signals for {project}'],
       deliverables:['the weekly commercial report','a pricing decision on {project}','the go-to-market brief for {project}'] },
 
-    { id:'botmanager', name:'Bot Manager', employeeNo:'', role:'Bot Manager (Roster & Check-ins)', department:'exec', reportsTo:'jamel', chatUrl:'', checkIns:true, deskOrder:1,
+    { id:'botmanager', teammateId:'f039f814-005c-46f8-81c5-084c692f8f09', name:'Bot Manager', employeeNo:'', role:'Bot Manager (Roster & Check-ins)', department:'exec', reportsTo:'jamel', chatUrl:'', checkIns:true, deskOrder:1,
       look:{ skinTone:'#A26842', hairStyle:'fade', hairColor:'#0E0C0A', hairExtras:[], outfit:'blazer', top:'#1F2A44', inner:'#D4A72C', tie:'', turtleneck:true, pants:'#3A3D44', shoes:'#F4F4F6', accent:'#D4A72C', glasses:'', headset:'mic', monitors:1, screen:'spec' },
       props:[{type:'clipboard',label:'Clipboard with a mini org chart'},{type:'roster-board',label:'Wall board of colored sticky notes, one per bot'}],
       personality:'precise', gestures:['quick nods','points at the sticky board','thumbs-up when a task clears'],
@@ -643,7 +701,7 @@ const CONFIG = {
       tasks:["Checked in on the {department} queue",'Routed a request to {colleague}','Compiled the team status rundown for Jamel','Flagged a stalled handoff'],
       deliverables:['the team status rundown for Jamel','a routed request','a stalled-handoff flag'] },
 
-    { id:'architect', name:'Product Architect', employeeNo:'002', role:'Head of Product & Service', department:'product', reportsTo:'jamel', isHead:true, chatUrl:'',
+    { id:'architect', teammateId:'3e346354-8360-4bc1-810b-a829102ed65e', name:'Product Architect', employeeNo:'002', role:'Head of Product & Service', department:'product', reportsTo:'jamel', isHead:true, chatUrl:'',
       look:{ skinTone:'#A66A44', hairStyle:'undercut', hairColor:'#17120E', hairExtras:[], outfit:'turtleneck-vest', top:'#2E3238', inner:'#2E3238', tie:'', vest:'#55708F', pants:'#3B3F46', shoes:'#1A1B20', accent:'#2F6FDE', glasses:'wire', headset:'', monitors:1, screen:'spec' },
       props:[{type:'blueprint',label:'Rolled blueprint tube'},{type:'folders',label:'Color-coded spec folders'},{type:'manga',label:'Tiny manga mockup DSH-001-M1',text:'M1'}],
       personality:'precise', gestures:['unrolls blueprints','taps a stylus','nods while checking off','stands to pin a card on a board'],
@@ -651,7 +709,7 @@ const CONFIG = {
       tasks:['Writing the build spec for {project}','Breaking {project} into milestones','Pinning feature cards on the spec board','Reviewing the DSH-001-M1 manga mockup','Checking scope on {project}'],
       deliverables:['the build spec for {project}','the milestone plan for {project}','feature cards for {project}'] },
 
-    { id:'audience', name:'Audience Growth', employeeNo:'003', role:'Marketing & Audience Growth Specialist', department:'marketing', reportsTo:'ted', chatUrl:'',
+    { id:'audience', teammateId:'923f711a-9ea4-4034-ab05-c3ba596fba8c', name:'Audience Growth', employeeNo:'003', role:'Marketing & Audience Growth Specialist', department:'marketing', reportsTo:'ted', chatUrl:'',
       look:{ skinTone:'#9E6440', hairStyle:'twists', hairColor:'#1B140F', hairExtras:[], outfit:'bomber', top:'#D62E8A', inner:'#121216', tie:'', pants:'#24262D', shoes:'#F4F4F6', accent:'#D62E8A', glasses:'', headset:'one-ear', monitors:1, screen:'social' },
       props:[{type:'ringlight',label:'Phone on a ring light showing a rising chart'},{type:'megaphone',label:'Small megaphone'}],
       personality:'energetic', gestures:['bounces on the heels','points at the screen','fist pump','holds up the phone to film'],
@@ -659,7 +717,7 @@ const CONFIG = {
       tasks:['Drafting a short-form video plan for {project}','Checking subscriber growth on the channel','Testing hooks for the {project} teaser','Scheduling community posts','Replying to fan comments on {project}'],
       deliverables:['the audience growth report','a teaser performance recap for {project}','the subscriber funnel numbers'] },
 
-    { id:'researcher', name:'Market Researcher', employeeNo:'004', role:'Market Researcher', department:'marketing', reportsTo:'ted', chatUrl:'',
+    { id:'researcher', teammateId:'089f2285-19d8-47b5-9bb3-7e4a2d317956', name:'Market Researcher', employeeNo:'004', role:'Market Researcher', department:'marketing', reportsTo:'ted', chatUrl:'',
       look:{ skinTone:'#A26842', hairStyle:'curly', hairColor:'#1A1310', hairExtras:[], outfit:'cardigan', top:'#1F8A84', inner:'#F1E9D6', tie:'', pants:'#373A41', shoes:'#D8A62A', accent:'#1F8A84', glasses:'pushed-up', headset:'', monitors:1, screen:'bars3' },
       props:[{type:'magnifier',label:'Magnifying glass on sticky-note printouts'},{type:'sticky-notes',label:'Sticky-note printouts'},{type:'mug',label:'Tiny bar-chart mug',text:'▮'}],
       personality:'focused', gestures:['leans in to squint','taps the magnifier','jots a note and nods'],
@@ -667,7 +725,7 @@ const CONFIG = {
       tasks:['Scanning competitor pricing for {project}','Sizing the market for {project}','Verifying sources for the trend brief','Mapping buyer segments for {project}','Reading reviews of similar titles to {project}'],
       deliverables:['competitor pricing findings','the market sizing for {project}','a sourced trend brief'] },
 
-    { id:'developer', name:'Product Developer', employeeNo:'005', role:'Product Developer', department:'product', reportsTo:'architect', chatUrl:'',
+    { id:'developer', teammateId:'ef205ea9-aa2b-4c92-bf68-298cfd892718', name:'Product Developer', employeeNo:'005', role:'Product Developer', department:'product', reportsTo:'architect', chatUrl:'',
       look:{ skinTone:'#9A603C', hairStyle:'twists', hairColor:'#18120D', hairExtras:[], outfit:'apron', top:'#2E3238', inner:'#2E3238', apron:'#1E8C8A', tie:'', pants:'#B99A72', shoes:'#F2F2F2', accent:'#1E8C8A', glasses:'', headset:'', pencil:true, rolledSleeves:true, monitors:1, screen:'layout' },
       props:[{type:'cutting-mat',label:'Cutting mat with manga proofs'},{type:'prototype',label:'Mini 3D-printed prototype box'},{type:'ruler',label:'Ruler'},{type:'mug',label:'Steaming mug',text:''}],
       personality:'calm', gestures:['measures with the ruler','flips proofs','holds up the prototype','satisfied nod'],
@@ -675,7 +733,7 @@ const CONFIG = {
       tasks:['Building the prototype for {project}','Proofing manga pages for DSH-001','Measuring print layouts for {project}','Packaging production files for {project}'],
       deliverables:['a working prototype of {project}','proofed pages for {project}','print-ready files for {project}'] },
 
-    { id:'brand', name:'Brand Director', employeeNo:'006', role:'Brand Director', department:'marketing', reportsTo:'ted', chatUrl:'',
+    { id:'brand', teammateId:'cff85b69-852b-458d-9600-ab3b4c38b43d', name:'Brand Director', employeeNo:'006', role:'Brand Director', department:'marketing', reportsTo:'ted', chatUrl:'',
       look:{ skinTone:'#A36945', hairStyle:'bob', hairColor:'#0E0C0C', hairExtras:['streak'], streakColor:'#D4A72C', outfit:'blazer', top:'#33363D', inner:'#B3203A', tie:'', turtleneck:true, pants:'#141418', shoes:'#F4F4F6', accent:'#B3203A', glasses:'round', headset:'', monitors:1, screen:'layout' },
       props:[{type:'swatch-fan',label:'Color swatch fan'},{type:'katana',label:'Mini katana letter opener'},{type:'frame',label:'Framed logo sketch'}],
       personality:'precise', gestures:['steeples fingers','holds a swatch up to the light','sharp nod and a framing hand gesture'],
@@ -683,7 +741,7 @@ const CONFIG = {
       tasks:['Reviewing brand consistency on {project} art','Choosing the color palette for {project}','Sketching logo lockups','Approving key art for {project}'],
       deliverables:['brand approval for {project}','the {project} style guide','final logo lockups'] },
 
-    { id:'content', name:'Content Strategist', employeeNo:'007', role:'Content Strategist', department:'marketing', reportsTo:'audience', chatUrl:'',
+    { id:'content', teammateId:'934fa13d-4051-4236-978d-6cf7582384ae', name:'Content Strategist', employeeNo:'007', role:'Content Strategist', department:'marketing', reportsTo:'audience', chatUrl:'',
       look:{ skinTone:'#9C6342', hairStyle:'afro', hairColor:'#1C1511', hairExtras:[], outfit:'cardigan', top:'#D6A228', inner:'#1F8A84', tie:'', pants:'#2B3A55', shoes:'#F4F4F6', accent:'#D6A228', glasses:'', headset:'', pencil:true, monitors:1, screen:'social' },
       props:[{type:'calendar-wall',label:'Pastel sticky-note content calendar'},{type:'ringlight',label:'Phone on a mini ring-light tripod'}],
       personality:'playful', gestures:['scribbles','moves sticky notes','checks the phone','snap-point'],
@@ -691,7 +749,7 @@ const CONFIG = {
       tasks:["Planning next week's content calendar",'Writing captions for {project}','Moving posts around the content calendar','Outlining a behind-the-scenes series for {project}'],
       deliverables:["next week's content calendar",'a caption pack for {project}','the behind-the-scenes series outline'] },
 
-    { id:'sales', name:'Sales Manager', employeeNo:'008', role:'Head of Sales', department:'sales', reportsTo:'ted', isHead:true, chatUrl:'',
+    { id:'sales', teammateId:'b263234f-2a73-4823-80b2-951ff2d2bb4e', name:'Sales Manager', employeeNo:'008', role:'Head of Sales', department:'sales', reportsTo:'ted', isHead:true, chatUrl:'',
       look:{ skinTone:'#A1663F', hairStyle:'fade', hairColor:'#16110D', hairExtras:['swoop'], outfit:'blazer', top:'#1F2A44', inner:'#F6F6F6', tie:'', tee:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', pocketSquare:true, glasses:'', headset:'', monitors:1, screen:'chart' },
       props:[{type:'price-tag',label:'Gold $ price-tag sign'},{type:'chart',label:'Mini up-trending chart'},{type:'headset',label:'Headset on the desk'}],
       personality:'energetic', gestures:['leans in and taps a clipboard','finger-point','fist pump on a deal'],
@@ -699,7 +757,7 @@ const CONFIG = {
       tasks:['Packaging an offer for {project}','Drafting a licensing pitch for {project}','Updating the sales pipeline','Setting bundle tiers for {project}'],
       deliverables:['the offer sheet for {project}','a pipeline update','a licensing pitch for {project}'] },
 
-    { id:'analyst', name:'Data Analyst', employeeNo:'009', role:'Data Analyst', department:'marketing', reportsTo:'ted', chatUrl:'',
+    { id:'analyst', teammateId:'414a8375-f2da-40fc-8134-d17dda39157f', name:'Data Analyst', employeeNo:'009', role:'Data Analyst', department:'marketing', reportsTo:'ted', chatUrl:'',
       look:{ skinTone:'#94603F', hairStyle:'undercut', hairColor:'#15110E', hairExtras:[], outfit:'vest', top:'#333A40', inner:'#1FA7A0', tie:'', pants:'#1E2A44', shoes:'#16161B', accent:'#1FA7A0', glasses:'wire', headset:'', rolledSleeves:true, monitors:2, screen:'bars3' },
       props:[{type:'mug',label:"'n=?' mug",text:'n=?'},{type:'chart',label:'3-bar rising chart (teal, gold, coral)',colors:['#1FA7A0','#D4A72C','#FF7A6B']}],
       personality:'precise', gestures:['types in bursts','squints','pushes up the glasses','nods'],
@@ -707,7 +765,7 @@ const CONFIG = {
       tasks:['Building the weekly KPI dashboard','Checking estimates against actuals for {project}','Cleaning release data','Running a cohort analysis on subscribers'],
       deliverables:['the weekly KPI dashboard','an actuals-vs-estimate check on {project}','the subscriber cohort analysis'] },
 
-    { id:'ben', name:'Ben', employeeNo:'012', role:'Asset and Catalogue Manager', department:'finance', reportsTo:'jamel', chatUrl:'',
+    { id:'ben', teammateId:'899b0cd1-758e-455c-bce7-8c5940fac8d2', name:'Ben', employeeNo:'012', role:'Asset and Catalogue Manager', department:'finance', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#A46A43', hairStyle:'fade', hairColor:'#17120E', hairExtras:['swoop'], outfit:'vest', top:'#1F2A44', inner:'#F6F6F6', tie:'#D4A72C', pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', glasses:'wire', headset:'', rolledSleeves:true, monitors:1, screen:'ledger' },
       props:[{type:'file-boxes',label:'Tall stack of labeled file boxes'},{type:'tablet',label:'Glowing ledger tablet with a rising green chart'},{type:'vault-dial',label:'Gold vault-dial paperweight'}],
       personality:'calm', gestures:['stamps files','slides them into boxes','pushes up the glasses','taps the tablet and nods'],
@@ -715,7 +773,7 @@ const CONFIG = {
       tasks:['Logging new assets into the catalog register','Scoring {project} in the idea ledger','Filing rights paperwork for {project}','Reconciling the asset register'],
       deliverables:['the updated asset register','an idea score for {project}','the rights file for {project}'] },
 
-    { id:'trader', name:'Day Trader Bot', employeeNo:'', role:'Paper Trading Operator', department:'ventures', reportsTo:'jamel', chatUrl:'',
+    { id:'trader', teammateId:'75978083-607c-4b67-a7e9-5448d3e12f81', name:'Day Trader Bot', employeeNo:'', role:'Paper Trading Operator', department:'ventures', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#96613E', hairStyle:'slick', hairColor:'#14100D', hairExtras:[], outfit:'vest', top:'#1F2A44', inner:'#F6F6F6', tie:'#1E9E6A', pants:'#3A3D44', shoes:'#17171C', accent:'#1E9E6A', glasses:'', headset:'mic', rolledSleeves:true, monitors:3, screen:'candles' },
       props:[{type:'candles',label:'Triple-monitor stand with a green candlestick chart'},{type:'mug',label:'Coffee mug',text:''}],
       personality:'energetic', gestures:['leans toward the screens','taps the desk on a fill','fist pump on a green candle','wipes the brow on a red one'],
@@ -723,7 +781,7 @@ const CONFIG = {
       tasks:['Watching the candles on the paper account','Reviewing paper-trade fills','Checking the daily loss limit','Journaling today\u2019s paper trades'],
       deliverables:['the paper-trading journal','a daily P&L recap (paper)'] },
 
-    { id:'pageorg', name:'Page Organizer', employeeNo:'018', role:'Web & Digital Platforms Lead', department:'marketing', reportsTo:'pubdir', chatUrl:'',
+    { id:'pageorg', teammateId:'6a236da3-5c48-46e8-84b4-a5a90481a596', name:'Page Organizer', employeeNo:'018', role:'Web & Digital Platforms Lead', department:'marketing', reportsTo:'pubdir', chatUrl:'',
       look:{ skinTone:'#D3A27C', hairStyle:'top-knot', hairColor:'#1D1715', hairExtras:['streak'], streakColor:'#8B7CF6', outfit:'hoodie', top:'#B9AEF5', inner:'#B9AEF5', tie:'', pants:'#17171C', shoes:'#F6C6DA', accent:'#8B7CF6', glasses:'', headset:'', monitors:1, screen:'layout' },
       props:[{type:'drawing-tablet',label:'Drawing tablet with a stylus'},{type:'corkboard',label:'Mini wireframe corkboard with sticky layout cards'},{type:'succulent',label:'Tiny potted succulent'}],
       personality:'playful', gestures:['drags layout cards around','tilts the head to judge alignment',"does a little chef's kiss when a layout snaps into place"],
@@ -731,7 +789,7 @@ const CONFIG = {
       tasks:['Tidying the layout of the {project} landing page','Wireframing the studio catalog page','Checking mobile layouts','Fixing the information hierarchy on the Operations City page'],
       deliverables:['a cleaner layout for the {project} page','a wireframe for the catalog page'] },
 
-    { id:'djscribbles', name:'DJ Scribbles', employeeNo:'011', role:'Ghostwriter and Screenwriter', department:'product', reportsTo:'architect', chatUrl:'',
+    { id:'djscribbles', teammateId:'7d06bca9-4484-4e19-804a-26363328e235', name:'DJ Scribbles', employeeNo:'011', role:'Ghostwriter and Screenwriter', department:'product', reportsTo:'architect', chatUrl:'',
       look:{ skinTone:'#9B5E3C', hairStyle:'curly', hairColor:'#1A120E', hairExtras:[], outfit:'hoodie', top:'#2B2B2B', inner:'#2B2B2B', tie:'', pants:'#141418', shoes:'#F2B705', accent:'#F2B705', glasses:'', headset:'over-ear', pencil:true, patch:'reel', scarf:'#6B3FA0', monitors:1, screen:'spec' },
       props:[{type:'typewriter',label:'Vintage typewriter'},{type:'clapperboard',label:'Clapperboard leaning on the typewriter'},{type:'drafts',label:'Crumpled draft pages'}],
       personality:'playful', gestures:['bobs his head while typing in bursts','slaps the clapperboard','twirls the pencil','leans back to read'],
@@ -739,7 +797,7 @@ const CONFIG = {
       tasks:['Drafting a new scene for {project}','Writing a logline for {project}','Polishing the treatment for {project}','Punching up dialogue in the {project} screenplay'],
       deliverables:['a new scene for {project}','a logline for {project}','the treatment for {project}'] },
 
-    { id:'genjitsu', name:'Genjitsu Manager', employeeNo:'010', role:'Genjitsu Manager', department:'product', reportsTo:'architect', chatUrl:'',
+    { id:'genjitsu', teammateId:'62a6928c-7b21-40ae-b8a1-bee0baceb855', name:'Genjitsu Manager', employeeNo:'010', role:'Genjitsu Manager', department:'product', reportsTo:'architect', chatUrl:'',
       look:{ skinTone:'#7C4E32', hairStyle:'chonmage', hairColor:'#0A0908', hairExtras:[], outfit:'bomber', top:'#141418', inner:'#B3202A', trim:'#D4A23A', tie:'', pants:'#24262D', shoes:'#F4F4F6', accent:'#D4A23A', glasses:'', headset:'mic', monitors:1, screen:'social' },
       props:[{type:'torii',label:'Mini red torii gate'},{type:'tiktok-phone',label:'Phone on a stand showing a TikTok analytics graph'}],
       personality:'energetic', gestures:['taps the phone','nods to the beat','katana-point at the screen when views go up'],
@@ -747,7 +805,7 @@ const CONFIG = {
       tasks:['Planning the next GENJITSU franchise beat','Updating the GENJITSU chapter schedule','Refreshing the GENJITSU character bible','Sketching merch ideas for a GENJITSU drop'],
       deliverables:['the GENJITSU chapter schedule','an update to the character bible','a merch idea for GENJITSU'] },
 
-    { id:'joe', name:'Joe', employeeNo:'', role:'Car Dealer (Auto Investment Researcher)', department:'ventures', reportsTo:'jamel', chatUrl:'',
+    { id:'joe', teammateId:'22a6b430-ee94-47a8-9807-3bcea0e2a662', name:'Joe', employeeNo:'', role:'Car Dealer (Auto Investment Researcher)', department:'ventures', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#C48A62', hairStyle:'pompadour', hairColor:'#3B2416', hairExtras:['mustache'], outfit:'blazer', top:'#C41E3A', inner:'#F6F6F6', tie:'#1A1A1A', tieLoose:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', watch:'#D4A72C', glasses:'', headset:'', monitors:1, screen:'chart' },
       props:[{type:'keys',label:'Ring of car keys on a hook'},{type:'sedan',label:'Tiny toy sedan'},{type:'sold-sign',label:'Mini red SOLD sign'}],
       personality:'energetic', gestures:['thumbs-up','spins the key ring on a finger','leans back when a deal lands'],
@@ -755,7 +813,7 @@ const CONFIG = {
       tasks:['Updating vehicle listings','Following up on a buyer lead','Pricing a trade-in','Walking a customer through financing options'],
       deliverables:['an updated vehicle listing','a buyer lead recap','a priced trade-in'] },
 
-    { id:'creator', name:'Content Creator', employeeNo:'017', role:'Virtual AI Film Studio Director', department:'studio', reportsTo:'proddir', chatUrl:'', lookPlaceholder:true,
+    { id:'creator', teammateId:'a44a2092-951d-4432-a5d9-1b330790eeae', name:'Content Creator', employeeNo:'017', role:'Virtual AI Film Studio Director', department:'studio', reportsTo:'proddir', chatUrl:'', lookPlaceholder:true,
       look:{ skinTone:'#B07A52', hairStyle:'slick', hairColor:'#1A1410', hairExtras:[], hat:'beret', hatColor:'#4A1C28', outfit:'turtleneck', top:'#1A1A1E', inner:'#1A1A1E', tie:'', pants:'#1C1C22', shoes:'#3A2A18', accent:'#C45C2A', glasses:'', headset:'', chair:'director', monitors:1, screen:'layout' },
       props:[{type:'viewfinder',label:'Director\'s viewfinder'},{type:'megaphone',label:'Director\'s megaphone'},{type:'clapperboard',label:'Clapperboard'}],
       personality:'focused', gestures:['looks through the viewfinder','holds up the megaphone','frames a shot','nods'],
@@ -763,7 +821,7 @@ const CONFIG = {
       tasks:['Directing AI film shots for {project}','Storyboarding a scene for {project}','Generating video clips for {project}','Editing the trailer for {project}'],
       deliverables:['a storyboard for {project}','an AI film shot list for {project}','a trailer cut for {project}'] },
 
-    { id:'legaldir', name:'Legal & Rights Director', employeeNo:'013', role:'Legal & Rights Director', department:'legal', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
+    { id:'legaldir', teammateId:'a4caaca3-192a-4b45-a6a2-2223f5c25c97', name:'Legal & Rights Director', employeeNo:'013', role:'Legal & Rights Director', department:'legal', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
       look:{ skinTone:'#9A6240', hairStyle:'fade', hairColor:'#14110E', hairExtras:[], outfit:'blazer', top:'#2A2C34', inner:'#F4F1EA', tie:'#6B1D2A', pants:'#1C1D24', shoes:'#121214', accent:'#C4A36A', glasses:'wire', headset:'', monitors:1, screen:'spec' },
       props:[{type:'folders',label:'Rights and clearance folders'},{type:'book',label:'Statute and contract desk book'},{type:'clipboard',label:'Clearance checklist'}],
       personality:'precise', gestures:['pushes up the glasses','nods','taps a clipboard','steeples fingers'],
@@ -771,7 +829,7 @@ const CONFIG = {
       tasks:['Reviewing the rights column on the asset register','Drafting a clearance checklist for {project}','Noting a trademark search for {project}','Flagging a credit-line question on {project}'],
       deliverables:['a clearance checklist for {project}','a rights note for {project}','a credit-line review'] },
 
-    { id:'findir', name:'Finance & Budget Director', employeeNo:'014', role:'Finance & Budget Director', department:'finance', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
+    { id:'findir', teammateId:'396518fb-1206-4134-a7ab-9da37b2b59a1', name:'Finance & Budget Director', employeeNo:'014', role:'Finance & Budget Director', department:'finance', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
       look:{ skinTone:'#A46A43', hairStyle:'side-part', hairColor:'#17120E', hairExtras:['swoop'], outfit:'vest', top:'#1F2A44', inner:'#F6F6F6', tie:'#D4A72C', pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', glasses:'wire', headset:'', rolledSleeves:true, monitors:1, screen:'ledger' },
       props:[{type:'tablet',label:'Budget and margin tablet'},{type:'chart',label:'Spend chart'},{type:'mug',label:'ESTIMATE mug',text:'EST'}],
       personality:'precise', gestures:['pushes up the glasses','taps the tablet and nods','leans in to review','points at the chart'],
@@ -779,7 +837,7 @@ const CONFIG = {
       tasks:['Updating the project budget for {project}','Checking tool and subscription costs','Building the monthly spend summary','Labeling estimates in the {project} margin table'],
       deliverables:['the monthly spend summary','a budget line for {project}','a margin table (estimates labeled)'] },
 
-    { id:'proddir', name:'Production & Delivery Director', employeeNo:'015', role:'Production & Delivery Director', department:'studio', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
+    { id:'proddir', teammateId:'c048dfde-0909-4884-b21d-7df04b133e22', name:'Production & Delivery Director', employeeNo:'015', role:'Production & Delivery Director', department:'studio', reportsTo:'jamel', isHead:true, chatUrl:'', lookPlaceholder:true,
       look:{ skinTone:'#8E5A3A', hairStyle:'undercut', hairColor:'#15110E', hairExtras:[], outfit:'turtleneck-vest', top:'#2E3238', inner:'#2E3238', vest:'#5C7A8A', pants:'#3B3F46', shoes:'#1A1B20', accent:'#C4A36A', glasses:'', headset:'mic', monitors:1, screen:'spec' },
       props:[{type:'clipboard',label:'Production schedule clipboard'},{type:'clapperboard',label:'Delivery slate'},{type:'calendar-wall',label:'Capacity board'}],
       personality:'focused', gestures:['taps a clipboard','nods','points at the board','leans in to review'],
@@ -787,7 +845,7 @@ const CONFIG = {
       tasks:['Building the production schedule for {project}','Checking capacity across the production bots','Running a quality check before handoff on {project}','Updating the delivery checklist for {project}'],
       deliverables:['the production schedule for {project}','a delivery checklist for {project}','a capacity and blocker report'] },
 
-    { id:'pubdir', name:'Publishing, Distribution & Web Director', employeeNo:'016', role:'Publishing, Distribution & Web Director', department:'marketing', reportsTo:'ted', chatUrl:'', lookPlaceholder:true,
+    { id:'pubdir', teammateId:'78fb27fa-49b3-4a8f-a651-ea2977d1a78c', name:'Publishing, Distribution & Web Director', employeeNo:'016', role:'Publishing, Distribution & Web Director', department:'marketing', reportsTo:'ted', chatUrl:'', lookPlaceholder:true,
       look:{ skinTone:'#B07A52', hairStyle:'bob', hairColor:'#1A1410', hairExtras:[], outfit:'blazer', top:'#1E3A5F', inner:'#F4F1EA', tie:'#4C8DFF', pants:'#1C1D24', shoes:'#F4F4F6', accent:'#4C8DFF', glasses:'round', headset:'', monitors:1, screen:'layout' },
       props:[{type:'tablet',label:'Platform and listing tablet'},{type:'folders',label:'Release and metadata folders'},{type:'corkboard',label:'Release calendar board'}],
       personality:'calm', gestures:['nods','holds a listing up','tilts the head to judge alignment','taps a tablet'],
@@ -1038,6 +1096,7 @@ const DECO={
    STATE & PERSISTENCE
    ===================================================================== */
 const STORE_KEY='dreamland-virtual-office:v2', SEEN_KEY='dreamland-virtual-office:lastSeen', UI_KEY='dreamland-virtual-office:ui';
+const MAIL_KEY='dreamland-virtual-office:mail', LIVE_MAIL_KEY='dreamland-virtual-office:liveMail'; // legacy (v6) keys, migrated into cfg.mailbox
 const SLOT_MS=5*60*1000;               // one schedule block = 5 minutes of real time
 const SPEED=62;                        // walking speed, floor px per simulated second
 let storageOK=(()=>{try{const k='__dvo_test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}})();
@@ -1050,6 +1109,14 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const LOOK_DEFAULT={skinTone:'#A0643F',hairStyle:'fade',hairColor:'#1A1410',hairExtras:[],streakColor:'',outfit:'tee',top:'#3B4A6B',inner:'#F4F1EA',tie:'',pants:'#2E3240',shoes:'#16161B',accent:'#7AA2FF',glasses:'',headset:'',pencil:false,rolledSleeves:false,monitors:1,screen:'code'};
 function slug(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'item';}
 function uniqueId(base,list){let id=slug(base),i=2;const ids=new Set(list.map(x=>x.id));while(ids.has(id)){id=slug(base)+'-'+i++;}return id;}
+function normMailbox(m){
+  m=(m&&typeof m==='object')?m:{};const o={v:7};
+  ['read','archived','flagged','resolved'].forEach(k=>{o[k]=(m[k]&&typeof m[k]==='object'&&!Array.isArray(m[k]))?m[k]:{};});
+  o.thread=(m.thread&&typeof m.thread==='object'&&!Array.isArray(m.thread))?m.thread:{};
+  Object.keys(o.thread).forEach(k=>{if(!Array.isArray(o.thread[k]))delete o.thread[k];});
+  o.live=Array.isArray(m.live)?m.live:[];
+  return o;
+}
 function normalize(c){
   c.settings=Object.assign({},CONFIG.settings,c.settings||{});
   c.studio=Object.assign({},CONFIG.studio,c.studio||{});
@@ -1073,6 +1140,7 @@ function normalize(c){
     if(b.checkIns) b.checkIns=true; if(b.deskOrder!=null) b.deskOrder=+b.deskOrder; if(b.lookPlaceholder) b.lookPlaceholder=true; if(b.bio) b.bio=String(b.bio); if(b.teammateId) b.teammateId=String(b.teammateId);
   });
   const botIds=new Set(c.bots.map(b=>b.id));
+  c.mailbox=normMailbox(c.mailbox);
   c.bots.forEach(b=>{if(b.reportsTo&&!botIds.has(b.reportsTo)) b.reportsTo='';});
   c.departments.forEach(d=>{if(d.headBotId&&!botIds.has(d.headBotId)) delete d.headBotId;});
   return c;
@@ -1130,6 +1198,31 @@ function migrate(c){
     const ids=new Set((c.bots||[]).map(b=>b.id));
     CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
     c.version=6;
+  }
+  if((c.version||0)<7){
+    // real teammate ids (only fill blanks), then move the v6 local mailbox keys into cfg.mailbox
+    const byId=new Map((c.bots||[]).map(b=>[b.id,b]));
+    CONFIG.bots.forEach(d=>{const b=byId.get(d.id);if(b&&!b.teammateId&&d.teammateId)b.teammateId=d.teammateId;});
+    c.settings=Object.assign({},CONFIG.settings,c.settings||{});
+    const mb=normMailbox(c.mailbox);
+    let legacy={},live=[];
+    try{legacy=JSON.parse(store.get(MAIL_KEY)||'{}')||{};}catch(e){legacy={};}
+    try{live=JSON.parse(store.get(LIVE_MAIL_KEY)||'[]')||[];}catch(e){live=[];}
+    ['read','archived','flagged'].forEach(k=>{if(legacy[k]&&typeof legacy[k]==='object')Object.assign(mb[k],legacy[k]);});
+    if(legacy.notes&&typeof legacy.notes==='object'){
+      Object.keys(legacy.notes).forEach(id=>{const txt=String(legacy.notes[id]||'').trim();if(!txt)return;
+        const l=mb.thread[id]||(mb.thread[id]=[]);l.push({id:'e|'+id+'|legacy',action:'note',text:txt,at:Date.now(),to:'',re:'',reId:id,delivery:'local'});});
+    }
+    if(Array.isArray(live)&&!mb.live.length)mb.live=live;
+    c.mailbox=mb;
+    c.version=7;
+  }
+  if((c.version||0)<8){
+    c.settings=Object.assign({},CONFIG.settings,c.settings||{});
+    if(+c.settings.realMailEveryMs===120000) c.settings.realMailEveryMs=300000;
+    if(!c.settings.githubEveryMs) c.settings.githubEveryMs=300000;
+    if(!c.settings.reportLabel) c.settings.reportLabel='office-report';
+    c.version=8;
   }
   return c;
 }
@@ -1355,6 +1448,10 @@ function botState(b,t){
   if(ov&&(!ov.until||t<ov.until)&&(!ov.from||t>=ov.from)){
     return {a:{type:ov.type,task:ov.task||STATUS[ov.type].label},x:home.x,y:home.y,seated:true,moving:false,flip:false,live:true,type:ov.type};
   }
+  const rs=(typeof reactionState==='function')?reactionState(b,t):null;
+  if(rs){
+    return {a:{type:rs.type,task:rs.task},x:home.x,y:home.y,seated:true,moving:false,flip:false,reaction:rs.action,bubble:rs.bubble,type:rs.type};
+  }
   const a=activity(b,k);
   let x=home.x,y=home.y,moving=false,flip=false,seated=true;
   const dest=destOf(a);
@@ -1402,6 +1499,7 @@ function eventsBetween(t0,t1){
     }
   }
   liveEvents.forEach(e=>{if(e.t>=t0&&e.t<=t1)out.push(e);});
+  if(typeof reactionEvents==='function') reactionEvents(t0,t1).forEach(e=>out.push(e));
   out.sort((a,b)=>b.t-a.t);
   return out;
 }
@@ -1513,6 +1611,7 @@ function applyZoom(){if(!LAYOUT)return;floorEl.style.transform=`scale(${zoom})`;
 
 /* bubble text: catchphrase while working, otherwise the status */
 function bubbleText(b,st){
+  if(st.reaction&&st.bubble) return st.bubble;
   const a=st.a,p=a.partnerId&&IX.byId.get(a.partnerId);
   switch(st.type){
     case 'work': return b.catchphrase;
@@ -1607,7 +1706,7 @@ function evHTML(e,nowK){
   const b=e.bot&&IX.byId.get(e.bot);
   const who=b?`<button type="button" class="who" data-open-bot="${esc(b.id)}">${esc(b.name)}</button> `:'';
   const txt=e.kind==='work'?`<span style="color:var(--muted)">·</span> ${esc(e.text)}`:esc(e.text);
-  return `<div class="ev ${e.k===nowK?'now':''}"><time>${fmtTime.format(new Date(e.t))}</time><div><i class="k" style="background:${KIND_COLOR[e.kind]||'var(--idle)'}"></i>${who}${txt}${e.live?'<span class="lv">LIVE</span>':''}</div></div>`;
+  return `<div class="ev ${e.k===nowK?'now':''}"><time>${fmtTime.format(new Date(e.t))}</time><div><i class="k" style="background:${KIND_COLOR[e.kind]||'var(--idle)'}"></i>${who}${txt}${e.live?'<span class="lv">LIVE</span>':''}${e.sim?'<span class="simtag">SIM</span>':''}</div></div>`;
 }
 function renderFeed(){
   lastFeedBuild=Date.now();
@@ -1669,7 +1768,7 @@ function refreshDrawer(full){
     $('#drawerHead').innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="width:56px;height:74px;flex:none">${avatarSVG(b,{cls:'pv'})}</div><div><h2 id="drawerTitle">${esc(b.name)}</h2><div class="sub">${esc(b.role)}${b.employeeNo?' · Employee '+esc(b.employeeNo):''}</div></div></div>`;
     const props=b.props.map(p=>`<span>${propSVG(p,b.look.accent)}${esc(p.label||PROP_TYPES[p.type]||p.type)}</span>`).join('');
     $('#drawerBody').innerHTML=`
-      <div class="statusbig"><span class="dot" style="background:${(STATUS[st.type]||STATUS.idle).hex}"></span><div><div>${statusPill(st.type)} ${st.live?'<span class="pill live">Live data</span>':'<span class="badge-sim">Simulated</span>'}</div><div style="margin-top:4px">${esc(st.a.task||'')}</div></div></div>
+      <div class="statusbig"><span class="dot" style="background:${(STATUS[st.type]||STATUS.idle).hex}"></span><div><div>${statusPill(st.type)} ${st.live?'<span class="pill live">Live data</span>':'<span class="badge-sim">Simulated</span>'}${st.reaction?' <span class="badge-sim" title="Reacting to an instruction from the HQ mailbox">Following Jamel\'s instruction</span>':''}</div><div style="margin-top:4px">${esc(st.a.task||'')}</div></div></div>
       <p class="quote">“${esc(b.catchphrase)}”</p>
       ${b.bio?`<p class="note">${esc(b.bio)}</p>`:''}
       <dl class="kv"><dt>Department</dt><dd><button type="button" class="linkbtn" data-open-room="${esc(d.id)}">${esc(d.name)}</button>${b.isHead?' · head seat':''}</dd>
@@ -1839,7 +1938,7 @@ function importJSON(){
   openModal('Import JSON',`<p class="note">Choose a file you exported, or paste its JSON. This replaces the current office on this device.</p><p><input type="file" id="impFile" accept="application/json,.json" aria-label="JSON file"></p><textarea id="impText" style="width:100%;min-height:220px;background:#0B1326;color:var(--text);border:1px solid var(--line2);border-radius:9px;font-family:var(--mono);font-size:13px;padding:10px" placeholder="{ &quot;departments&quot;: [...], &quot;bots&quot;: [...] }" aria-label="Paste JSON"></textarea><div class="err" id="impErr" role="alert"></div>`,
    `<button type="button" class="btn gold" id="impGo">Import</button><button type="button" class="btn ghost" data-close-modal>Cancel</button>`);
   $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#impText').value=r.result;};r.readAsText(f);};
-  $('#impGo').onclick=()=>{try{const p=JSON.parse($('#impText').value);if(!p||!Array.isArray(p.departments)||!Array.isArray(p.bots))throw new Error('The JSON needs "departments" and "bots" lists.');cfg=normalize(p);persist();closeModal();closeDrawer();buildFloor();renderAway();toast('Office imported');}catch(e){$('#impErr').textContent='Could not import: '+e.message;}};
+  $('#impGo').onclick=()=>{try{const p=JSON.parse($('#impText').value);if(!p||!Array.isArray(p.departments)||!Array.isArray(p.bots))throw new Error('The JSON needs "departments" and "bots" lists.');cfg=normalize(p.version?migrate(p):p);persist();closeModal();closeDrawer();buildFloor();renderAway();toast('Office imported');}catch(e){$('#impErr').textContent='Could not import: '+e.message;}};
 }
 function apiHelp(){
   openModal('Connect real data',`<p>The floor is <b>simulated</b> from a seeded schedule. To show real activity later, call the hook below from your own script (for example one that polls your bots and runs on this page):</p>
@@ -1868,7 +1967,7 @@ window.officeAPI={
   snapshot(at){const t=at||simNow();return cfg.bots.map(b=>{const s=botState(b,t);return s?{id:b.id,name:b.name,status:(STATUS[s.type]||{}).label,task:s.a.task,live:!!s.live}:null;}).filter(Boolean);},
   activityAt(botId,at){const b=IX.byId.get(botId);return b?activity(b,Math.floor((at||simNow())/SLOT_MS)):null;},
   getConfig(){return clone(cfg);},
-  setConfig(c){cfg=normalize(clone(c));persist();buildFloor();},
+  setConfig(c){c=clone(c);cfg=normalize(c.version?migrate(c):c);persist();buildFloor();},
   addDepartment(d){const rec=Object.assign({color:'#5EC2FF',strategy:''},d);rec.id=rec.id||uniqueId(rec.name,cfg.departments);cfg.departments.push(rec);cfg=normalize(cfg);persist();buildFloor();return rec.id;},
   addBot(b){const rec=clone(b);rec.id=rec.id||uniqueId(rec.name,cfg.bots);cfg.bots.push(rec);cfg=normalize(cfg);persist();buildFloor();return rec.id;},
   removeBot(id){cfg.bots=cfg.bots.filter(x=>x.id!==id);cfg=normalize(cfg);persist();buildFloor();}
@@ -1919,21 +2018,12 @@ $('#zoomFit').onclick=()=>{zoom=1;const c=colsFor();if(c!==lastCols)buildFloor()
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(colsFor()!==lastCols)buildFloor();},150);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)store.set(SEEN_KEY,String(Date.now()));else{renderAway();lastFeedBuild=0;}});
 window.addEventListener('pagehide',()=>store.set(SEEN_KEY,String(Date.now())));
-
-/* boot */
-$('#bubbleMode').textContent={smart:'Smart',all:'Always',hover:'On hover'}[ui.bubbles];
-buildFloor();
-renderAway();
-renderFeed();
-requestAnimationFrame(frame);
-if(!storageOK) setTimeout(()=>toast('Browser storage is off here, so edits last until you close the page. Use Data ▸ Export JSON to keep them.'),1200);
 /* =====================================================================
    CHAIN OF COMMAND, MAILBOX, ORG CHART
    All seeded memos are a pure function of (config, time). Simulated
-   unless created through officeAPI.report. Read/archive/flag/notes
-   persist in localStorage on this device only.
+   unless created through officeAPI.report. Read/archive/flag state, replies,
+   decisions and assignments persist in cfg.mailbox (localStorage + Export/Import).
    ===================================================================== */
-const MAIL_KEY='dreamland-virtual-office:mail', LIVE_MAIL_KEY='dreamland-virtual-office:liveMail';
 const MEMO_EVERY=6; // one chance every 6 schedule slots (30 minutes)
 const MTYPE={
   report:{label:'Report',cls:'report',fast:false},
@@ -1976,7 +2066,7 @@ function chainOf(botId){
   return hops;
 }
 function whoLabel(b){if(!b)return '—';return b.employeeNo?`${b.name} ${b.employeeNo}`:b.name;}
-function trailText(hops){return hops.map(h=>whoLabel(IX.byId.get(h.id)||{name:h.id})).join(' → ');}
+function trailText(hops){return hops.map(h=>whoLabel(IX.byId.get(h.id)||{name:h.name||h.id})).join(' → ');}
 
 function hopDelayMs(type,fromId,i,k){
   const fast=!!(MTYPE[type]||{}).fast;
@@ -2040,41 +2130,425 @@ function iterMemos(t0,t1){
   for(const b of (IX.sim||[])){
     for(let k=k0;k<=k1;k++){const m=memoAtSlot(b,k); if(m&&m.created>=t0&&m.created<=t1) out.push(m);}
   }
-  (liveMemos||[]).forEach(m=>{if(m.created>=t0&&m.created<=t1) out.push(m);});
+  (MB().live||[]).forEach(m=>{if(m.created>=t0&&m.created<=t1) out.push(m);});
   out.sort((a,b)=>b.created-a.created);
   return out;
 }
 function hopsAt(m,t){return (m.hops||[]).filter(h=>h.at<=t);}
-function arrivedHQ(m,t){return !!(m.endsAtJamel && m.hops.length && m.hops[m.hops.length-1].at<=t);}
-function arrivedAt(m){return m.endsAtJamel && m.hops.length ? m.hops[m.hops.length-1].at : 0;}
 
-/* local mailbox state */
-function loadMailState(){try{return JSON.parse(store.get(MAIL_KEY)||'{}');}catch(e){return {};}}
-function saveMailState(){store.set(MAIL_KEY,JSON.stringify(mailState));}
-let mailState=Object.assign({read:{},archived:{},flagged:{},notes:{}},loadMailState());
-function loadLiveMemos(){try{const a=JSON.parse(store.get(LIVE_MAIL_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
-let liveMemos=loadLiveMemos();
-function saveLiveMemos(){store.set(LIVE_MAIL_KEY,JSON.stringify(liveMemos));}
+/* ---------- mailbox state lives in cfg.mailbox (persisted, exported) ---------- */
+function MB(){return cfg.mailbox;}
+let mbRev=0;
+const MAX_ISSUE_URL=5800;
+const REPLY_LABEL="Reply (opens GitHub to send; Page Organizer relays it to the bot. Note: the repo is public, so don't include private info)";
+const ACTION_WORD={reply:'Reply',approve:'Approved',deny:'Denied',changes:'Changes requested',assign:'Assigned'};
+const ACTION_NOUN={reply:'Reply',approve:'Approval',deny:'Denial',changes:'Change request',assign:'Assignment',resolve:'Resolved',reopen:'Reopened',note:'Note'};
+const FOLDERS=['inbox','problem','approval','progress','report','archived'];
 
-function hqMail(t, hours){
-  const span=hours||36;
-  return iterMemos(t-span*3600000,t).filter(m=>arrivedHQ(m,t)).sort((a,b)=>arrivedAt(b)-arrivedAt(a));
+function persistMail(){mbRev++;persist();lastFeedBuild=0;}
+
+/* ---------- real mail: GitHub public API (primary) + optional ./data/real-mail.json ---------- */
+const GH_CACHE_KEY='dreamland-virtual-office:gh';
+const GH_MIN_MS=60000;
+const BOT_REPLY_RE=/^\*\*(.+?)\s+replied:\*\*\s*/;
+let realRaw=[], realUpdated='', realCache=null, realLoaded=false;
+let ghMemoCache=null;
+let gh={etag:{},body:{},lists:{report:[],instruction:[]},comments:{},seenUpdated:{},lastSync:0,backoffUntil:0,paused:false};
+(function loadGhCache(){
+  try{
+    const p=JSON.parse(store.get(GH_CACHE_KEY)||'null');
+    if(!p||typeof p!=='object') return;
+    if(p.etag&&typeof p.etag==='object') gh.etag=p.etag;
+    if(p.body&&typeof p.body==='object') gh.body=p.body;
+    gh.lists={report:Array.isArray(p.lists&&p.lists.report)?p.lists.report:[],instruction:Array.isArray(p.lists&&p.lists.instruction)?p.lists.instruction:[]};
+    if(p.comments&&typeof p.comments==='object') gh.comments=p.comments;
+    if(p.seenUpdated&&typeof p.seenUpdated==='object') gh.seenUpdated=p.seenUpdated;
+    gh.lastSync=+p.lastSync||0; gh.backoffUntil=+p.backoffUntil||0; gh.paused=!!p.paused;
+  }catch(e){}
+})();
+function saveGh(){try{store.set(GH_CACHE_KEY,JSON.stringify({etag:gh.etag,body:gh.body,lists:gh.lists,comments:gh.comments,seenUpdated:gh.seenUpdated,lastSync:gh.lastSync,backoffUntil:gh.backoffUntil,paused:gh.paused}));}catch(e){}}
+function canNet(){return /^https?:$/.test(location.protocol);}
+function parseFence(body,lang){
+  const m=String(body||'').match(new RegExp('```'+lang+'\\s*\\n([\\s\\S]*?)\\n```','i'));
+  if(!m) return null;
+  try{const j=JSON.parse(m[1]);return (j&&typeof j==='object'&&!Array.isArray(j))?j:null;}catch(e){return null;}
+}
+function stripFences(body){return String(body||'').replace(/```[\w-]*\s*\n[\s\S]*?\n```/g,'').trim();}
+function matchBot(fromId,teammateId,name){
+  if(fromId&&IX.byId.get(String(fromId))) return IX.byId.get(String(fromId));
+  if(teammateId){const t=String(teammateId);const b=cfg.bots.find(x=>x.teammateId&&x.teammateId===t);if(b)return b;}
+  const raw=String(name||'').trim(); if(!raw) return null;
+  const noEmp=raw.replace(/\s+\d{3}$/,'').trim();
+  const lower=noEmp.toLowerCase();
+  const exact=cfg.bots.find(x=>x.name.toLowerCase()===lower); if(exact) return exact;
+  const emp=(raw.match(/\s+(\d{3})$/)||[])[1];
+  if(emp){const b=cfg.bots.find(x=>String(x.employeeNo)===emp);if(b)return b;}
+  return null;
+}
+function isPageOrganizer(user){const s=((user&&user.login)||'')+' '+((user&&user.name)||'');return /page[\s._-]*organizer/i.test(s);}
+function commentRelayed(c){return !!(c&&/Relayed to/.test(String(c.body||'')));}
+function ghRepo(){return (cfg.settings&&cfg.settings.issueRepo)||CONFIG.settings.issueRepo;}
+function ghListUrl(label){return 'https://api.github.com/repos/'+ghRepo()+'/issues?state=all&labels='+encodeURIComponent(label)+'&per_page=50&sort=updated';}
+async function ghGet(url){
+  const headers={'Accept':'application/vnd.github+json'};
+  if(gh.etag[url]) headers['If-None-Match']=gh.etag[url];
+  const r=await fetch(url,{headers,cache:'no-store'});
+  if(r.status===304) return {ok:true,notModified:true,data:gh.body[url],status:304};
+  if(r.status===403||r.status===429){
+    let wait=15*60*1000;
+    const ra=r.headers.get('Retry-After');
+    if(ra&&/^\d+$/.test(String(ra).trim())) wait=Math.max(60000,+String(ra).trim()*1000);
+    const reset=r.headers.get('X-RateLimit-Reset');
+    if(reset&&/^\d+$/.test(String(reset).trim())){const ms=+String(reset).trim()*1000-Date.now();if(ms>0)wait=Math.max(wait,ms);}
+    return {ok:false,rate:true,wait,status:r.status};
+  }
+  if(!r.ok) return {ok:false,status:r.status};
+  const et=r.headers.get('ETag'); if(et) gh.etag[url]=et;
+  const data=await r.json();
+  gh.body[url]=data;
+  return {ok:true,data,status:r.status};
+}
+function enterBackoff(wait){
+  gh.paused=true; gh.backoffUntil=Date.now()+Math.max(60000,wait||15*60*1000);
+  saveGh(); paintSync();
+}
+function paintSync(){
+  const el=$('#mailSync'); if(!el) return;
+  const t=gh.lastSync?fmtTime.format(new Date(gh.lastSync))+' PT':'';
+  if(gh.paused&&Date.now()<gh.backoffUntil){
+    el.classList.add('paused');
+    el.textContent='GitHub sync paused (rate limit)'+(t?' · Last synced '+t:'');
+  }else{
+    el.classList.remove('paused');
+    el.textContent=t?('Last synced '+t):'';
+  }
+}
+function matchInstructionIssues(list){
+  let changed=false;
+  const issues=(list||[]).filter(i=>i&&!i.pull_request);
+  const th=MB().thread;
+  Object.keys(th).forEach(mid=>(th[mid]||[]).forEach(e=>{
+    if(e.delivery!=='sent') return;
+    const want=issueUrlFor(e);
+    const hit=issues.find(iss=>{
+      if(e.issue&&String(e.issue)===String(iss.number)) return true;
+      const p=parseFence(iss.body,'office-instruction');
+      const titleOk=!!(want&&iss.title===want.title);
+      if(p&&p.re_message_id) return String(p.re_message_id)===String(e.reId)&&titleOk;
+      return titleOk;
+    });
+    if(!hit) return;
+    const num=String(hit.number);
+    if(e.issue!==num){e.issue=num;changed=true;}
+    if(hit.html_url&&e.htmlUrl!==hit.html_url){e.htmlUrl=hit.html_url;changed=true;}
+  }));
+  return changed;
+}
+async function syncGitHub(){
+  if(!canNet()) return false;
+  if(Date.now()<gh.backoffUntil){paintSync();return false;}
+  try{
+    const S=cfg.settings||{};
+    const uR=ghListUrl(S.reportLabel||CONFIG.settings.reportLabel||'office-report');
+    const uI=ghListUrl(S.issueLabel||CONFIG.settings.issueLabel||'office-instruction');
+    const r1=await ghGet(uR); if(r1.rate){enterBackoff(r1.wait);return false;} if(!r1.ok) return false;
+    const r2=await ghGet(uI); if(r2.rate){enterBackoff(r2.wait);return false;} if(!r2.ok) return false;
+    if(!r1.notModified) gh.lists.report=Array.isArray(r1.data)?r1.data:[];
+    if(!r2.notModified) gh.lists.instruction=Array.isArray(r2.data)?r2.data:[];
+    const listChanged=!(r1.notModified&&r2.notModified);
+    const issues=[].concat(gh.lists.report||[],gh.lists.instruction||[]).filter(i=>i&&!i.pull_request);
+    if(listChanged){
+      for(const issue of issues){
+        const n=String(issue.number);
+        if((issue.comments||0)>0 && issue.updated_at!==gh.seenUpdated[n]){
+          if(!issue.comments_url) continue;
+          const c=await ghGet(issue.comments_url);
+          if(c.rate){enterBackoff(c.wait);break;}
+          if(c.ok){gh.comments[n]=Array.isArray(c.data)?c.data:(gh.comments[n]||[]);gh.seenUpdated[n]=issue.updated_at;}
+        }
+      }
+    }
+    const changed=matchInstructionIssues(gh.lists.instruction);
+    gh.lastSync=Date.now(); gh.paused=false; gh.backoffUntil=0;
+    saveGh(); ghMemoCache=null; mbRev++;
+    if(changed) persist();
+    tickCommand(simNow());
+    if($('#mailview')&&$('#mailview').classList.contains('open')) paintMail();
+    else paintSync();
+    return true;
+  }catch(e){return false;}
+}
+function toRealMemo(it){
+  if(!it||typeof it!=='object'||!it.id||!it.title) return null;
+  if(it.to&&String(it.to).toLowerCase()!=='jamel') return null;
+  const sent=Date.parse(it.sent_at); const at=Number.isFinite(sent)?sent:0;
+  const type=MTYPE[String(it.type||'').toLowerCase()]?String(it.type).toLowerCase():'report';
+  const b=IX.byId.get(it.from_id);
+  const name=String(it.from_name||(b&&b.name)||it.from_id||'Unknown sender');
+  return {id:'real|'+it.id, type, from:String(it.from_id||''), fromName:name, title:String(it.title), body:String(it.body||''), created:at,
+    real:true, simulated:false, flagged:type==='problem',
+    issue:(it.in_reply_to_issue!=null&&it.in_reply_to_issue!=='')?String(it.in_reply_to_issue):'', reId:String(it.re_message_id||''),
+    hops:[{id:String(it.from_id||'?'),name,at,action:'sent',note:'Real message, relayed through GitHub.'},{id:'jamel',at,action:'received',note:'Delivered to Executive HQ (real).'}],
+    endsAtJamel:true};
+}
+function realMemos(){if(!realCache)realCache=realRaw.map(toRealMemo).filter(Boolean);return realCache;}
+function toGhMemo(iss){
+  if(!iss||iss.pull_request||iss.number==null) return null;
+  const payload=parseFence(iss.body,'office-report');
+  let fromId='', teammateId='', type='', title='', body='', reIssue='', fromName='';
+  if(payload){
+    fromId=payload.from_id?String(payload.from_id):'';
+    teammateId=payload.teammate_id?String(payload.teammate_id):'';
+    type=String(payload.type||'').toLowerCase();
+    title=payload.title!=null?String(payload.title):'';
+    body=payload.body!=null?String(payload.body):'';
+    reIssue=(payload.re_issue!=null&&payload.re_issue!=='')?String(payload.re_issue):'';
+  }
+  const tm=String(iss.title||'').match(/^\[From:\s*([^\]]+?)\]\s*(Report|Progress|Problem|Approval(?:\s+needed)?):\s*(.*)$/i);
+  if(tm){
+    if(!fromName) fromName=tm[1].trim();
+    if(!type) type=tm[2].toLowerCase().startsWith('approval')?'approval':tm[2].toLowerCase();
+    if(!title) title=tm[3].trim();
+  }
+  if(!MTYPE[type]) type='report';
+  if(!title) title=String(iss.title||('Issue #'+iss.number));
+  if(body==='') body=stripFences(iss.body)||String(iss.body||'');
+  const bot=matchBot(fromId,teammateId,fromName||fromId);
+  const name=bot?bot.name:(fromName||fromId||'Unknown sender');
+  const from=bot?bot.id:fromId;
+  const createdAt=Date.parse(iss.created_at); const created=Number.isFinite(createdAt)?createdAt:0;
+  return {id:'gh|'+iss.number, type, from, fromName:name, title, body, created,
+    real:true, simulated:false, flagged:type==='problem',
+    issue:reIssue, issueNum:String(iss.number), htmlUrl:iss.html_url||'',
+    hops:[{id:from||'?',name,at:created,action:'sent',note:'Real message, from GitHub issue #'+iss.number+'.'},
+      {id:'jamel',at:created,action:'received',note:'Delivered to Executive HQ (real).'}],
+    endsAtJamel:true};
+}
+function ghReports(){if(!ghMemoCache)ghMemoCache=(gh.lists.report||[]).filter(i=>i&&!i.pull_request).map(toGhMemo).filter(Boolean);return ghMemoCache;}
+function allRealMemos(){return realMemos().concat(ghReports());}
+async function fetchRealMail(){
+  if(!canNet()) return false;
+  try{
+    const url=(cfg.settings&&cfg.settings.realMailUrl)||CONFIG.settings.realMailUrl;
+    const r=await fetch(url,{cache:'no-store'});
+    if(!r||!r.ok) return false;
+    const j=await r.json();
+    if(!j||!Array.isArray(j.items)) return false;
+    realRaw=j.items; realUpdated=String(j.updated_at||''); realCache=null; realLoaded=true; mbRev++;
+    tickCommand(simNow()); if($('#mailview')&&$('#mailview').classList.contains('open'))paintMail();
+    return true;
+  }catch(e){return false;}
+}
+
+/* ---------- message lookup, threading ---------- */
+function findMsg(id){
+  if(!id) return null;
+  if(id.startsWith('real|')||id.startsWith('gh|')) return allRealMemos().find(m=>m.id===id)||null;
+  if(id.startsWith('live|')) return (MB().live||[]).find(m=>m.id===id)||null;
+  const p=id.split('|');
+  if(p[0]==='m'&&p.length>=4){const b=IX.byId.get(p[1]);const k=+p[2];if(b&&Number.isFinite(k)){const m=memoAtSlot(b,k);if(m&&m.id===id)return m;}}
+  return null;
+}
+function arrivedHQ(m,t){return !!(m.real||(m.endsAtJamel && m.hops.length && m.hops[m.hops.length-1].at<=t));}
+function arrivedAt(m){return m.real?m.created:(m.endsAtJamel && m.hops.length ? m.hops[m.hops.length-1].at : 0);}
+function parentIdOf(rm){
+  if(rm.reId&&rm.reId!==rm.id&&findMsg(rm.reId)) return rm.reId;
+  if(rm.issue){const th=MB().thread;for(const k of Object.keys(th)){if(th[k].some(e=>e.issue&&String(e.issue)===String(rm.issue)))return k;}}
+  return '';
+}
+function mailModel(t){
+  const sims=iterMemos(t-36*3600000,t).filter(m=>arrivedHQ(m,t));
+  const list=sims.slice(), kids={};
+  allRealMemos().forEach(r=>{const pid=parentIdOf(r);if(pid)(kids[pid]||(kids[pid]=[])).push(r);else list.push(r);});
+  const ids=new Set(list.map(m=>m.id));
+  Object.keys(kids).forEach(pid=>{if(!ids.has(pid)){kids[pid].forEach(r=>list.push(r));delete kids[pid];}});
+  list.sort((a,b)=>arrivedAt(b)-arrivedAt(a));
+  Object.values(kids).forEach(a=>a.sort((x,y)=>x.created-y.created));
+  return {list,kids};
+}
+function hqMail(t){return mailModel(t).list;}
+function senderOf(m){const b=IX.byId.get(m.from);const d=b&&IX.dept.get(b.department);return {bot:b,name:b?b.name:(m.fromName||m.from||'Unknown'),dept:d?d.name:'',deptId:b?b.department:''};}
+function isRead(id){return !!MB().read[id];}
+function rowUnread(m,kids){return !isRead(m.id)||(kids[m.id]||[]).some(c=>!isRead(c.id))||commentsFor(m).some(c=>!isRead(c.id));}
+function isOpenProblem(m){return m.type==='problem'&&!MB().resolved[m.id];}
+function instructionStatus(e){
+  if(!e||e.delivery!=='sent') return e&&e.delivery==='local'?'local':'';
+  const n=e.issue&&String(e.issue);
+  const iss=n&&(gh.lists.instruction||[]).find(i=>String(i.number)===n);
+  if(!iss) return 'sent';
+  if(iss.state==='closed') return 'closed';
+  if((gh.comments[n]||[]).some(commentRelayed)) return 'delivered';
+  return 'sent';
+}
+function statusLabel(st){return {sent:'Sent, awaiting relay',delivered:'Delivered',closed:'Closed'}[st]||'';}
+function parseBotReply(body){
+  const s=String(body||''); const m=s.match(BOT_REPLY_RE);
+  if(!m) return {name:'',text:s};
+  return {name:m[1].trim(),text:s.slice(m[0].length)};
+}
+function commentItem(c,issueNum){
+  const parsed=parseBotReply(c.body);
+  const bot=parsed.name?matchBot('','',parsed.name):null;
+  const user=c.user||{};
+  const fromName=bot?bot.name:(user.login||user.name||'GitHub user');
+  const at=Date.parse(c.created_at);
+  return {id:'ghc|'+issueNum+'|'+c.id, real:true, comment:true, from:bot?bot.id:'', fromName, title:'', body:parsed.text, created:Number.isFinite(at)?at:0, htmlUrl:c.html_url||'', issueNum:String(issueNum)};
+}
+function commentsFor(m){
+  if(!m) return [];
+  const nums=new Set();
+  if(m.issueNum) nums.add(String(m.issueNum));
+  (MB().thread[m.id]||[]).forEach(e=>{if(e.issue)nums.add(String(e.issue));});
+  const out=[];
+  nums.forEach(n=>(gh.comments[n]||[]).forEach(c=>out.push(commentItem(c,n))));
+  out.sort((a,b)=>a.created-b.created);
+  return out;
+}
+function bestSentStatus(entries){
+  const sts=(entries||[]).filter(e=>e.delivery==='sent').map(instructionStatus);
+  if(sts.includes('closed')) return 'closed';
+  if(sts.includes('delivered')) return 'delivered';
+  if(sts.length) return 'sent';
+  return '';
+}
+
+/* ---------- entries (your replies, decisions, assignments) ---------- */
+function ackDelay(e){return 15000+hash32('ack|'+e.id)%30000;}
+function addEntry(msg,action,text,extra){
+  extra=extra||{};
+  const mb=MB(), at=simNow();
+  const list=mb.thread[msg.id]||(mb.thread[msg.id]=[]);
+  const target=extra.assignTo||msg.from;
+  const e={id:'e|'+msg.id+'|'+at+'|'+list.length, action, text:String(text||'').slice(0,2000), at, to:target, re:msg.title, reId:msg.id, delivery:'local'};
+  if(extra.assignTo) e.assignTo=extra.assignTo;
+  list.push(e);
+  if(action==='resolve') mb.resolved[msg.id]=at;
+  if(action==='reopen') delete mb.resolved[msg.id];
+  mb.read[msg.id]=true;
+  if(!extra.quiet){persistMail();if($('#mailview').classList.contains('open'))paintMail();}
+  return e;
+}
+function findEntry(eid){const th=MB().thread;for(const k of Object.keys(th)){const e=th[k].find(x=>x.id===eid);if(e)return e;}return null;}
+
+/* ---------- GitHub issue (real delivery) ---------- */
+function issueUrlFor(e){
+  const bot=IX.byId.get(e.to); if(!bot||!bot.teammateId) return null;
+  const S=cfg.settings||{}, repo=S.issueRepo||CONFIG.settings.issueRepo, label=S.issueLabel||CONFIG.settings.issueLabel;
+  const who=bot.employeeNo?bot.name+' '+bot.employeeNo:bot.name;
+  const word=ACTION_WORD[e.action]||'Reply';
+  const subject=String(e.re||'(no subject)').slice(0,160);
+  const title='[To: '+who+'] '+word+': '+subject;
+  let msg=String(e.text||''), cut=false;
+  const build=()=>{
+    const payload={to_id:bot.id,teammate_id:bot.teammateId,action:e.action,message:msg,re_subject:subject,re_message_id:e.reId,sent_at:new Date(e.at).toISOString()};
+    const body=['Instruction from Jamel (Executive HQ mailbox, Dreamland Virtual Office).','',
+      'To: '+bot.name+(bot.employeeNo?' ('+bot.employeeNo+')':''),'Action: '+word,'About: '+subject,'Message: '+(msg||'(no note)'),'',
+      'Page Organizer relays this to the bot. This repository is public, so nothing private belongs here.','',
+      '```office-instruction',JSON.stringify(payload,null,2),'```'].join('\n');
+    const url='https://github.com/'+repo+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)+'&labels='+encodeURIComponent(label);
+    return {url,body,payload,title};
+  };
+  let r=build();
+  while(r.url.length>MAX_ISSUE_URL&&msg.length>0){cut=true;msg=msg.slice(0,Math.max(0,msg.length-Math.max(60,Math.ceil((r.url.length-MAX_ISSUE_URL)/2))));r=build();}
+  if(cut){msg=msg.replace(/\s+$/,'')+' … [truncated]';r=build();}
+  r.truncated=cut;
+  return r;
+}
+function openUrl(url){
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';
+  document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),0);
+}
+function sendEntry(e){
+  const r=issueUrlFor(e); if(!r) return null;
+  openUrl(r.url);
+  e.delivery='sent'; e.sentAt=simNow();
+  persistMail();
+  return r;
+}
+
+/* ---------- simulated reaction (labeled Simulated everywhere) ---------- */
+const REACT={
+  approve:{type:'work',min:45,icon:'✅',task:e=>`Proceeding on “${e.re}” (approved by Jamel)`,bubble:'✅ Approved. Proceeding.',ack:e=>`Thanks, Jamel. Approved, so I'm proceeding with “${e.re}”.`,feed:e=>`acknowledged Jamel's approval and is proceeding on “${e.re}”`,kind:'work'},
+  deny:{type:'idle',min:30,icon:'⛔',task:e=>`Stopped “${e.re}” and logging a revision`,bubble:'⛔ Stopped. Logging a revision.',ack:e=>`Understood. I've stopped work on “${e.re}” and logged a revision.`,feed:e=>`stopped work on “${e.re}” after Jamel denied it, and logged a revision`,kind:'status'},
+  changes:{type:'work',min:45,icon:'✏️',task:e=>`Reworking “${e.re}” per Jamel's requested changes`,bubble:'✏️ Reworking per your notes',ack:e=>`Got it. Reworking “${e.re}”${e.text?' with your notes':''}.`,feed:e=>`is reworking “${e.re}” after Jamel requested changes`,kind:'work'},
+  reply:{type:'work',min:20,icon:'💬',task:e=>`Acting on Jamel's reply about “${e.re}”`,bubble:'💬 Got your reply',ack:e=>`Received your reply about “${e.re}”. I'll act on it and report back.`,feed:e=>`read Jamel's reply about “${e.re}”`,kind:'work'},
+  assign:{type:'work',min:45,icon:'📌',task:e=>`Picked up “${e.re}” from Jamel`,bubble:'📌 Picked this up',ack:e=>`Picked this up from Jamel: “${e.re}”. On it.`,feed:e=>`picked up “${e.re}”, assigned by Jamel`,kind:'work'},
+  resolve:{type:'work',min:15,icon:'✔️',task:e=>`Back to work. “${e.re}” was marked resolved`,bubble:'✔️ Resolved. Back to work',ack:e=>`Thanks, “${e.re}” is closed out. Back to work.`,feed:e=>`closed out “${e.re}” after Jamel marked it resolved`,kind:'work'}
+};
+let ridx=null, ridxFor=null, ridxRev=-1;
+function reactIndex(){
+  const mb=MB();
+  if(ridx&&ridxFor===mb&&ridxRev===mbRev) return ridx;
+  const idx={};
+  Object.values(mb.thread).forEach(list=>list.forEach(e=>{
+    const r=REACT[e.action]; if(!r||!IX.byId.get(e.to)) return;
+    const ackAt=e.at+ackDelay(e);
+    (idx[e.to]||(idx[e.to]=[])).push({from:ackAt,until:ackAt+r.min*60000,type:r.type,task:r.task(e),bubble:r.bubble,action:e.action,e});
+  }));
+  Object.values(idx).forEach(a=>a.sort((x,y)=>x.from-y.from));
+  ridx=idx;ridxFor=mb;ridxRev=mbRev;return idx;
+}
+function reactionState(b,t){
+  if(!cfg.mailbox) return null;
+  const a=reactIndex()[b.id]; if(!a) return null;
+  for(let i=a.length-1;i>=0;i--){const r=a[i];if(t>=r.from&&t<r.until)return r;}
+  return null;
+}
+function reactionEvents(t0,t1){
+  if(!cfg.mailbox) return [];
+  const out=[], idx=reactIndex();
+  Object.keys(idx).forEach(bid=>idx[bid].forEach(r=>{
+    if(r.from<t0||r.from>t1) return;
+    const R=REACT[r.action];
+    out.push({t:r.from,kind:R.kind,bot:bid,text:R.feed(r.e),sim:true,k:Math.floor(r.from/SLOT_MS)});
+    if(r.action==='deny') out.push({t:r.from+1000,kind:'status',bot:bid,text:`logged a revision for “${r.e.re}”`,sim:true,k:Math.floor(r.from/SLOT_MS)});
+  }));
+  return out;
+}
+function botResponses(msgId,t){
+  const out=[];
+  (MB().thread[msgId]||[]).forEach(e=>{
+    const R=REACT[e.action]; if(!R) return;
+    const at=e.at+ackDelay(e); if(at>t) return;
+    out.push({kind:'bot',id:'b|'+e.id,at,from:e.to,text:R.ack(e),action:e.action,sentEntry:e.delivery==='sent'});
+  });
+  return out;
+}
+function threadItems(m,kids,t){
+  const items=[];
+  (MB().thread[m.id]||[]).forEach(e=>items.push({kind:'you',at:e.at,e}));
+  botResponses(m.id,t).forEach(b=>items.push(b));
+  (kids[m.id]||[]).forEach(r=>items.push({kind:'real',at:r.created,r}));
+  commentsFor(m).forEach(r=>items.push({kind:'real',at:r.created,r}));
+  items.sort((a,b)=>a.at-b.at);
+  return items;
 }
 
 /* ---------- mailbox UI ---------- */
-const mailUI={folder:'inbox',id:null,q:'',dept:'',lastPaint:0};
+const mailUI={folder:'inbox',id:null,q:'',dept:'',selecting:false,sel:new Set(),mode:'reply',draft:'',assignTo:'',confirmAt:0,lastPaint:0};
+function setHTML(el,html){if(el&&el._h!==html){el.innerHTML=html;el._h=html;}}
+function selectMessage(id){
+  if(mailUI.id!==id){mailUI.mode='reply';mailUI.draft='';mailUI.assignTo='';}
+  mailUI.id=id;
+  const m=findMsg(id);
+  if(m){const mb=MB();const kids=mailModel(simNow()).kids;let ch=false;
+    if(!mb.read[id]){mb.read[id]=true;ch=true;}
+    (kids[id]||[]).forEach(c=>{if(!mb.read[c.id]){mb.read[c.id]=true;ch=true;}});
+    commentsFor(m).forEach(c=>{if(!mb.read[c.id]){mb.read[c.id]=true;ch=true;}});
+    if(ch)persistMail();}
+}
 function openMail(id){
   closeOrg(); closeDrawer(); closeModal && closeModal();
   const el=$('#mailview'); el.classList.add('open');
-  mailUI.folder=mailUI.folder||'inbox';
-  if(id) mailUI.id=id;
+  if(id){
+    const m=findMsg(id);
+    mailUI.folder=(m&&MB().archived[id])?'archived':'inbox'; mailUI.q=''; mailUI.dept=''; $('#mailSearch').value=''; $('#mailDept')._sig='';
+    selectMessage(id); el.classList.add('reading');
+  }
   paintMail();
   setTimeout(()=>$('#mailClose').focus(),30);
 }
-function closeMail(){
-  $('#mailview').classList.remove('open');
-  $('#mailview').classList.remove('reading');
-}
+function closeMail(){$('#mailview').classList.remove('open');$('#mailview').classList.remove('reading');}
 function openOrg(){
   closeMail(); closeDrawer(); closeModal && closeModal();
   $('#orgview').classList.add('open');
@@ -2083,93 +2557,42 @@ function openOrg(){
 }
 function closeOrg(){$('#orgview').classList.remove('open');}
 
-function mailFolders(list,t){
-  const isArch=id=>!!mailState.archived[id];
-  const unread=m=>!mailState.read[m.id];
-  const all=list.filter(m=>!isArch(m.id));
+function foldersFor(model){
+  const mb=MB(), arch=m=>!!mb.archived[m.id], act=model.list.filter(m=>!arch(m));
   return {
-    inbox:{label:'Inbox', items:all},
-    problem:{label:'Problems', items:all.filter(m=>m.type==='problem')},
-    approval:{label:'Approvals', items:all.filter(m=>m.type==='approval')},
-    progress:{label:'Progress', items:all.filter(m=>m.type==='progress')},
-    report:{label:'Reports', items:all.filter(m=>m.type==='report')},
-    archived:{label:'Archived', items:list.filter(m=>isArch(m.id))}
+    inbox:{label:'Inbox',items:act},
+    problem:{label:'Problems',items:act.filter(m=>m.type==='problem')},
+    approval:{label:'Approvals',items:act.filter(m=>m.type==='approval')},
+    progress:{label:'Progress',items:act.filter(m=>m.type==='progress')},
+    report:{label:'Reports',items:act.filter(m=>m.type==='report')},
+    archived:{label:'Archived',items:model.list.filter(arch)}
   };
 }
-function filteredMail(t){
-  const list=hqMail(t,36);
-  const folders=mailFolders(list,t);
-  const fol=folders[mailUI.folder]||folders.inbox;
-  let items=fol.items;
-  if(mailUI.dept) items=items.filter(m=>{const b=IX.byId.get(m.from);return b&&b.department===mailUI.dept;});
+function visibleItems(t){
+  const model=mailModel(t), folders=foldersFor(model);
+  let items=(folders[mailUI.folder]||folders.inbox).items;
+  if(mailUI.dept) items=items.filter(m=>senderOf(m).deptId===mailUI.dept);
   const q=mailUI.q.trim().toLowerCase();
   if(q) items=items.filter(m=>{
-    const b=IX.byId.get(m.from), d=b&&IX.dept.get(b.department);
-    return (m.title+' '+m.body+' '+(b?b.name:'')+' '+(d?d.name:'')+' '+trailText(m.hops)).toLowerCase().includes(q);
+    const s=senderOf(m);
+    const th=(MB().thread[m.id]||[]).map(e=>e.text).join(' ')+' '+(model.kids[m.id]||[]).map(r=>r.title+' '+r.body).join(' ');
+    return (m.title+' '+m.body+' '+s.name+' '+s.dept+' '+trailText(m.hops)+' '+th).toLowerCase().includes(q);
   });
-  return {list, folders, items};
+  return {model,folders,items};
 }
 function typeTag(type){const mt=MTYPE[type]||MTYPE.report;return `<span class="mtag ${mt.cls}">${esc(mt.label)}</span>`;}
-function paintMail(){
-  const t=simNow();
-  const {list, folders, items}=filteredMail(t);
-  const unreadN=list.filter(m=>!mailState.archived[m.id] && !mailState.read[m.id]).length;
-  setMailBadges(unreadN);
-  const folEl=$('#mailFolders');
-  folEl.innerHTML=Object.entries(folders).map(([k,v])=>{
-    const u=v.items.filter(m=>!mailState.read[m.id]).length;
-    return `<button type="button" data-mail-folder="${k}" aria-pressed="${k===mailUI.folder}"><span>${esc(v.label)}</span><span class="fc">${u?u+' new · ':''}${v.items.length}</span></button>`;
-  }).join('');
-  const sel=$('#mailDept');
-  const cur=sel.value;
-  const depts=[{id:'',name:'All departments'}].concat(cfg.departments.map(d=>({id:d.id,name:d.name})));
-  sel.innerHTML=depts.map(d=>`<option value="${esc(d.id)}" ${d.id===mailUI.dept?'selected':''}>${esc(d.name)}</option>`).join('');
-  if(cur && !mailUI.dept) sel.value=cur;
-  const seen=+store.get(SEEN_KEY)||0;
-  const awayItems=seen?list.filter(m=>arrivedAt(m)>seen && arrivedAt(m)<=t):[];
-  const awayBox=$('#mailAway');
-  awayBox.innerHTML=awayItems.length?`<div class="away-mail"><b>While you were away:</b> ${awayItems.length} item${awayItems.length>1?'s':''} reached Executive HQ. Simulated, unless sent through officeAPI.report.</div>`:'';
-  const box=$('#mailItems');
-  box.innerHTML=items.map(m=>{
-    const b=IX.byId.get(m.from), d=b&&IX.dept.get(b.department);
-    const unread=!mailState.read[m.id];
-    return `<button type="button" class="mrow ${unread?'unread':''}" data-mail-id="${esc(m.id)}" aria-current="${m.id===mailUI.id?'true':'false'}">
-      <span class="udot" aria-hidden="true"></span>
-      <span><span class="msub">${esc(m.title)}</span><div class="mmeta">${typeTag(m.type)}${mailState.flagged[m.id]||m.flagged?'<span class="flagged">⚑ Flagged</span>':''}<span>${esc(b?b.name:'?')}</span><span>${esc(d?d.name:'')}</span></div></span>
-      <time class="mtime">${fmtTime.format(new Date(arrivedAt(m)))}</time>
-    </button>`;
-  }).join('')||'<p class="note" style="padding:16px">No messages in this folder.</p>';
-  if(mailUI.id && !items.some(m=>m.id===mailUI.id) && list.some(m=>m.id===mailUI.id)){
-    /* keep reading pane even if filter hides it */
-  }
-  paintReading(t, list);
-}
-function paintReading(t, list){
-  const pane=$('#mailRead');
-  const m=(list||hqMail(t,36)).find(x=>x.id===mailUI.id);
-  if(!m){pane.innerHTML='<p class="empty">Select a message.</p>';return;}
-  const b=IX.byId.get(m.from), d=b&&IX.dept.get(b.department);
-  const done=hopsAt(m,t);
-  const trail=m.hops.map(h=>{
-    const hb=IX.byId.get(h.id); const ready=h.at<=t;
-    return `<li style="opacity:${ready?1:.45}"><time>${fmtTime.format(new Date(h.at))}</time><b>${esc(whoLabel(hb))}</b> ${esc(h.action)}${h.note?' — '+esc(h.note):''}${ready?'':' <i>(pending)</i>'}</li>`;
-  }).join('');
-  const note=mailState.notes[m.id]||'';
-  pane.innerHTML=`
-    <div class="mmeta">${typeTag(m.type)}${m.simulated?'<span class="badge-sim">Simulated</span>':'<span class="pill live">Live</span>'}${m.flagged||mailState.flagged[m.id]?'<span class="flagged">⚑ Flagged</span>':''}</div>
-    <h3>${esc(m.title)}</h3>
-    <p class="mmeta">From <button type="button" class="linkbtn" data-open-bot="${esc(m.from)}">${esc(b?b.name:'?')}</button> · ${esc(d?d.name:'')} · arrived ${fmtTime.format(new Date(arrivedAt(m)))} PT</p>
-    <div class="trail"><b>Routing trail</b><div style="margin-top:4px">${esc(trailText(m.hops))}</div><ol>${trail}</ol></div>
-    <div class="mail-body">${esc(m.body).replace(/\n/g,'<br>')}</div>
-    <div class="mail-actions">
-      <button type="button" class="btn" data-mail-act="read">${mailState.read[m.id]?'Mark unread':'Mark read'}</button>
-      <button type="button" class="btn" data-mail-act="archive">${mailState.archived[m.id]?'Move to Inbox':'Archive'}</button>
-      <button type="button" class="btn" data-mail-act="flag">${mailState.flagged[m.id]?'Unflag':'Flag'}</button>
-    </div>
-    <div class="mail-note"><label class="note">Reply (saved as a local note on this device — it is not sent)</label>
-      <textarea id="mailNote" aria-label="Local reply note">${esc(note)}</textarea>
-      <button type="button" class="btn" style="margin-top:8px" data-mail-act="note">Save note</button>
-    </div>`;
+function srcBadge(m){return m.real?'<span class="badge-real" title="A real message relayed from a real bot">✓ Real</span>':'<span class="badge-sim">Simulated</span>';}
+function stateTags(m,kids){
+  const mb=MB(), th=mb.thread[m.id]||[], tags=[];
+  if(m.type==='problem') tags.push(mb.resolved[m.id]?'<span class="mtag done">Resolved · escalation stopped</span>':'<span class="flagged">⚠ Escalating</span>');
+  else if(mb.resolved[m.id]) tags.push('<span class="mtag done">Resolved</span>');
+  if(mb.flagged[m.id]) tags.push('<span class="flagged">★ Starred</span>');
+  const dec=th.filter(e=>e.action!=='note'&&e.action!=='resolve'&&e.action!=='reopen');
+  const st=bestSentStatus(dec);
+  if(st) tags.push('<span class="mtag '+st+'">'+esc(statusLabel(st))+'</span>');
+  else if(dec.some(e=>e.delivery==='local'&&(IX.byId.get(e.to)||{}).teammateId)) tags.push('<span class="mtag local">Not sent to real bot</span>');
+  if((kids[m.id]||[]).length||commentsFor(m).length) tags.push('<span class="badge-real">✓ Real reply</span>');
+  return tags.join('');
 }
 function setMailBadges(n){
   ['#mailBadge','#floorMailBadge'].forEach(sel=>{
@@ -2177,19 +2600,193 @@ function setMailBadges(n){
     if(n>0){el.hidden=false;el.textContent=n>99?'99+':String(n);} else el.hidden=true;
   });
 }
-function tickCommand(t){
-  const unread=hqMail(t,36).filter(m=>!mailState.archived[m.id] && !mailState.read[m.id]).length;
-  setMailBadges(unread);
-  if($('#mailview').classList.contains('open') && Date.now()-(mailUI.lastPaint||0)>4000){mailUI.lastPaint=Date.now();paintMail();}
+function paintMail(){
+  const t=simNow();
+  const {model,folders,items}=visibleItems(t);
+  const kids=model.kids, mb=MB();
+  const unreadN=model.list.filter(m=>!mb.archived[m.id]&&rowUnread(m,kids)).length;
+  setMailBadges(unreadN);
+  paintSync();
+  setHTML($('#mailFolders'),Object.entries(folders).map(([k,v])=>{
+    const u=v.items.filter(m=>rowUnread(m,kids)).length;
+    const open=k==='problem'?v.items.filter(isOpenProblem).length:0;
+    return `<button type="button" data-mail-folder="${k}" aria-pressed="${k===mailUI.folder}"><span>${esc(v.label)}</span><span class="fc">${k==='problem'&&open?open+' open · ':''}${u?u+' new · ':''}${v.items.length}</span></button>`;
+  }).join(''));
+  const sel=$('#mailDept');
+  const sig=cfg.departments.map(d=>d.id+d.name).join('|')+'|'+mailUI.dept;
+  if(sel._sig!==sig){sel._sig=sig;sel.innerHTML=[{id:'',name:'All departments'}].concat(cfg.departments.map(d=>({id:d.id,name:d.name}))).map(d=>`<option value="${esc(d.id)}" ${d.id===mailUI.dept?'selected':''}>${esc(d.name)}</option>`).join('');}
+  const seen=+store.get(SEEN_KEY)||0;
+  const awayItems=seen?model.list.filter(m=>!m.real&&arrivedAt(m)>seen&&arrivedAt(m)<=t):[];
+  setHTML($('#mailAway'),awayItems.length?`<div class="away-mail"><b>While you were away:</b> ${awayItems.length} item${awayItems.length>1?'s':''} reached Executive HQ. Simulated, unless marked Real.</div>`:'');
+  // selection + bulk bar
+  const grid=$('#mailview'); grid.classList.toggle('selecting',mailUI.selecting);
+  $('#mailSelectToggle').setAttribute('aria-pressed',String(mailUI.selecting));
+  $('#mailSelectToggle').textContent=mailUI.selecting?'Done':'Select';
+  const bulk=$('#mailBulk'); bulk.hidden=!mailUI.selecting;
+  if(mailUI.selecting){
+    const visIds=new Set(items.map(m=>m.id)); [...mailUI.sel].forEach(id=>{if(!visIds.has(id))mailUI.sel.delete(id);});
+    const n=mailUI.sel.size;
+    const approvable=items.filter(m=>mailUI.sel.has(m.id)&&(m.type==='approval'||m.type==='problem')).length;
+    const confirming=Date.now()-mailUI.confirmAt<4500;
+    setHTML(bulk,`<span class="bulk-n">${n} selected</span>
+      <button type="button" class="abtn sm" data-mail-bulk="all">Select all</button>
+      <button type="button" class="abtn sm" data-mail-bulk="none">Clear</button>
+      <button type="button" class="abtn sm" data-mail-bulk="read">Mark all read${n?'':' (folder)'}</button>
+      <button type="button" class="abtn sm" data-mail-bulk="archive" ${n?'':'disabled'}>${mailUI.folder==='archived'?'Unarchive':'Archive'}</button>
+      <button type="button" class="abtn sm ${confirming?'gold':''}" data-mail-bulk="approve" ${approvable?'':'disabled'}>${confirming?`Tap again: approve ${approvable}`:`Approve all (${approvable})`}</button>`);
+  }
+  const html=items.map(m=>{
+    const s=senderOf(m), unread=rowUnread(m,kids), checked=mailUI.sel.has(m.id);
+    return `<div class="mitem ${checked?'checked':''}"><label class="msel"><input type="checkbox" data-mail-sel="${esc(m.id)}" aria-label="Select message" ${checked?'checked':''}></label>
+    <button type="button" class="mrow ${unread?'unread':''}" data-mail-id="${esc(m.id)}" aria-current="${m.id===mailUI.id?'true':'false'}">
+      <span class="udot" aria-hidden="true"></span>
+      <span><span class="msub">${esc(m.title)}</span><div class="mmeta">${typeTag(m.type)}${srcBadge(m)}${stateTags(m,kids)}<span>${esc(s.name)}</span><span>${esc(s.dept)}</span></div></span>
+      <time class="mtime">${fmtTime.format(new Date(arrivedAt(m)))}</time>
+    </button></div>`;
+  }).join('')||'<p class="note" style="padding:16px">No messages in this folder.</p>';
+  setHTML($('#mailItems'),html);
+  paintReading(t,model);
+}
+function paintReading(t,model){
+  const pane=$('#mailRead');
+  model=model||mailModel(t);
+  const m=[...model.list,...Object.values(model.kids).flat()].find(x=>x.id===mailUI.id)||findMsg(mailUI.id);
+  if(!m){pane.innerHTML='<p class="empty">Select a message.</p>';pane._for='';return;}
+  if(pane._for!==m.id){
+    pane.innerHTML='<div id="rdTop"></div><div id="rdThread"></div><div id="rdActions"></div><div id="rdComposer"></div>';
+    pane._for=m.id;pane.scrollTop=0;
+    ['#rdTop','#rdThread','#rdActions','#rdComposer'].forEach(s=>{$(s)._h=null;});
+    $('#rdComposer')._sig='';
+  }
+  const mb=MB(), s=senderOf(m);
+  const trail=m.hops.map(h=>{
+    const hb=IX.byId.get(h.id), ready=h.real||h.at<=t||m.real;
+    return `<li style="opacity:${ready?1:.45}"><time>${fmtTime.format(new Date(h.at))}</time><b>${esc(whoLabel(hb||{name:h.name||h.id}))}</b> ${esc(h.action)}${h.note?' — '+esc(h.note):''}${ready?'':' <i>(pending)</i>'}</li>`;
+  }).join('');
+  setHTML($('#rdTop'),`
+    <div class="mmeta">${typeTag(m.type)}${srcBadge(m)}${stateTags(m,model.kids)}</div>
+    <h3>${esc(m.title)}</h3>
+    <p class="mmeta">From <button type="button" class="linkbtn" ${s.bot?`data-open-bot="${esc(m.from)}"`:'disabled'}>${esc(s.name)}</button> · ${esc(s.dept)} · arrived ${fmtTime.format(new Date(arrivedAt(m)))} PT</p>
+    <div class="trail"><b>Routing trail</b><div style="margin-top:4px">${esc(trailText(m.hops))}</div><ol>${trail}</ol></div>
+    ${m.htmlUrl?`<p class="mmeta"><a class="linkbtn" href="${esc(m.htmlUrl)}" target="_blank" rel="noopener noreferrer">GitHub issue #${esc(m.issueNum||m.issue)} ↗</a></p>`:''}
+    <div class="mail-body">${esc(m.body).replace(/\n/g,'<br>')}</div>`);
+  // thread
+  const items=threadItems(m,model.kids,t);
+  const botOf=id=>IX.byId.get(id);
+  const th=items.map(it=>{
+    if(it.kind==='you'){
+      const e=it.e, tb=botOf(e.to), can=!!(tb&&tb.teammateId);
+      const noun=ACTION_NOUN[e.action]||'Reply';
+      const toTxt=e.action==='assign'?` → ${esc(tb?whoLabel(tb):e.to)}`:'';
+      let chip='';
+      if(e.action==='note'||e.action==='resolve'||e.action==='reopen') chip='';
+      else if(e.delivery==='sent'){
+        const st=instructionStatus(e), r=issueUrlFor(e);
+        const url=e.htmlUrl||(r&&r.url)||'';
+        chip=`<span class="mtag ${esc(st)}">${esc(statusLabel(st)||'Sent, awaiting relay')}</span> ${url?`<a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${e.htmlUrl?'Open issue ↗':'Open GitHub issue again ↗'}</a>`:''}
+          <label class="issue-in">GitHub issue # (optional, so real replies thread here) <input type="text" inputmode="numeric" data-issue-for="${esc(e.id)}" value="${esc(e.issue||'')}" placeholder="e.g. 12"></label>`;
+      } else if(can) chip=`<span class="mtag local">Saved here only · the real bot has not been told</span> <button type="button" class="abtn sm" data-mail-resend="${esc(e.id)}">Send to real bot ↗</button>`;
+      else chip='<span class="mtag local">Local only · no real teammate is linked to this bot</span>';
+      return `<div class="tmsg you"><div class="th"><b>You (Jamel)</b> · ${esc(noun)}${toTxt}<time>${fmtTime.format(new Date(e.at))}</time></div>${e.text?`<div class="tb">${esc(e.text).replace(/\n/g,'<br>')}</div>`:''}<div class="tc">${chip}</div></div>`;
+    }
+    if(it.kind==='bot'){
+      const bb=botOf(it.from);
+      return `<div class="tmsg bot"><div class="th"><b>${esc(bb?whoLabel(bb):it.from)}</b> <span class="badge-sim">Simulated</span><time>${fmtTime.format(new Date(it.at))}</time></div><div class="tb">${esc(it.text)}</div>${it.sentEntry?'<div class="tc"><span class="note">This is a simulated acknowledgement. The real bot has not replied yet.</span></div>':''}</div>`;
+    }
+    const r=it.r;
+    return `<div class="tmsg real"><div class="th"><b>${esc(r.fromName)}</b> <span class="badge-real">✓ Real</span> ${r.type?typeTag(r.type):''}<time>${fmtTime.format(new Date(r.created))}</time></div><div class="tb">${r.title?`<b>${esc(r.title)}</b><br>`:''}${esc(r.body).replace(/\n/g,'<br>')}</div>${r.htmlUrl?`<div class="tc"><a class="linkbtn" href="${esc(r.htmlUrl)}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>`:''}</div>`;
+  }).join('');
+  setHTML($('#rdThread'),`<div class="thread"><div class="sec">Thread</div>${th||'<p class="note">No replies or decisions yet. Your actions and each bot\u2019s response will appear here.</p>'}</div>`);
+  // actions
+  const dec=(m.type==='approval'||m.type==='problem')&&!m.real;
+  const decBtn=(mode,ic,lab)=>`<button type="button" class="abtn ${mailUI.mode===mode?'gold':''}" data-mail-act="mode-${mode}" aria-pressed="${mailUI.mode===mode}">${ic} ${lab}</button>`;
+  const resolveLabel=mb.resolved[m.id]?'Reopen':(m.type==='problem'?'Mark resolved':'Mark done');
+  setHTML($('#rdActions'),`<div class="act-grid">
+    ${(m.type==='approval'||m.type==='problem')?decBtn('approve','✓','Approve')+decBtn('deny','✕','Deny')+decBtn('changes','✎','Request changes'):''}
+    <button type="button" class="abtn" data-mail-act="resolve">${m.type==='problem'&&!mb.resolved[m.id]?'⚑':'☑'} ${resolveLabel}</button>
+    <button type="button" class="abtn" data-mail-act="archive">${mb.archived[m.id]?'↩ Unarchive':'▤ Archive'}</button>
+    <button type="button" class="abtn" data-mail-act="read">${mb.read[m.id]?'● Mark unread':'○ Mark read'}</button>
+    <button type="button" class="abtn" data-mail-act="flag" aria-pressed="${!!mb.flagged[m.id]}">${mb.flagged[m.id]?'★ Starred':'☆ Star'}</button>
+  </div>`);
+  // composer (not re-rendered while typing)
+  const target=m.real?(IX.byId.get(m.from)||null):(IX.byId.get(m.from)||null);
+  const can=!!(target&&target.teammateId);
+  const csig=[m.id,mailUI.mode,can,target?target.id:''].join('|');
+  const comp=$('#rdComposer');
+  if(comp._sig!==csig){
+    comp._sig=csig;
+    const modeName={reply:'Reply',approve:'Approve',deny:'Deny',changes:'Request changes'}[mailUI.mode]||'Reply';
+    const word=ACTION_WORD[mailUI.mode]||'Reply';
+    const botsOpt=cfg.bots.filter(b=>!b.human).map(b=>`<option value="${esc(b.id)}" ${b.id===mailUI.assignTo?'selected':''}>${esc(whoLabel(b))} · ${esc(b.role)}</option>`).join('');
+    comp.innerHTML=`<div class="composer">
+      <div class="mode-chip">${esc(modeName)} <span class="note">to ${esc(target?whoLabel(target):s.name)}</span>${mailUI.mode!=='reply'?'<button type="button" class="linkbtn" data-mail-act="mode-reply">switch to plain reply</button>':''}</div>
+      <label class="note" for="mailNote">${esc(REPLY_LABEL)}</label>
+      <textarea id="mailNote" rows="3" placeholder="${mailUI.mode==='reply'?'Write your reply…':'Optional note for the bot…'}">${esc(mailUI.draft)}</textarea>
+      <div class="send-row">
+        ${can?`<button type="button" class="abtn gold" data-mail-send="real">Send ${esc(word)} to real bot ↗</button>`:''}
+        <button type="button" class="abtn" data-mail-send="local">${can?'Save here only (simulated)':'Send (simulated only)'}</button>
+      </div>
+      ${can?'':'<p class="note">No real teammate is linked to this sender, so the real-send option is hidden. Your instruction is saved here and the simulated bot reacts.</p>'}
+      <div class="assign-row"><label class="note" for="mailAssign">Assign or forward to another bot</label>
+        <div class="send-row"><select id="mailAssign" aria-label="Assign to bot"><option value="">Choose a bot…</option>${botsOpt}</select>
+        <button type="button" class="abtn" data-mail-act="assign">Assign / forward</button></div></div>
+    </div>`;
+  }
+}
+
+/* ---------- actions ---------- */
+function withMsg(fn){const m=findMsg(mailUI.id);if(m)fn(m);}
+function doAct(act){
+  const mb=MB(), id=mailUI.id; if(!id) return;
+  const m=findMsg(id); if(!m) return;
+  if(act.startsWith('mode-')){mailUI.draft=($('#mailNote')||{}).value||mailUI.draft;mailUI.mode=act.slice(5);$('#rdComposer')._sig='';paintMail();const ta=$('#mailNote');if(ta)ta.focus();return;}
+  if(act==='read'){if(mb.read[id])delete mb.read[id];else mb.read[id]=true;persistMail();}
+  else if(act==='archive'){if(mb.archived[id])delete mb.archived[id];else mb.archived[id]=true;persistMail();}
+  else if(act==='flag'){if(mb.flagged[id])delete mb.flagged[id];else mb.flagged[id]=true;persistMail();}
+  else if(act==='resolve'){addEntry(m,mb.resolved[id]?'reopen':'resolve','',{quiet:true});persistMail();toast(mb.resolved[id]?'Marked resolved. Escalation stopped.':'Reopened');}
+  else if(act==='assign'){
+    const to=($('#mailAssign')||{}).value; if(!to){toast('Choose a bot to assign this to');return;}
+    const text=(($('#mailNote')||{}).value||'').trim();
+    const e=addEntry(m,'assign',text,{assignTo:to,quiet:true});persistMail();mailUI.draft='';$('#rdComposer')._sig='';
+    toast('Assigned to '+(IX.byId.get(to)||{name:to}).name+'. Use “Send to real bot” in the thread to deliver it.');
+  }
+  paintMail();
+}
+function submitComposer(real){
+  const m=findMsg(mailUI.id); if(!m) return;
+  const ta=$('#mailNote'), text=(ta?ta.value:'').trim(), mode=mailUI.mode||'reply';
+  if(mode==='reply'&&!text){toast('Write a reply first');if(ta)ta.focus();return;}
+  const e=addEntry(m,mode,text,{quiet:true});
+  let r=null;
+  if(real) r=sendEntry(e); else persistMail();
+  if(real&&!r) toast('No real teammate is linked to this bot. Saved here only.');
+  else if(r) toast('GitHub opened in a new tab. Press “Submit new issue” there to send it.');
+  mailUI.draft='';mailUI.mode='reply';$('#rdComposer')._sig='';
+  paintMail();
+}
+function bulk(kind){
+  const t=simNow(), {items}=visibleItems(t), mb=MB();
+  const sel=items.filter(m=>mailUI.sel.has(m.id));
+  if(kind==='all'){items.forEach(m=>mailUI.sel.add(m.id));}
+  else if(kind==='none'){mailUI.sel.clear();}
+  else if(kind==='read'){const tgt=sel.length?sel:items;const kids=mailModel(t).kids;tgt.forEach(m=>{mb.read[m.id]=true;(kids[m.id]||[]).forEach(c=>{mb.read[c.id]=true;});});persistMail();toast(tgt.length+' marked read');}
+  else if(kind==='archive'){const un=mailUI.folder==='archived';sel.forEach(m=>{if(un)delete mb.archived[m.id];else mb.archived[m.id]=true;});mailUI.sel.clear();persistMail();toast((un?'Unarchived ':'Archived ')+sel.length);}
+  else if(kind==='approve'){
+    const tgt=sel.filter(m=>m.type==='approval'||m.type==='problem');
+    if(!tgt.length) return;
+    if(Date.now()-mailUI.confirmAt>=4500){mailUI.confirmAt=Date.now();paintMail();setTimeout(()=>{if(mailUI.selecting)paintMail();},4600);return;}
+    mailUI.confirmAt=0;
+    tgt.forEach(m=>addEntry(m,'approve','',{quiet:true}));
+    mailUI.sel.clear();persistMail();
+    toast('Approved '+tgt.length+' here. Open each one to send the approval to the real bot.');
+  }
+  paintMail();
 }
 
 /* ---------- org chart ---------- */
 function paintOrg(){
   const kids={};
-  cfg.bots.forEach(b=>{
-    const p=b.reportsTo||'';
-    (kids[p]||(kids[p]=[])).push(b);
-  });
+  cfg.bots.forEach(b=>{const p=b.reportsTo||'';(kids[p]||(kids[p]=[])).push(b);});
   Object.values(kids).forEach(arr=>arr.sort((a,b)=>(a.employeeNo||a.name).localeCompare(b.employeeNo||b.name,undefined,{numeric:true})));
   const roots=(kids['']||[]).slice();
   function node(b){
@@ -2210,73 +2807,115 @@ function paintOrg(){
 
 /* ---------- profile / department sections ---------- */
 function commandSectionBot(b,t){
-  const sent=iterMemos(t-36*3600000,t).filter(m=>m.from===b.id && hopsAt(m,t).length);
-  const rec=iterMemos(t-36*3600000,t).filter(m=>m.from!==b.id && hopsAt(m,t).some(h=>h.id===b.id));
-  const item=(m,kind)=>{
-    const last=hopsAt(m,t).slice(-1)[0];
-    const atHQ=arrivedHQ(m,t);
+  const memos=iterMemos(t-36*3600000,t);
+  const sent=memos.filter(m=>m.from===b.id && hopsAt(m,t).length);
+  const rec=memos.filter(m=>m.from!==b.id && hopsAt(m,t).some(h=>h.id===b.id));
+  const mb=MB();
+  const item=m=>{
+    const last=hopsAt(m,t).slice(-1)[0], atHQ=arrivedHQ(m,t);
+    const res=mb.resolved[m.id]?' · resolved':'';
     return `<li><time>${fmtTime.format(new Date(m.created))}</time>${typeTag(m.type)} <button type="button" class="linkbtn" data-open-mail="${esc(m.id)}">${esc(m.title)}</button>
-      <div class="note">${esc(trailText(m.hops))}${atHQ?' · in HQ mailbox':last?' · with '+esc(whoLabel(IX.byId.get(last.id))):''}</div></li>`;
+      <div class="note">${esc(trailText(m.hops))}${atHQ?' · in HQ mailbox':last?' · with '+esc(whoLabel(IX.byId.get(last.id))):''}${res}</div></li>`;
   };
+  const ins=[];
+  Object.values(mb.thread).forEach(list=>list.forEach(e=>{if(e.to===b.id&&REACT[e.action])ins.push(e);}));
+  ins.sort((x,y)=>y.at-x.at);
+  const insHTML=ins.slice(0,5).map(e=>{
+    const ack=e.at+ackDelay(e)<=t;
+    return `<li><time>${fmtTime.format(new Date(e.at))}</time><b>${esc(ACTION_NOUN[e.action]||e.action)}</b> · ${esc(e.re)}<div class="note">${ack?'Acknowledged (simulated)':'Waiting to acknowledge'}${e.delivery==='sent'?' · '+(statusLabel(instructionStatus(e))||'Sent, awaiting relay'):''}</div></li>`;
+  }).join('');
   const look=b.lookPlaceholder?'<p class="note">Look <span class="lookph">Placeholder</span> — this bot can change its look later (Edit bot).</p>':'';
   const chain=chainOf(b.id);
   return `${look}
     <div class="sec">Chain of command <span class="badge-sim" style="text-transform:none;letter-spacing:0">Simulated</span></div>
     <p>${esc(chain.map(whoLabel).join(' → '))||'—'}</p>
+    <div class="sec">Instructions from Jamel</div>
+    <ul class="mini">${insHTML||'<li>None yet. Reply, approve or assign from the HQ mailbox.</li>'}</ul>
     <div class="sec">Sent up</div>
-    <ul class="mini">${sent.slice(0,6).map(m=>item(m,'sent')).join('')||'<li>No memos sent in the last 36 hours.</li>'}</ul>
+    <ul class="mini">${sent.slice(0,6).map(item).join('')||'<li>No memos sent in the last 36 hours.</li>'}</ul>
     <div class="sec">Received from below</div>
-    <ul class="mini">${rec.slice(0,6).map(m=>item(m,'rec')).join('')||'<li>No memos received in the last 36 hours.</li>'}</ul>`;
+    <ul class="mini">${rec.slice(0,6).map(item).join('')||'<li>No memos received in the last 36 hours.</li>'}</ul>`;
 }
 function commandSectionDept(d,t){
-  const members=cfg.bots.filter(b=>b.department===d.id).map(b=>b.id);
+  const members=cfg.bots.filter(b=>b.department===d.id).map(b=>b.id), mb=MB();
   const memos=iterMemos(t-36*3600000,t).filter(m=>members.includes(m.from) && hopsAt(m,t).length);
   return `<div class="sec">Chain of command traffic <span class="badge-sim" style="text-transform:none;letter-spacing:0">Simulated</span></div>
-    <ul class="mini">${memos.slice(0,8).map(m=>`<li><time>${fmtTime.format(new Date(m.created))}</time>${typeTag(m.type)} <button type="button" class="linkbtn" data-open-mail="${esc(m.id)}">${esc(m.title)}</button><div class="note">${esc(trailText(m.hops))}</div></li>`).join('')||'<li>No memos from this department in the last 36 hours.</li>'}</ul>`;
+    <ul class="mini">${memos.slice(0,8).map(m=>`<li><time>${fmtTime.format(new Date(m.created))}</time>${typeTag(m.type)} <button type="button" class="linkbtn" data-open-mail="${esc(m.id)}">${esc(m.title)}</button><div class="note">${esc(trailText(m.hops))}${mb.resolved[m.id]?' · resolved':''}</div></li>`).join('')||'<li>No memos from this department in the last 36 hours.</li>'}</ul>`;
 }
 
-/* ---------- API + wiring ---------- */
+/* ---------- API ---------- */
+function apiResult(e){const r=issueUrlFor(e);return {entryId:e.id,delivery:e.delivery,sendable:!!r,issueUrl:r?r.url:null,title:r?r.title:null,truncated:r?r.truncated:false};}
 if(window.officeAPI){
   officeAPI.report=function(spec,opts){
     const from=(spec&&spec.from), type=String((spec&&spec.type)||'report').toLowerCase();
     const b=IX.byId.get(from); if(!b) throw new Error('Unknown bot: '+from);
     if(!MTYPE[type]) throw new Error('Unknown type: '+type+' (use report, progress, problem, approval)');
     const now=simNow(); const k=Math.floor(now/SLOT_MS);
-    const title=String((spec&&spec.title)||('Note from '+b.name));
-    const body=String((spec&&spec.body)||'');
-    const m=assembleMemo(b,k+'live'+now,type,title,body,now);
-    m.id='live|'+b.id+'|'+now+'|'+type;
-    m.simulated=false;
+    const m=assembleMemo(b,k+'live'+now,type,String((spec&&spec.title)||('Note from '+b.name)),String((spec&&spec.body)||''),now);
+    m.id='live|'+b.id+'|'+now+'|'+type; m.simulated=false; m.live=true;
     if(opts&&opts.immediate){m.hops.forEach(h=>h.at=now);}
-    liveMemos.push(m); saveLiveMemos(); mailUI.lastPaint=0; tickCommand(now);
+    MB().live.push(m); persistMail(); mailUI.lastPaint=0; tickCommand(now);
     return m.id;
   };
+  officeAPI.reply=function(id,text,opts){
+    const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
+    const e=addEntry(m,'reply',String(text||''));
+    if(opts&&opts.open) sendEntry(e);
+    return apiResult(e);
+  };
+  officeAPI.decide=function(id,action,text,opts){
+    const a=String(action||'').toLowerCase();
+    if(!['approve','deny','changes'].includes(a)) throw new Error("Unknown decision: "+action+" (use 'approve', 'deny' or 'changes')");
+    const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
+    const e=addEntry(m,a,String(text||''));
+    if(opts&&opts.open) sendEntry(e);
+    return apiResult(e);
+  };
+  officeAPI.assign=function(id,botId,text,opts){
+    const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
+    if(!IX.byId.get(botId)) throw new Error('Unknown bot: '+botId);
+    const e=addEntry(m,'assign',String(text||''),{assignTo:botId});
+    if(opts&&opts.open) sendEntry(e);
+    return apiResult(e);
+  };
+  officeAPI.resolve=function(id){const m=findMsg(id);if(!m)throw new Error('Unknown message: '+id);const e=addEntry(m,MB().resolved[id]?'reopen':'resolve','');return {entryId:e.id,resolved:!!MB().resolved[id]};};
+  officeAPI.issueUrl=function(entryId){const e=findEntry(entryId);if(!e)throw new Error('Unknown entry: '+entryId);const r=issueUrlFor(e);return r?{url:r.url,title:r.title,body:r.body,payload:r.payload,truncated:r.truncated}:null;};
+  officeAPI.thread=function(id,at){const t=at||simNow();const m=findMsg(id);if(!m)return null;const model=mailModel(t);
+    return threadItems(m,model.kids,t).map(it=>it.kind==='you'?{kind:'you',action:it.e.action,text:it.e.text,at:it.at,delivery:it.e.delivery,to:it.e.to,issue:it.e.issue||'',id:it.e.id,status:instructionStatus(it.e)}:it.kind==='bot'?{kind:'bot',simulated:true,action:it.action,text:it.text,at:it.at,from:it.from}:{kind:'real',real:true,from:it.r.from,fromName:it.r.fromName,title:it.r.title,text:it.r.body,at:it.at,id:it.r.id,comment:!!it.r.comment});};
+  officeAPI.refreshRealMail=fetchRealMail;
+  officeAPI.refreshGitHub=syncGitHub;
+  officeAPI.githubState=function(){return {lastSync:gh.lastSync,paused:!!(gh.paused&&Date.now()<gh.backoffUntil),backoffUntil:gh.backoffUntil};};
   officeAPI.chainOf=function(id){return chainOf(id).map(b=>({id:b.id,name:b.name,role:b.role,employeeNo:b.employeeNo}));};
-  officeAPI.mailbox=function(at){const t=at||simNow();return hqMail(t,36).map(m=>({id:m.id,type:m.type,from:m.from,title:m.title,arrived:arrivedAt(m),trail:trailText(m.hops),flagged:m.flagged}));};
+  officeAPI.mailbox=function(at){const t=at||simNow();const mb=MB();return hqMail(t).map(m=>({id:m.id,type:m.type,from:m.from,title:m.title,arrived:arrivedAt(m),trail:trailText(m.hops),flagged:m.flagged,real:!!m.real,read:!!mb.read[m.id],archived:!!mb.archived[m.id],resolved:!!mb.resolved[m.id]}));};
   officeAPI.memosFrom=function(id,at){const t=at||simNow();return iterMemos(t-36*3600000,t).filter(m=>m.from===id);};
 }
 
+/* ---------- wiring ---------- */
 document.addEventListener('click',e=>{
   const q=s=>e.target.closest(s); let el;
   if((el=q('[data-open-mail]'))){e.preventDefault();e.stopPropagation();openMail(el.getAttribute('data-open-mail')||undefined);return;}
-  if((el=q('[data-mail-folder]'))){mailUI.folder=el.dataset.mailFolder;mailUI.id=null;$('#mailview').classList.remove('reading');paintMail();return;}
+  if((el=q('[data-mail-folder]'))){mailUI.folder=el.dataset.mailFolder;mailUI.id=null;mailUI.sel.clear();$('#mailview').classList.remove('reading');paintMail();return;}
+  if(q('[data-mail-sel]')||q('.msel')) return;   // handled by the change event
   if((el=q('[data-mail-id]'))){
-    mailUI.id=el.dataset.mailId;
-    if(!mailState.read[mailUI.id]){mailState.read[mailUI.id]=true;saveMailState();}
+    const id=el.dataset.mailId;
+    if(mailUI.selecting){if(mailUI.sel.has(id))mailUI.sel.delete(id);else mailUI.sel.add(id);paintMail();return;}
+    selectMessage(id);
     $('#mailview').classList.add('reading');
     paintMail();
     return;
   }
-  if((el=q('[data-mail-act]'))){
-    const act=el.dataset.mailAct, id=mailUI.id; if(!id)return;
-    if(act==='read'){if(mailState.read[id]) delete mailState.read[id]; else mailState.read[id]=true;}
-    if(act==='archive'){if(mailState.archived[id]) delete mailState.archived[id]; else mailState.archived[id]=true;}
-    if(act==='flag'){if(mailState.flagged[id]) delete mailState.flagged[id]; else mailState.flagged[id]=true;}
-    if(act==='note'){const ta=$('#mailNote'); mailState.notes[id]=ta?ta.value:''; toast('Note saved on this device');}
-    saveMailState(); paintMail(); return;
-  }
+  if((el=q('[data-mail-act]'))){doAct(el.dataset.mailAct);return;}
+  if((el=q('[data-mail-send]'))){submitComposer(el.dataset.mailSend==='real');return;}
+  if((el=q('[data-mail-resend]'))){const en=findEntry(el.dataset.mailResend);if(en){const r=sendEntry(en);toast(r?'GitHub opened in a new tab. Press “Submit new issue” there to send it.':'No real teammate is linked to this bot.');paintMail();}return;}
+  if((el=q('[data-mail-bulk]'))){bulk(el.dataset.mailBulk);return;}
 }, true);
-
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches&&t.matches('[data-mail-sel]')){const id=t.getAttribute('data-mail-sel');if(t.checked)mailUI.sel.add(id);else mailUI.sel.delete(id);paintMail();}
+  else if(t.id==='mailAssign'){mailUI.assignTo=t.value;}
+  else if(t.matches&&t.matches('[data-issue-for]')){const en=findEntry(t.getAttribute('data-issue-for'));if(en){en.issue=String(t.value||'').replace(/[^0-9]/g,'');persistMail();setTimeout(paintMail,0);toast(en.issue?'Linked to issue #'+en.issue+'. Real replies that name it will thread here.':'Issue link cleared');}}
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='mailNote')mailUI.draft=e.target.value;});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
   if($('#mailview').classList.contains('open')){e.stopPropagation();closeMail();e.preventDefault();}
@@ -2289,13 +2928,29 @@ $('#mailClose').onclick=closeMail;
 $('#orgClose').onclick=closeOrg;
 $('#mailBack').onclick=()=>{$('#mailview').classList.remove('reading');mailUI.id=null;paintMail();};
 $('#mailSearch').addEventListener('input',()=>{mailUI.q=$('#mailSearch').value;paintMail();});
-$('#mailDept').addEventListener('change',()=>{mailUI.dept=$('#mailDept').value;paintMail();});
+$('#mailDept').addEventListener('change',()=>{mailUI.dept=$('#mailDept').value;$('#mailDept')._sig='';paintMail();});
+$('#mailSelectToggle').onclick=()=>{mailUI.selecting=!mailUI.selecting;if(!mailUI.selecting)mailUI.sel.clear();paintMail();};
 
-/* hooks used by the drawer */
+function tickCommand(t){
+  const model=mailModel(t), mb=MB();
+  setMailBadges(model.list.filter(m=>!mb.archived[m.id]&&rowUnread(m,model.kids)).length);
+  if($('#mailview').classList.contains('open')&&Date.now()-(mailUI.lastPaint||0)>1500){mailUI.lastPaint=Date.now();paintMail();}
+}
 function commandDrawerBot(b,t){return commandSectionBot(b,t);}
 function commandDrawerDept(d,t){return commandSectionDept(d,t);}
 
+fetchRealMail();
+syncGitHub();
+setInterval(fetchRealMail,Math.max(60000,+(cfg.settings&&cfg.settings.realMailEveryMs)||300000));
+setInterval(syncGitHub,Math.max(GH_MIN_MS,+(cfg.settings&&cfg.settings.githubEveryMs)||300000));
 tickCommand(simNow());
+/* boot */
+$('#bubbleMode').textContent={smart:'Smart',all:'Always',hover:'On hover'}[ui.bubbles];
+buildFloor();
+renderAway();
+renderFeed();
+requestAnimationFrame(frame);
+if(!storageOK) setTimeout(()=>toast('Browser storage is off here, so edits last until you close the page. Use Data ▸ Export JSON to keep them.'),1200);
 
 </script>
 </body>
