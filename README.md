@@ -1,2 +1,18 @@
-# dreamland-virtual-office
-Dreamland Studios virtual office
+# Dreamland Virtual Office
+
+`dreamland-virtual-office.html` is a single self-contained file. It is built from `src/*` with:
+
+    cat src/01-head.html src/02-body.html src/03-config.js src/04-art.js src/05-engine.js src/06-ui.js src/07-panels.js src/08-command.js src/09-boot.js > dreamland-virtual-office.html
+
+Tests: `cd tools && node test.js` (uses /usr/bin/google-chrome via playwright-core). `shots.js` takes screenshots at a fixed daytime clock (Mon Dec 7 2026, 11:07 AM PT).
+
+## Mailbox, replies and real delivery (v9.4)
+
+- The Executive HQ mailbox shows **only real items**: GitHub `office-report` / `office-instruction` issues (and their comments), optional `./data/real-mail.json`, and items created by a user action or `officeAPI.report`. The office no longer generates seeded Problem, Blocker, Approval, Report or Progress memos. A v9.3→9.4 migration clears already-saved synthetic Problem/Blocker (and other `m|…` seeded) mailbox state from `localStorage`.
+- Floor activity (bots walking, working, meetings) stays a cosmetic simulation, labeled **Simulated** in the activity feed. It is not a source of mailbox alerts.
+- Every folder is interactive: reply, Approve / Deny / Request changes (approvals and problems), assign to another bot, mark resolved or done, archive, mark unread, star, and bulk actions. State is saved in `localStorage` inside the config (`mailbox`) and travels with Export / Import.
+- Simulated reactions: when you act on a message, bots may acknowledge in the thread after a short delay, labeled **Simulated**. That is a local preview, not a real bot reply.
+- Real delivery: on **Real** mailbox items (and in direct chat), "Send to real bot" opens a pre-filled GitHub new-issue page (label `office-instruction`). Press "Submit new issue" there. Page Organizer relays it to the bot. The repo is public, so keep replies free of private info.
+- Real replies: the page reads the public GitHub API (`office-report` and `office-instruction` issues, plus comments) on load and every 5 minutes, and shows those items with a **Real** badge. `./data/real-mail.json` is an optional extra source, also polled every 5 minutes. Schema and the GitHub flow are in `data/README.md`.
+- Chat: open any bot to direct them from the side panel (“Chat with <name>”). Send uses the same GitHub `office-instruction` issue flow, with action `direct` and an optional `priority`.
+- Tests: `node tools/test.js` (needs playwright-core and Chrome). Screenshots: `node tools/shots-v7.js` after a test run.

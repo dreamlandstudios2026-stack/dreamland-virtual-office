@@ -565,8 +565,8 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
 <section class="overlay mailview" id="mailview" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
   <div class="oh">
     <button type="button" class="btn mail-back" id="mailBack">← Back</button>
-    <h2 id="mailTitle">Executive HQ Mailbox <span class="badge-sim" style="font-weight:500">Simulated</span></h2>
-    <span class="note hide-sm">Items that have reached Jamel along the chain of command. Simulated unless marked Real.</span>
+    <h2 id="mailTitle">Executive HQ Mailbox</h2>
+    <span class="note hide-sm">Only real reports, GitHub issues, and items you or a bot submit appear here.</span>
     <span id="mailSync" class="mail-sync"></span>
     <button type="button" class="x" id="mailClose" aria-label="Close mailbox" style="margin-left:auto">✕</button>
   </div>
@@ -650,7 +650,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.3,
+  version: 9.4,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -1267,6 +1267,19 @@ function migrate(c){
     const ids=new Set((c.bots||[]).map(b=>b.id));
     CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
     c.version=9.3;
+  }
+  if((c.version||0)<9.4){
+    // Drop saved state for seeded/synthetic mailbox items (ids m|…) so existing
+    // offices no longer show generated Problem/Blocker (or other seeded) memos.
+    const mb=normMailbox(c.mailbox);
+    const seeded=id=>typeof id==='string' && id.startsWith('m|');
+    ['read','archived','flagged','resolved'].forEach(k=>{
+      Object.keys(mb[k]||{}).forEach(id=>{if(seeded(id)) delete mb[k][id];});
+    });
+    Object.keys(mb.thread||{}).forEach(id=>{if(seeded(id)) delete mb.thread[id];});
+    mb.live=(mb.live||[]).filter(m=>m && !seeded(m.id) && !m.simulated);
+    c.mailbox=mb;
+    c.version=9.4;
   }
   return c;
 }
@@ -2085,9 +2098,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)store.set(S
 window.addEventListener('pagehide',()=>store.set(SEEN_KEY,String(Date.now())));
 /* =====================================================================
    CHAIN OF COMMAND, MAILBOX, ORG CHART
-   All seeded memos are a pure function of (config, time). Simulated
-   unless created through officeAPI.report. Read/archive/flag state, replies,
-   decisions and assignments persist in cfg.mailbox (localStorage + Export/Import).
+   v9.4: the mailbox no longer generates seeded/simulated Problem, Blocker,
+   Approval, Report or Progress items. It shows only real sources (GitHub
+   office-report / office-instruction issues, optional data/real-mail.json)
+   and items created by a user action or officeAPI.report. Seeded memo
+   helpers remain so findMsg/migrations stay well-defined (they return none).
+   Read/archive/flag state, replies, decisions and assignments persist in
+   cfg.mailbox (localStorage + Export/Import).
    ===================================================================== */
 const MEMO_EVERY=6; // one chance every 6 schedule slots (30 minutes)
 const MTYPE={
@@ -2173,28 +2190,11 @@ function assembleMemo(b,k,type,title,body,created){
 
 const memoCache=new Map();
 function memoAtSlot(b,k){
-  const key=b.id+'|'+k; let m=memoCache.get(key);
-  if(m!==undefined) return m;
-  m=null;
-  const la=laParts(k*SLOT_MS);
-  const phase=Math.floor(rnd(b.id,'mphase')*MEMO_EVERY);
-  if(!b.human && b.active!==false && !la.weekend && la.h>=8 && la.h<18 && (k%MEMO_EVERY)===phase){
-    if(rnd(b.id,k,'memo')<0.22){
-      const type=pickW([['progress',40],['report',30],['problem',18],['approval',12]], rnd(b.id,k,'mtype'));
-      const list=MEMO_TPL[type]; const tpl=list[Math.floor(rnd(b.id,k,'mtpl')*list.length)];
-      const created=k*SLOT_MS+Math.floor(rnd(b.id,k,'mj')*SLOT_MS);
-      m=assembleMemo(b,k,type,fillMemo(tpl.title,b,k),fillMemo(tpl.body,b,k),created);
-    }
-  }
-  if(memoCache.size>20000) memoCache.clear();
-  memoCache.set(key,m);
-  return m;
+  // v9.4: seeded generation is disabled. Always none.
+  return null;
 }
 function iterMemos(t0,t1){
-  const out=[]; const k0=Math.floor(t0/SLOT_MS), k1=Math.floor(t1/SLOT_MS);
-  for(const b of (IX.sim||[])){
-    for(let k=k0;k<=k1;k++){const m=memoAtSlot(b,k); if(m&&m.created>=t0&&m.created<=t1) out.push(m);}
-  }
+  const out=[];
   (MB().live||[]).forEach(m=>{if(m.created>=t0&&m.created<=t1) out.push(m);});
   out.sort((a,b)=>b.created-a.created);
   return out;
@@ -2718,8 +2718,8 @@ function paintMail(){
   const sig=cfg.departments.map(d=>d.id+d.name).join('|')+'|'+mailUI.dept;
   if(sel._sig!==sig){sel._sig=sig;sel.innerHTML=[{id:'',name:'All departments'}].concat(cfg.departments.map(d=>({id:d.id,name:d.name}))).map(d=>`<option value="${esc(d.id)}" ${d.id===mailUI.dept?'selected':''}>${esc(d.name)}</option>`).join('');}
   const seen=+store.get(SEEN_KEY)||0;
-  const awayItems=seen?model.list.filter(m=>!m.real&&arrivedAt(m)>seen&&arrivedAt(m)<=t):[];
-  setHTML($('#mailAway'),awayItems.length?`<div class="away-mail"><b>While you were away:</b> ${awayItems.length} item${awayItems.length>1?'s':''} reached Executive HQ. Simulated, unless marked Real.</div>`:'');
+  const awayItems=seen?model.list.filter(m=>m.real&&arrivedAt(m)>seen&&arrivedAt(m)<=t):[];
+  setHTML($('#mailAway'),awayItems.length?`<div class="away-mail"><b>While you were away:</b> ${awayItems.length} real item${awayItems.length>1?'s':''} reached Executive HQ.</div>`:'');
   // selection + bulk bar
   const grid=$('#mailview'); grid.classList.toggle('selecting',mailUI.selecting);
   $('#mailSelectToggle').setAttribute('aria-pressed',String(mailUI.selecting));
