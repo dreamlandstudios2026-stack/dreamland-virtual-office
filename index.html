@@ -34,6 +34,8 @@ header.top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bot
 .brand p{margin:0;color:var(--muted);font-size:13px}
 .badge-sim{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#E9D9A6;background:#2A2410;border:1px solid #5A4A17;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .badge-sim::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.badge-example{display:inline-flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#F6E6B0;background:#3A2E0C;border:1px solid #C9A227;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.mrow .badge-example,.mmeta .badge-example{font-size:12px;padding:4px 10px}
 .spacer{flex:1}
 .clock{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
 .clock .time{font-family:var(--mono);font-size:15px;font-weight:700;white-space:nowrap}
@@ -2256,7 +2258,7 @@ function matchInstructionIssues(list){
   const th=MB().thread;
   Object.keys(th).forEach(mid=>(th[mid]||[]).forEach(e=>{
     if(e.delivery!=='sent') return;
-    const want=issueUrlFor(e);
+    const want=issueUrlFor(e,{quiet:true,rebuild:true});
     const hit=issues.find(iss=>{
       if(e.issue&&String(e.issue)===String(iss.number)) return true;
       const p=parseFence(iss.body,'office-instruction');
@@ -2460,8 +2462,26 @@ function addEntry(msg,action,text,extra){
 function findEntry(eid){const th=MB().thread;for(const k of Object.keys(th)){const e=th[k].find(x=>x.id===eid);if(e)return e;}return null;}
 
 /* ---------- GitHub issue (real delivery) ---------- */
+function isRealSendable(msg){
+  if(!msg) return false;
+  if(msg.real) return true;
+  if(msg.chat || /^chat\|/.test(msg.id||'')) return true;
+  return false;
+}
+function realSendError(msg){
+  const b=msg&&IX.byId.get(msg.from);
+  const name=(b&&b.name)||'the bot';
+  return "Can't send this to a real bot: it's an example message the office generated. Use Chat with "+name+" to message the real bot.";
+}
 function directionSnippet(text){const t=String(text||'').replace(/\s+/g,' ').trim();if(!t)return '(no message)';return t.length<=60?t:t.slice(0,60).trim();}
-function issueUrlFor(e){
+function issueUrlFor(e,opts){
+  opts=opts||{};
+  const parent=e&&e.reId?findMsg(e.reId):null;
+  const allowed=isRealSendable(parent) || (opts.rebuild && e&&e.delivery==='sent');
+  if(!allowed){
+    if(opts.quiet) return null;
+    throw new Error(realSendError(parent));
+  }
   const bot=IX.byId.get(e.to); if(!bot||!bot.teammateId) return null;
   const S=cfg.settings||{}, repo=S.issueRepo||CONFIG.settings.issueRepo, label=S.issueLabel||CONFIG.settings.issueLabel;
   const who=bot.employeeNo?bot.name+' '+bot.employeeNo:bot.name;
@@ -2492,6 +2512,8 @@ function openUrl(url){
   document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),0);
 }
 function sendEntry(e){
+  const msg=e&&e.reId?findMsg(e.reId):null;
+  if(!isRealSendable(msg)) throw new Error(realSendError(msg));
   const r=issueUrlFor(e); if(!r) return null;
   openUrl(r.url);
   e.delivery='sent'; e.sentAt=simNow();
@@ -2615,7 +2637,13 @@ function visibleItems(t){
   return {model,folders,items};
 }
 function typeTag(type){const mt=MTYPE[type]||MTYPE.report;return `<span class="mtag ${mt.cls}">${esc(mt.label)}</span>`;}
-function srcBadge(m){return m.real?'<span class="badge-real" title="A real message relayed from a real bot">✓ Real</span>':'<span class="badge-sim">Simulated</span>';}
+function srcBadge(m){
+  if(m.real) return '<span class="badge-real" title="A real message relayed from a real bot">✓ Real</span>';
+  const sim='<span class="badge-sim">Simulated</span>';
+  if((m.type==='approval'||m.type==='problem')&&!m.chat)
+    return '<span class="badge-example" title="An example message the office generated">Example</span>'+sim;
+  return sim;
+}
 function stateTags(m,kids){
   const mb=MB(), th=mb.thread[m.id]||[], tags=[];
   if(m.type==='problem') tags.push(mb.resolved[m.id]?'<span class="mtag done">Resolved · escalation stopped</span>':'<span class="flagged">⚠ Escalating</span>');
@@ -2624,7 +2652,7 @@ function stateTags(m,kids){
   const dec=th.filter(e=>e.action!=='note'&&e.action!=='resolve'&&e.action!=='reopen');
   const st=bestSentStatus(dec);
   if(st) tags.push('<span class="mtag '+st+'">'+esc(statusLabel(st))+'</span>');
-  else if(dec.some(e=>e.delivery==='local'&&(IX.byId.get(e.to)||{}).teammateId)) tags.push('<span class="mtag local">Not sent to real bot</span>');
+  else if(isRealSendable(m)&&dec.some(e=>e.delivery==='local'&&(IX.byId.get(e.to)||{}).teammateId)) tags.push('<span class="mtag local">Not sent to real bot</span>');
   if((kids[m.id]||[]).length||commentsFor(m).length) tags.push('<span class="badge-real">✓ Real reply</span>');
   return tags.join('');
 }
@@ -2713,13 +2741,15 @@ function paintReading(t,model){
       const noun=ACTION_NOUN[e.action]||'Reply';
       const toTxt=e.action==='assign'?` → ${esc(tb?whoLabel(tb):e.to)}`:'';
       let chip='';
+      const canReal=can&&isRealSendable(m);
       if(e.action==='note'||e.action==='resolve'||e.action==='reopen') chip='';
       else if(e.delivery==='sent'){
-        const st=instructionStatus(e), r=issueUrlFor(e);
+        const st=instructionStatus(e), r=issueUrlFor(e,{quiet:true,rebuild:true});
         const url=e.htmlUrl||(r&&r.url)||'';
         chip=`<span class="mtag ${esc(st)}">${esc(statusLabel(st)||'Sent, awaiting relay')}</span> ${url?`<a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${e.htmlUrl?'Open issue ↗':'Open GitHub issue again ↗'}</a>`:''}
           <label class="issue-in">GitHub issue # (optional, so real replies thread here) <input type="text" inputmode="numeric" data-issue-for="${esc(e.id)}" value="${esc(e.issue||'')}" placeholder="e.g. 12"></label>`;
-      } else if(can) chip=`<span class="mtag local">Saved here only · the real bot has not been told</span> <button type="button" class="abtn sm" data-mail-resend="${esc(e.id)}">Send to real bot ↗</button>`;
+      } else if(canReal) chip=`<span class="mtag local">Saved here only · the real bot has not been told</span> <button type="button" class="abtn sm" data-mail-resend="${esc(e.id)}">Send to real bot ↗</button>`;
+      else if(!isRealSendable(m)) chip='<span class="mtag local">Saved here only · this is an example message</span>';
       else chip='<span class="mtag local">Local only · no real teammate is linked to this bot</span>';
       return `<div class="tmsg you"><div class="th"><b>You (Jamel)</b> · ${esc(noun)}${toTxt}<time>${fmtTime.format(new Date(e.at))}</time></div>${e.text?`<div class="tb">${esc(e.text).replace(/\n/g,'<br>')}</div>`:''}<div class="tc">${chip}</div></div>`;
     }
@@ -2744,24 +2774,28 @@ function paintReading(t,model){
     ${s.bot&&!s.bot.human?`<button type="button" class="abtn" data-open-chat="${esc(s.bot.id)}">Chat with ${esc(s.bot.name)}</button>`:''}
   </div>`);
   // composer (not re-rendered while typing)
-  const target=m.real?(IX.byId.get(m.from)||null):(IX.byId.get(m.from)||null);
+  const target=IX.byId.get(m.from)||null;
   const can=!!(target&&target.teammateId);
-  const csig=[m.id,mailUI.mode,can,target?target.id:''].join('|');
+  const canReal=can&&isRealSendable(m);
+  const csig=[m.id,mailUI.mode,can,canReal,target?target.id:''].join('|');
   const comp=$('#rdComposer');
   if(comp._sig!==csig){
     comp._sig=csig;
     const modeName={reply:'Reply',approve:'Approve',deny:'Deny',changes:'Request changes'}[mailUI.mode]||'Reply';
     const word=ACTION_WORD[mailUI.mode]||'Reply';
     const botsOpt=cfg.bots.filter(b=>!b.human).map(b=>`<option value="${esc(b.id)}" ${b.id===mailUI.assignTo?'selected':''}>${esc(whoLabel(b))} · ${esc(b.role)}</option>`).join('');
+    const chatName=target?target.name:s.name;
+    const exampleNote=!isRealSendable(m)?`<p class="note" id="exampleSendNote">This is an example message the office generated, so decisions stay on this page. ${target&&!target.human?`Use <button type="button" class="linkbtn" data-open-chat="${esc(target.id)}">Chat with ${esc(chatName)}</button> to message the real bot.`:'Use Chat with the bot to message the real bot.'}</p>`:'';
+    const noTeammateNote=isRealSendable(m)&&!can?'<p class="note">No real teammate is linked to this sender, so the real-send option is hidden. Your instruction is saved here and the simulated bot reacts.</p>':'';
     comp.innerHTML=`<div class="composer">
       <div class="mode-chip">${esc(modeName)} <span class="note">to ${esc(target?whoLabel(target):s.name)}</span>${mailUI.mode!=='reply'?'<button type="button" class="linkbtn" data-mail-act="mode-reply">switch to plain reply</button>':''}</div>
-      <label class="note" for="mailNote">${esc(REPLY_LABEL)}</label>
+      <label class="note" for="mailNote">${esc(canReal?REPLY_LABEL:'Optional note. This stays on the page.')}</label>
       <textarea id="mailNote" rows="3" placeholder="${mailUI.mode==='reply'?'Write your reply…':'Optional note for the bot…'}">${esc(mailUI.draft)}</textarea>
       <div class="send-row">
-        ${can?`<button type="button" class="abtn gold" data-mail-send="real">Send ${esc(word)} to real bot ↗</button>`:''}
-        <button type="button" class="abtn" data-mail-send="local">${can?'Save here only (simulated)':'Send (simulated only)'}</button>
+        ${canReal?`<button type="button" class="abtn gold" data-mail-send="real">Send ${esc(word)} to real bot ↗</button>`:''}
+        <button type="button" class="abtn" data-mail-send="local">${canReal?'Save here only (simulated)':'Send (simulated only)'}</button>
       </div>
-      ${can?'':'<p class="note">No real teammate is linked to this sender, so the real-send option is hidden. Your instruction is saved here and the simulated bot reacts.</p>'}
+      ${exampleNote}${noTeammateNote}
       <div class="assign-row"><label class="note" for="mailAssign">Assign or forward to another bot</label>
         <div class="send-row"><select id="mailAssign" aria-label="Assign to bot"><option value="">Choose a bot…</option>${botsOpt}</select>
         <button type="button" class="abtn" data-mail-act="assign">Assign / forward</button></div></div>
@@ -2783,7 +2817,8 @@ function doAct(act){
     const to=($('#mailAssign')||{}).value; if(!to){toast('Choose a bot to assign this to');return;}
     const text=(($('#mailNote')||{}).value||'').trim();
     const e=addEntry(m,'assign',text,{assignTo:to,quiet:true});persistMail();mailUI.draft='';$('#rdComposer')._sig='';
-    toast('Assigned to '+(IX.byId.get(to)||{name:to}).name+'. Use “Send to real bot” in the thread to deliver it.');
+    const assigned=(IX.byId.get(to)||{name:to}).name;
+    toast(isRealSendable(m)?'Assigned to '+assigned+'. Use “Send to real bot” in the thread to deliver it.':'Assigned to '+assigned+'. This stays on the page because the message is an example.');
   }
   paintMail();
 }
@@ -2791,9 +2826,12 @@ function submitComposer(real){
   const m=findMsg(mailUI.id); if(!m) return;
   const ta=$('#mailNote'), text=(ta?ta.value:'').trim(), mode=mailUI.mode||'reply';
   if(mode==='reply'&&!text){toast('Write a reply first');if(ta)ta.focus();return;}
+  if(real&&!isRealSendable(m)){toast(realSendError(m));return;}
   const e=addEntry(m,mode,text,{quiet:true});
   let r=null;
-  if(real) r=sendEntry(e); else persistMail();
+  if(real){
+    try{r=sendEntry(e);}catch(err){persistMail();toast(err.message);mailUI.draft='';mailUI.mode='reply';$('#rdComposer')._sig='';paintMail();return;}
+  } else persistMail();
   if(real&&!r) toast('No real teammate is linked to this bot. Saved here only.');
   else if(r) toast('GitHub opened in a new tab. Press “Submit new issue” there to send it.');
   mailUI.draft='';mailUI.mode='reply';$('#rdComposer')._sig='';
@@ -2969,7 +3007,7 @@ function chatItemHTML(it){
     const e=it.e, st=instructionStatus(e), noun=ACTION_NOUN[e.action]||'Direction';
     let chip='';
     if(e.delivery==='sent'||e.ghost){
-      const r=e.ghost?null:issueUrlFor(e);
+      const r=e.ghost?null:issueUrlFor(e,{quiet:true,rebuild:true});
       const url=e.htmlUrl||(r&&r.url)||'';
       chip=`<span class="mtag ${esc(st||'sent')}">${esc(statusLabel(st)||'Sent, awaiting relay')}</span>${url?` <a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${e.htmlUrl?'Open issue ↗':'Open GitHub issue again ↗'}</a>`:''}`;
     } else chip='<span class="mtag local">Saved here only · the real bot has not been told</span>';
@@ -3066,7 +3104,7 @@ function submitDirect(real){
 
 
 /* ---------- API ---------- */
-function apiResult(e){const r=issueUrlFor(e);return {entryId:e.id,delivery:e.delivery,sendable:!!r,issueUrl:r?r.url:null,title:r?r.title:null,truncated:r?r.truncated:false};}
+function apiResult(e){const r=issueUrlFor(e,{quiet:true});return {entryId:e.id,delivery:e.delivery,sendable:!!r,issueUrl:r?r.url:null,title:r?r.title:null,truncated:r?r.truncated:false};}
 if(window.officeAPI){
   officeAPI.report=function(spec,opts){
     const from=(spec&&spec.from), type=String((spec&&spec.type)||'report').toLowerCase();
@@ -3081,6 +3119,7 @@ if(window.officeAPI){
   };
   officeAPI.reply=function(id,text,opts){
     const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
+    if(opts&&opts.open&&!isRealSendable(m)) throw new Error(realSendError(m));
     const e=addEntry(m,'reply',String(text||''));
     if(opts&&opts.open) sendEntry(e);
     return apiResult(e);
@@ -3089,6 +3128,7 @@ if(window.officeAPI){
     const a=String(action||'').toLowerCase();
     if(!['approve','deny','changes'].includes(a)) throw new Error("Unknown decision: "+action+" (use 'approve', 'deny' or 'changes')");
     const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
+    if(opts&&opts.open&&!isRealSendable(m)) throw new Error(realSendError(m));
     const e=addEntry(m,a,String(text||''));
     if(opts&&opts.open) sendEntry(e);
     return apiResult(e);
@@ -3096,6 +3136,7 @@ if(window.officeAPI){
   officeAPI.assign=function(id,botId,text,opts){
     const m=findMsg(id); if(!m) throw new Error('Unknown message: '+id);
     if(!IX.byId.get(botId)) throw new Error('Unknown bot: '+botId);
+    if(opts&&opts.open&&!isRealSendable(m)) throw new Error(realSendError(m));
     const e=addEntry(m,'assign',String(text||''),{assignTo:botId});
     if(opts&&opts.open) sendEntry(e);
     return apiResult(e);
@@ -3149,7 +3190,7 @@ document.addEventListener('click',e=>{
   }
   if((el=q('[data-mail-act]'))){doAct(el.dataset.mailAct);return;}
   if((el=q('[data-mail-send]'))){submitComposer(el.dataset.mailSend==='real');return;}
-  if((el=q('[data-mail-resend]'))){const en=findEntry(el.dataset.mailResend);if(en){const r=sendEntry(en);toast(r?'GitHub opened in a new tab. Press “Submit new issue” there to send it.':'No real teammate is linked to this bot.');paintMail();}return;}
+  if((el=q('[data-mail-resend]'))){const en=findEntry(el.dataset.mailResend);if(en){try{const r=sendEntry(en);toast(r?'GitHub opened in a new tab. Press “Submit new issue” there to send it.':'No real teammate is linked to this bot.');}catch(err){toast(err.message);}paintMail();}return;}
   if((el=q('[data-mail-bulk]'))){bulk(el.dataset.mailBulk);return;}
   if((el=q('[data-open-chat]'))){e.preventDefault();e.stopPropagation();openBotChat(el.dataset.openChat,el);return;}
   if((el=q('[data-chat-chip]'))){
