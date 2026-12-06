@@ -581,7 +581,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 5,
+  version: 6,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -793,16 +793,25 @@ const CONFIG = {
       personality:'calm', gestures:['nods','holds a listing up','tilts the head to judge alignment','taps a tablet'],
       catchphrase:'The work is not finished until it is findable and cleared.',
       tasks:['Drafting a channel matrix for {project}','Checking platform rules and fees for {project}','Preparing a listing and metadata checklist','Planning the signup-page and web release for {project}'],
-      deliverables:['a channel matrix for {project}','a listing checklist for {project}','a web and signup-page plan'] }
+      deliverables:['a channel matrix for {project}','a listing checklist for {project}','a web and signup-page plan'] },
+
+    { id:'corey', name:'Corey', employeeNo:'019', role:'Creative Director', department:'exec', reportsTo:'jamel', chatUrl:'', deskOrder:2, teammateId:'8a7f8074-13be-4412-a5dc-ba53bfd2341d',
+      bio:'Handles the email back-and-forth with co-pilot Corey. Only Jamel-approved content goes out.',
+      look:{ skinTone:'#B17A4C', hairStyle:'twists', hairColor:'#120E0C', hairExtras:['tips'], streakColor:'#E2B84A', outfit:'overshirt', top:'#D4A017', inner:'#2A2C31', tie:'', pants:'#161616', shoes:'#F4F4F6', accent:'#D4A72C', glasses:'tortoiseshell', headset:'neck', monitors:1, screen:'layout' },
+      props:[{type:'corkboard',label:'Storyboard corkboard covered in sketches'},{type:'drawing-tablet',label:'Tablet with stylus'}],
+      personality:'focused', gestures:['tilts the head to judge a frame','taps the tablet','pins a sketch on the board','nods','lifts the headphones'],
+      catchphrase:'Every frame tells the story.',
+      tasks:['Reviewing the storyboard for {project}','Marking frames that still need Jamel\'s sign-off','Writing a note back to co-pilot Corey on {project}','Checking that only approved frames go out for {project}','Pinning sketch frames on the storyboard','Reviewing the visual tone for {project}'],
+      deliverables:['a storyboard pass on {project}','a creative note for Jamel\'s approval','a signed-off frame list for {project}'] }
   ]
 };
 /* =====================================================================
    ART — avatars, desk props, decor (all generated SVG, no images)
    ===================================================================== */
 const HAIR_STYLES=['side-part','undercut','twists','curly','afro','bob','slick','pompadour','fade','top-knot','chonmage'];
-const OUTFITS=['blazer','vest','turtleneck','turtleneck-vest','bomber','cardigan','apron','hoodie','tee'];
-const GLASSES=['','round','wire','pushed-up'];
-const HEADSETS=['','mic','one-ear','over-ear'];
+const OUTFITS=['blazer','vest','turtleneck','turtleneck-vest','overshirt','bomber','cardigan','apron','hoodie','tee'];
+const GLASSES=['','round','wire','pushed-up','tortoiseshell'];
+const HEADSETS=['','mic','one-ear','over-ear','neck'];
 const HATS=['','beret','cap'];
 const PERSONALITIES={energetic:.7,playful:.85,precise:1,focused:1.1,calm:1.35};
 const SCREENS=['code','chart','candles','bars3','layout','spec','social','ledger'];
@@ -843,7 +852,7 @@ function hairSVG(L,layer){
   switch(s){
     case 'side-part': o=cap+`<path d="M15 12.5 Q19 5.5 30 7.6 Q24 7.8 20 11.4 Q17.4 12.4 15 12.5Z" fill="${hi}"/><path d="M19.5 6.6 L18.2 11" stroke="${shade(c,-.5)}" stroke-width=".7"/>`; break;
     case 'undercut': o=`<path d="M13.4 18 Q13 9 17 7.6 L31 7.6 Q35 9 34.6 18 Q33.8 13 31 12 L17 12 Q14.2 13 13.4 18Z" fill="${shade(c,.12)}" opacity=".75"/><path d="M15 12.6 Q15 3.8 25 3.6 Q34 4 33.4 11.6 Q30 9.6 24 10 Q18.6 10.4 15 12.6Z" fill="${c}"/><path d="M18 6 Q24 3.6 30 6.8" stroke="${hi}" stroke-width="1" fill="none"/>`; break;
-    case 'twists': o=cap; for(let i=0;i<7;i++){const x=14.6+i*2.75,y=3.4+Math.abs(3-i)*.9;o+=`<rect x="${x}" y="${y}" width="2.5" height="${8.4-Math.abs(3-i)*.6}" rx="1.25" fill="${i%2?c:hi}"/>`;} o+=`<path d="M13.4 17 Q13.6 13 15 12" stroke="${shade(c,.15)}" stroke-width="1.6" fill="none" opacity=".7"/><path d="M34.6 17 Q34.4 13 33 12" stroke="${shade(c,.15)}" stroke-width="1.6" fill="none" opacity=".7"/>`; break;
+    case 'twists': o=cap; for(let i=0;i<7;i++){const x=14.6+i*2.75,y=3.4+Math.abs(3-i)*.9,h=8.4-Math.abs(3-i)*.6;o+=`<rect x="${x}" y="${y}" width="2.5" height="${h}" rx="1.25" fill="${i%2?c:hi}"/>`; if(ex.includes('streak')||ex.includes('tips')) o+=`<rect x="${x}" y="${y}" width="2.5" height="2.35" rx="1.2" fill="${st}"/>`;} o+=`<path d="M13.4 17 Q13.6 13 15 12" stroke="${shade(c,.15)}" stroke-width="1.6" fill="none" opacity=".7"/><path d="M34.6 17 Q34.4 13 33 12" stroke="${shade(c,.15)}" stroke-width="1.6" fill="none" opacity=".7"/>`; break;
     case 'curly': o=cap; [[15,10],[18,7],[21.5,5.6],[25.5,5.4],[29.5,6.4],[32.6,9],[34,12.6],[14,13.4],[23.5,8.2],[27.8,8.6],[19,9.6]].forEach(([x,y],i)=>o+=`<circle cx="${x}" cy="${y}" r="${2.7}" fill="${i%3?c:hi}"/>`); break;
     case 'afro': [[14,9],[18,5.5],[23,4.2],[28,4.6],[32.5,7],[35,11],[13,13]].forEach(([x,y],i)=>o+=`<circle cx="${x}" cy="${y}" r="3.6" fill="${i%2?c:hi}"/>`); o+=`<path d="M14 15 Q16 10.5 24 10.2 Q32 10.5 34 15 Q30 12.6 24 12.6 Q18 12.6 14 15Z" fill="${c}"/>`; break;
     case 'bob': o=`<path d="M12.6 17 Q13 6.6 24 6 Q34.6 6.4 35.4 19 Q31 11 25 11.4 Q19 12 16.4 15.4 Q14 17 12.6 17Z" fill="${c}"/>`; if(ex.includes('streak')) o+=`<path d="M26.5 6.6 Q32 9 34.6 18" stroke="${st}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`; break;
@@ -877,6 +886,9 @@ function outfitSVG(L){
       break;
     case 'turtleneck':
       s=`<path d="${torsoPath}" fill="${top}"/><rect x="20" y="25.4" width="8" height="3.6" rx="1.5" fill="${shade(top,.08)}"/>`; break;
+    case 'overshirt':
+      s=`<path d="${torsoPath}" fill="${inner}"/><rect x="20" y="25.4" width="8" height="3.6" rx="1.5" fill="${shade(inner,.1)}"/><path d="M15 30.4 Q15 27 19.2 27 L21.4 27 L22.2 46 L14 46Z M33 30.4 Q33 27 28.8 27 L26.6 27 L25.8 46 L34 46Z" fill="${top}"/><path d="M21.4 27 L22.2 46 M26.6 27 L25.8 46" stroke="${shade(top,-.25)}" stroke-width=".6"/><rect x="16.2" y="37.4" width="4" height="3.2" rx=".5" fill="${shade(top,-.18)}"/><rect x="27.8" y="37.4" width="4" height="3.2" rx=".5" fill="${shade(top,-.18)}"/>`;
+      break;
     case 'turtleneck-vest': {
       const v=L.vest||acc;
       s=`<path d="${torsoPath}" fill="${top}"/><rect x="20" y="25.4" width="8" height="3.6" rx="1.5" fill="${shade(top,.1)}"/><path d="M15.6 30.4 L20.4 28 L22.6 46 L14.6 46Z M32.4 30.4 L27.6 28 L25.4 46 L33.4 46Z" fill="${v}"/><rect x="16.2" y="37" width="4" height="3" rx=".6" fill="${shade(v,-.2)}"/><rect x="27.8" y="37" width="4" height="3" rx=".6" fill="${shade(v,-.2)}"/><rect x="28.6" y="32" width="2.6" height="2.4" rx=".4" fill="${shade(v,-.2)}"/>`;
@@ -921,10 +933,12 @@ function avatarSVG(b,opts={}){
   const arm=(x,cls)=>`<g class="${cls}"><rect x="${x}" y="28.6" width="5.2" height="${rolled?9:12.6}" rx="2.6" fill="${sleeve}"/>${rolled?`<rect x="${x}" y="36.2" width="5.2" height="2" rx="1" fill="${shade(sleeve,-.12)}"/><rect x="${x+.5}" y="37.4" width="4.2" height="5.6" rx="2" fill="${skin}"/>`:''}<circle cx="${x+2.6}" cy="43" r="2.5" fill="${skin}"/>${cls==='armL'&&L.watch?`<rect x="${x-0.5}" y="41" width="6.2" height="2.4" rx="0.7" fill="${L.watch}"/><rect x="${x+0.7}" y="41.3" width="3.8" height="1.8" rx="0.3" fill="#F7E7A8"/>`:''}</g>`;
   const g=L.glasses, gl=g==='round'?`<g fill="none" stroke="#1d1d22" stroke-width=".9"><circle cx="20" cy="18.2" r="2.7"/><circle cx="28" cy="18.2" r="2.7"/><path d="M22.7 18 h2.6"/></g>`
     :g==='wire'?`<g fill="none" stroke="#D9D9E2" stroke-width=".6"><circle cx="20" cy="18.2" r="2.6"/><circle cx="28" cy="18.2" r="2.6"/><path d="M22.6 18 h2.8"/></g>`
-    :g==='pushed-up'?`<g fill="none" stroke="#D9D9E2" stroke-width=".7"><circle cx="20.4" cy="10.4" r="2.4"/><circle cx="27.6" cy="10.4" r="2.4"/><path d="M22.8 10.3 h2.4"/></g>`:'';
+    :g==='pushed-up'?`<g fill="none" stroke="#D9D9E2" stroke-width=".7"><circle cx="20.4" cy="10.4" r="2.4"/><circle cx="27.6" cy="10.4" r="2.4"/><path d="M22.8 10.3 h2.4"/></g>`
+    :g==='tortoiseshell'?`<g fill="none"><g stroke="#4A2C18" stroke-width="1.15"><circle cx="20" cy="18.2" r="2.85"/><circle cx="28" cy="18.2" r="2.85"/><path d="M22.7 18 h2.6"/><path d="M17.2 18.2 Q14.8 16.6 13.4 15.6 M30.8 18.2 Q33.2 16.6 34.6 15.6"/></g><g stroke="#C4843A" stroke-width=".5" stroke-dasharray="1.15 .7"><circle cx="20" cy="18.2" r="2.85"/><circle cx="28" cy="18.2" r="2.85"/></g></g>`:'';
   const hs=L.headset, hd=hs==='mic'?`<path d="M13.6 15 Q14 5.4 24 5 Q34 5.4 34.4 15" stroke="#22252c" stroke-width="1.1" fill="none"/><rect x="12" y="14.4" width="3" height="5" rx="1.4" fill="#22252c"/><path d="M13.6 19 Q15 23.6 20 23.4" stroke="#22252c" stroke-width=".8" fill="none"/><circle cx="20.4" cy="23.3" r=".9" fill="#444"/>`
     :hs==='one-ear'?`<rect x="33" y="14.6" width="3" height="5" rx="1.4" fill="#ECECF2"/><path d="M34 19.4 Q33 23.4 28 23.4" stroke="#ECECF2" stroke-width=".8" fill="none"/><circle cx="27.6" cy="23.4" r=".9" fill="#D62E8A"/>`
-    :hs==='over-ear'?`<path d="M12.6 16 Q13 3.6 24 3.2 Q35 3.6 35.4 16" stroke="#1A1A1E" stroke-width="2.2" fill="none"/><rect x="8.4" y="12.4" width="6.4" height="11.2" rx="3" fill="#1A1A1E"/><rect x="9.4" y="13.6" width="4.4" height="8.8" rx="2" fill="#3A3A44"/><rect x="33.2" y="12.4" width="6.4" height="11.2" rx="3" fill="#1A1A1E"/><rect x="34.2" y="13.6" width="4.4" height="8.8" rx="2" fill="#3A3A44"/>`:'';
+    :hs==='over-ear'?`<path d="M12.6 16 Q13 3.6 24 3.2 Q35 3.6 35.4 16" stroke="#1A1A1E" stroke-width="2.2" fill="none"/><rect x="8.4" y="12.4" width="6.4" height="11.2" rx="3" fill="#1A1A1E"/><rect x="9.4" y="13.6" width="4.4" height="8.8" rx="2" fill="#3A3A44"/><rect x="33.2" y="12.4" width="6.4" height="11.2" rx="3" fill="#1A1A1E"/><rect x="34.2" y="13.6" width="4.4" height="8.8" rx="2" fill="#3A3A44"/>`
+    :hs==='neck'?`<g class="neckphones"><path d="M16.2 28.4 Q24 33.2 31.8 28.4" stroke="#1A1A1E" stroke-width="1.7" fill="none"/><rect x="12.2" y="25.8" width="5.4" height="8.4" rx="2.5" fill="#1A1A1E"/><rect x="13" y="26.8" width="3.8" height="6.4" rx="1.7" fill="#3A3A44"/><rect x="30.4" y="25.8" width="5.4" height="8.4" rx="2.5" fill="#1A1A1E"/><rect x="31.2" y="26.8" width="3.8" height="6.4" rx="1.7" fill="#3A3A44"/></g>`:'';
   const pencil=L.pencil?`<g transform="rotate(-28 34 13)"><rect x="32" y="9" width="1.8" height="9" fill="#F2C94C"/><path d="M32 18 L32.9 20 L33.8 18Z" fill="#E8C9A0"/><rect x="32" y="8.2" width="1.8" height="1.2" fill="#E57373"/></g>`:'';
   const beard=(L.hairExtras||[]).includes('beard')?`<path d="M15.4 20 Q16 27.6 24 28 Q32 27.6 32.6 20 Q31 24.4 27.6 24.6 Q24 23 20.4 24.6 Q17 24.4 15.4 20Z" fill="${L.hairColor||'#111'}"/>`:'';
   const stache=(L.hairExtras||[]).includes('mustache')?`<path d="M19.6 21.2 Q21.6 22.8 24 21.6 Q26.4 22.8 28.4 21.2 Q26.2 24 24 23.2 Q21.8 24 19.6 21.2Z" fill="${L.hairColor||'#111'}"/>`:'';
@@ -970,7 +984,7 @@ function propSVG(p,acc){
     case 'tablet': return w(`<rect x="3" y="3" width="14" height="14" rx="2" fill="#141c2e" stroke="#3b4668"/><path d="M5 14 L8.4 10.4 L11 12 L15 6" stroke="#3DD68C" stroke-width="1.4" fill="none"/>`);
     case 'vault-dial': return w(`<circle cx="10" cy="11" r="7" fill="#D4A72C"/><circle cx="10" cy="11" r="4.4" fill="#9C7414"/><path d="M10 4 v2 M17 11 h-2 M10 18 v-2 M3 11 h2" stroke="#1a1405" stroke-width=".9"/><circle cx="10" cy="11" r="1.2" fill="#F1CB5B"/>`);
     case 'drawing-tablet': return w(`<rect x="2" y="6" width="16" height="11" rx="2" fill="#2a2440"/><rect x="4" y="8" width="12" height="7" rx="1" fill="#8B7CF6" opacity=".55"/><path d="M14 3 L18 12" stroke="#F4F1EA" stroke-width="1.2" stroke-linecap="round"/>`);
-    case 'corkboard': return w(`<rect x="2" y="3" width="16" height="13" rx="1" fill="#B9875A" stroke="#7a5534"/><rect x="4" y="5" width="5" height="4" fill="#F4F1EA"/><rect x="11" y="5" width="5" height="3" fill="#C9C1FF"/><rect x="4" y="10.5" width="5" height="3.6" fill="#FFD6E6"/><rect x="11" y="9.6" width="5" height="4.6" fill="#F4F1EA"/>`);
+    case 'corkboard': return w(`<rect x="2" y="3" width="16" height="13" rx="1" fill="#B9875A" stroke="#7a5534"/><rect x="4" y="5" width="5" height="4" fill="#F4F1EA"/><path d="M5 7.2 Q6.5 5.8 8 7.4" stroke="#2a2a30" stroke-width=".45" fill="none"/><rect x="11" y="5" width="5" height="3" fill="#C9C1FF"/><path d="M12 6.2 h3 M12 7.2 h2.4" stroke="#4A3A80" stroke-width=".4"/><rect x="4" y="10.5" width="5" height="3.6" fill="#FFD6E6"/><path d="M5.2 12 Q6.5 11.2 8.2 12.6" stroke="#7A2040" stroke-width=".45" fill="none"/><rect x="11" y="9.6" width="5" height="4.6" fill="#F4F1EA"/><path d="M12.2 11.2 q2 1.6 3.6 0" stroke="#2a2a30" stroke-width=".45" fill="none"/><circle cx="5.2" cy="5.4" r=".45" fill="#C0392B"/><circle cx="12.2" cy="5.4" r=".45" fill="#C0392B"/><circle cx="5.2" cy="10.9" r=".45" fill="#2F6FDE"/><circle cx="12.2" cy="10" r=".45" fill="#C0392B"/>`);
     case 'succulent': return w(`<path d="M6 13 h8 l-1 5 h-6z" fill="#C97B5A"/><ellipse cx="10" cy="10" rx="2" ry="4" fill="#6FCF97"/><ellipse cx="7" cy="11" rx="1.6" ry="3.4" fill="#57B884" transform="rotate(-30 7 11)"/><ellipse cx="13" cy="11" rx="1.6" ry="3.4" fill="#57B884" transform="rotate(30 13 11)"/>`);
     case 'calendar-wall': return w(`<rect x="1.5" y="2.5" width="17" height="15" rx="1.5" fill="#F4F1EA"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${3+c*5}" y="${4.4+r*4.4}" width="4" height="3.4" fill="${['#FFD6E6','#C9F2E2','#FFF0B3','#D6E4FF'][(r+c)%4]}"/>`).join('')).join('')}`);
     case 'candles': return w(`<rect x="1" y="2" width="18" height="16" rx="2" fill="#0d1424"/><path d="M4 6 v9 M8 4 v10 M12 7 v8 M16 3 v8" stroke="#8a95ad" stroke-width=".6"/><rect x="3" y="9" width="2" height="4" fill="#3DD68C"/><rect x="7" y="6" width="2" height="5" fill="#3DD68C"/><rect x="11" y="9" width="2" height="3" fill="#F25F5C"/><rect x="15" y="4" width="2" height="5" fill="#3DD68C"/>`);
@@ -1056,7 +1070,7 @@ function normalize(c){
     if(!b.deliverables.length&&!b.human) b.deliverables=['an update on {project}'];
     b.catchphrase=b.catchphrase||'On it.'; b.personality=b.personality||'precise';
     b.employeeNo=b.employeeNo||''; b.chatUrl=b.chatUrl||''; b.reportsTo=b.reportsTo||'';
-    if(b.checkIns) b.checkIns=true; if(b.deskOrder!=null) b.deskOrder=+b.deskOrder; if(b.lookPlaceholder) b.lookPlaceholder=true;
+    if(b.checkIns) b.checkIns=true; if(b.deskOrder!=null) b.deskOrder=+b.deskOrder; if(b.lookPlaceholder) b.lookPlaceholder=true; if(b.bio) b.bio=String(b.bio); if(b.teammateId) b.teammateId=String(b.teammateId);
   });
   const botIds=new Set(c.bots.map(b=>b.id));
   c.bots.forEach(b=>{if(b.reportsTo&&!botIds.has(b.reportsTo)) b.reportsTo='';});
@@ -1111,6 +1125,11 @@ function migrate(c){
       Object.keys(p.to).forEach(k=>{const cur=b[k]==null?'':b[k], prev=p.from[k]==null?'':p.from[k];
         if(cur===prev || (k==='employeeNo' && !String(cur))) b[k]=p.to[k];});});
     c.version=5;
+  }
+  if((c.version||0)<6){
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
+    c.version=6;
   }
   return c;
 }
@@ -1412,7 +1431,7 @@ function saveUI(){store.set(UI_KEY,JSON.stringify(ui));}
 function colsFor(){const avail=(wrapEl.clientWidth||window.innerWidth)/zoom;return Math.max(1,Math.min(6,Math.floor((avail-G.SPINE-G.RIGHT+G.GAP)/(G.W+G.GAP))));}
 function gestureClass(g){g=String(g).toLowerCase();
   const map=[['kiss','g-kiss'],['glasses','g-glasses'],['wipe','g-wipe'],['fist','g-pump'],['pump','g-pump'],['thumb','g-raise'],['point','g-raise'],['snap','g-raise'],['swatch','g-raise'],['light','g-raise'],
-   ['chin','g-chin'],['steeple','g-steeple'],['tilt','g-tilt'],['squint','g-lean'],['lean','g-lean'],['bounce','g-bounce'],['hop','g-bounce'],['film','g-hold'],['hold','g-hold'],['phone','g-hold'],['unroll','g-hold'],['frame','g-hold'],
+   ['chin','g-chin'],['steeple','g-steeple'],['tilt','g-tilt'],['squint','g-lean'],['lean','g-lean'],['bounce','g-bounce'],['hop','g-bounce'],['film','g-hold'],['hold','g-hold'],['headphone','g-hold'],['phone','g-hold'],['unroll','g-hold'],['frame','g-hold'],
    ['spin','g-raise'],['twirl','g-raise'],['bob','g-bounce'],['slap','g-tap'],['katana','g-raise'],['viewfinder','g-hold'],['megaphone','g-raise'],['frames','g-hold'],['pin','g-stand'],['stand','g-stand'],['tap','g-tap'],['stamp','g-tap'],['jot','g-tap'],['scribble','g-tap'],['measure','g-tap'],['flip','g-tap'],['slide','g-tap'],['drag','g-tap'],['move','g-tap'],['burst','g-tap'],['type','g-tap'],['nod','g-nod']];
   for(const [k,c] of map) if(g.includes(k)) return c; return 'g-nod';}
 function deskHTML(s,b,extra){
@@ -1652,6 +1671,7 @@ function refreshDrawer(full){
     $('#drawerBody').innerHTML=`
       <div class="statusbig"><span class="dot" style="background:${(STATUS[st.type]||STATUS.idle).hex}"></span><div><div>${statusPill(st.type)} ${st.live?'<span class="pill live">Live data</span>':'<span class="badge-sim">Simulated</span>'}</div><div style="margin-top:4px">${esc(st.a.task||'')}</div></div></div>
       <p class="quote">“${esc(b.catchphrase)}”</p>
+      ${b.bio?`<p class="note">${esc(b.bio)}</p>`:''}
       <dl class="kv"><dt>Department</dt><dd><button type="button" class="linkbtn" data-open-room="${esc(d.id)}">${esc(d.name)}</button>${b.isHead?' · head seat':''}</dd>
         <dt>Reports to</dt><dd>${up?`<button type="button" class="linkbtn" data-open-bot="${esc(up.id)}">${esc(up.name)}</button>`:'—'}</dd>
         <dt>Direct reports</dt><dd>${reports.length?reports.map(r=>`<button type="button" class="linkbtn" data-open-bot="${esc(r.id)}">${esc(r.name)}</button>`).join(', '):'—'}</dd>
