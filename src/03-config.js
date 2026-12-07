@@ -53,7 +53,7 @@
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.4,
+  version: 9.5,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -97,7 +97,9 @@ const CONFIG = {
     { id:'it', name:'Information Technology', color:'#A5B4FC', headTitle:'Head of Information Technology',
       strategy:'Keep the tools, pages and automations that run the studio fast and reliable.' },
     { id:'legal', name:'Legal & Rights', color:'#94A3B8', headTitle:'Legal & Rights Director',
-      strategy:'Keep the studio\'s rights, clearances and contracts organized before anything ships.' }
+      strategy:'Keep the studio\'s rights, clearances and contracts organized before anything ships.' },
+    { id:'rnd', name:'Research & Development', color:'#3EB6A8', headTitle:'Head of Research & Development',
+      strategy:'Prove tools and methods in a lab corner before the studio adopts them. Findings go up; owners run what is approved.' }
   ],
   bots: [
     { id:'jamel', name:'Jamel', employeeNo:'', role:'Founder & CEO', department:'exec', reportsTo:'', human:true, isHead:true, chatUrl:'',
@@ -298,6 +300,29 @@ const CONFIG = {
       personality:'focused', gestures:['tilts the head to judge a frame','taps the tablet','pins a sketch on the board','nods','lifts the headphones'],
       catchphrase:'Every frame tells the story.',
       tasks:['Reviewing the storyboard for {project}','Marking frames that still need Jamel\'s sign-off','Writing a note back to co-pilot Corey on {project}','Checking that only approved frames go out for {project}','Pinning sketch frames on the storyboard','Reviewing the visual tone for {project}'],
-      deliverables:['a storyboard pass on {project}','a creative note for Jamel\'s approval','a signed-off frame list for {project}'] }
+      deliverables:['a storyboard pass on {project}','a creative note for Jamel\'s approval','a signed-off frame list for {project}'] },
+    { id:'rndir', teammateId:'793388b8-0ac1-4941-8203-1724745636ba', name:'R&D Director', employeeNo:'020', role:'Head of Research & Development', department:'rnd', reportsTo:'jamel', isHead:true, chatUrl:'',
+      look:{ skinTone:'#9A6240', hairStyle:'undercut', hairColor:'#14110E', hairExtras:[], outfit:'blazer', top:'#1A3A38', inner:'#F4F1EA', tie:'#3EB6A8', pants:'#1C1D24', shoes:'#121214', accent:'#3EB6A8', glasses:'wire', headset:'', monitors:2, screen:'spec' },
+      props:[{type:'scorecard',label:'Tool scorecard'},{type:'clipboard',label:'Stage-gate clipboard'},{type:'folders',label:'Findings folders'}],
+      personality:'precise', gestures:['pushes up the glasses','nods','taps a clipboard','steeples fingers','leans in to review'],
+      catchphrase:'Prove it in the lab. Then hand it to the owner.',
+      tasks:['Reviewing a findings brief','Gating a tool evaluation','Writing a recommendation note','Checking a lab test log'],
+      deliverables:['a findings brief','a recommendation note','a stage-gate decision'] },
+
+    { id:'aiscout', teammateId:'ef1d4dad-21e9-4de4-961d-294e0b653cde', name:'AI Tools Scout', employeeNo:'021', role:'AI Tools & Pipeline Scout', department:'rnd', reportsTo:'rndir', chatUrl:'',
+      look:{ skinTone:'#B07A52', hairStyle:'bob', hairColor:'#1A1410', hairExtras:['streak'], streakColor:'#5EEAD4', outfit:'cardigan', top:'#2A4A55', inner:'#E8F6F4', tie:'', pants:'#1C1D24', shoes:'#F4F4F6', accent:'#5EEAD4', glasses:'pushed-up', headset:'one-ear', monitors:2, screen:'layout' },
+      props:[{type:'schematic',label:'Pipeline schematic'},{type:'tablet',label:'Tool comparison tablet'},{type:'sticky-notes',label:'Score sticky notes'}],
+      personality:'focused', gestures:['pushes up the glasses','tilts the head to compare options','taps a tablet','points at a scorecard'],
+      catchphrase:'Score the tool. Log the test. Keep the likeness out of it.',
+      tasks:['Scoring a tool pipeline','Logging a dry test on a local asset','Comparing pipeline options','Writing a tool scorecard'],
+      deliverables:['a tool scorecard','a pipeline comparison note','a dry-test log'] },
+
+    { id:'autoeng', teammateId:'4c1cb92a-0ac1-487b-b6c8-c8986ebc2336', name:'Automation Engineer', employeeNo:'022', role:'Automation Engineer', department:'rnd', reportsTo:'rndir', chatUrl:'',
+      look:{ skinTone:'#A26842', hairStyle:'fade', hairColor:'#0E0C0A', hairExtras:[], outfit:'vest', top:'#243038', inner:'#E8F6F4', vest:'#2E5A54', tie:'', pants:'#2E3240', shoes:'#17171C', accent:'#3EB6A8', glasses:'', headset:'', pencil:true, rolledSleeves:true, monitors:3, screen:'code' },
+      props:[{type:'breadboard',label:'Mini test bench'},{type:'prototype',label:'Dry-run tool box'},{type:'ruler',label:'Check ruler'}],
+      personality:'precise', gestures:['taps a test bench','nods','scribbles a note','leans in to review'],
+      catchphrase:'Dry-run first. Then document the tool.',
+      tasks:['Building a small office-check tool','Dry-running a validator','Tightening a test script','Documenting a lab tool'],
+      deliverables:['a dry-run tool','a validator check','lab tool notes'] }
   ]
 };

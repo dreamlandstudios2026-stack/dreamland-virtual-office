@@ -152,6 +152,18 @@ function migrate(c){
     c.mailbox=mb;
     c.version=9.4;
   }
+  if((c.version||0)<9.5){
+    if(!c.departments.some(d=>d.id==='rnd')){
+      const rec=clone(CONFIG.departments.find(d=>d.id==='rnd'));
+      if(rec){
+        const i=c.departments.findIndex(d=>d.id==='legal');
+        if(i>=0) c.departments.splice(i+1,0,rec); else c.departments.push(rec);
+      }
+    }
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
+    c.version=9.5;
+  }
   return c;
 }
 function loadConfig(){
