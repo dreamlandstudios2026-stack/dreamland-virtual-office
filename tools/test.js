@@ -25,13 +25,13 @@ function expect(name, cond, extra){
 
   const avatars = await page.locator('.av').count();
   const rooms = await page.locator('.room').count();
-  expect('avatars', avatars>=23, avatars);
-  expect('rooms include studio+ventures', rooms>=10 && await page.locator('.room[data-room="studio"]').count()===1 && await page.locator('.room[data-room="ventures"]').count()===1, rooms);
+  expect('avatars', avatars>=26, avatars);
+  expect('rooms include studio+ventures+rnd', rooms>=11 && await page.locator('.room[data-room="studio"]').count()===1 && await page.locator('.room[data-room="ventures"]').count()===1 && await page.locator('.room[data-room="rnd"]').count()===1, rooms);
 
   const cfg0 = await page.evaluate(()=>officeAPI.getConfig());
   const by = Object.fromEntries(cfg0.bots.map(b=>[b.id,b]));
   const ids = cfg0.bots.map(b=>b.id);
-  const need = ['botmanager','djscribbles','genjitsu','joe','creator','legaldir','findir','proddir','pubdir','pageorg','trader','traderscout','strategylab','ben','corey'];
+  const need = ['botmanager','djscribbles','genjitsu','joe','creator','legaldir','findir','proddir','pubdir','pageorg','trader','traderscout','strategylab','ben','corey','rndir','aiscout','autoeng'];
   expect('roster ids', need.every(id=>ids.includes(id)), need.filter(id=>!ids.includes(id)).join(','));
   expect('labels 010/011/012', by.genjitsu.employeeNo==='010' && by.genjitsu.role==='Genjitsu Manager' && by.genjitsu.reportsTo==='architect'
     && by.djscribbles.employeeNo==='011' && by.djscribbles.role==='Ghostwriter and Screenwriter' && by.djscribbles.reportsTo==='architect'
@@ -44,7 +44,7 @@ function expect(name, cond, extra){
   expect('creator in studio under 015', by.creator.department==='studio' && by.creator.reportsTo==='proddir' && by.creator.employeeNo==='017' && by.creator.lookPlaceholder);
   expect('page organizer under 016', by.pageorg.role==='Web & Digital Platforms Lead' && by.pageorg.reportsTo==='pubdir' && by.pageorg.employeeNo==='018');
   expect('side ventures', by.joe.department==='ventures' && by.joe.reportsTo==='jamel' && by.trader.department==='ventures' && by.trader.reportsTo==='jamel' && cfg0.departments.some(d=>d.id==='ventures'&&d.placeholder));
-  expect('version 9.4', cfg0.version===9.4, cfg0.version);
+  expect('version 9.5', cfg0.version===9.5, cfg0.version);
   expect('trader scout + strategy lab in ventures', by.traderscout && by.traderscout.teammateId==='6e6760de-d032-4c97-a144-75d1e0ca370e' && by.traderscout.department==='ventures' && by.traderscout.reportsTo==='jamel' && by.traderscout.employeeNo==='' && by.strategylab && by.strategylab.teammateId==='7ea45570-c8a4-4242-8cbc-424a6c82154c' && by.strategylab.department==='ventures' && by.strategylab.reportsTo==='jamel' && by.strategylab.employeeNo==='');
   expect('corey 019 in HQ under Jamel', by.corey && by.corey.employeeNo==='019' && by.corey.role==='Creative Director' && by.corey.department==='exec' && by.corey.reportsTo==='jamel' && by.corey.deskOrder===2 && by.corey.teammateId==='8a7f8074-13be-4412-a5dc-ba53bfd2341d');
   const coreyChain = await page.evaluate(()=>officeAPI.chainOf('corey').map(b=>b.employeeNo?b.name+' '+b.employeeNo:b.name).join(' → '));
@@ -57,6 +57,40 @@ function expect(name, cond, extra){
     return a.left>=r.left-8 && a.right<=r.right+8;
   }));
 
+  expect('rnd department reports through 020 to Jamel', cfg0.departments.some(d=>d.id==='rnd'&&d.name==='Research & Development'&&d.headTitle==='Head of Research & Development')
+    && by.rndir && by.rndir.employeeNo==='020' && by.rndir.role==='Head of Research & Development' && by.rndir.department==='rnd' && by.rndir.reportsTo==='jamel' && by.rndir.isHead && by.rndir.teammateId==='793388b8-0ac1-4941-8203-1724745636ba'
+    && by.aiscout && by.aiscout.employeeNo==='021' && by.aiscout.role==='AI Tools & Pipeline Scout' && by.aiscout.department==='rnd' && by.aiscout.reportsTo==='rndir' && by.aiscout.teammateId==='ef1d4dad-21e9-4de4-961d-294e0b653cde'
+    && by.autoeng && by.autoeng.employeeNo==='022' && by.autoeng.role==='Automation Engineer' && by.autoeng.department==='rnd' && by.autoeng.reportsTo==='rndir' && by.autoeng.teammateId==='4c1cb92a-0ac1-487b-b6c8-c8986ebc2336');
+  const rndChain = await page.evaluate(()=>officeAPI.chainOf('aiscout').map(b=>b.employeeNo?b.name+' '+b.employeeNo:b.name).join(' → '));
+  expect('021 chain', rndChain==='AI Tools Scout 021 → R&D Director 020 → Jamel', rndChain);
+  expect('rnd desks sit in the R&D room', await page.locator('.av[data-bot="rndir"]').count()===1 && await page.locator('.av[data-bot="aiscout"]').count()===1 && await page.locator('.av[data-bot="autoeng"]').count()===1 && await page.evaluate(()=>{
+    const room=document.querySelector('.room[data-room="rnd"]');
+    if(!room) return false;
+    const r=room.getBoundingClientRect();
+    return ['rndir','aiscout','autoeng'].every(id=>{
+      const seat=document.querySelector('[data-desk="'+id+'"]');
+      if(!seat) return false;
+      const a=seat.getBoundingClientRect();
+      return a.left>=r.left-8 && a.right<=r.right+8 && a.top>=r.top-8 && a.bottom<=r.bottom+8;
+    });
+  }));
+  expect('rnd room has lab decor', await page.evaluate(()=>{
+    const room=document.querySelector('.room[data-room="rnd"]');
+    if(!room) return false;
+    const r=room.getBoundingClientRect();
+    const decos=[...document.querySelectorAll('.deco')].filter(el=>{
+      const a=el.getBoundingClientRect();
+      return a.left>=r.left-8 && a.right<=r.right+8 && a.top>=r.top-8 && a.bottom<=r.bottom+24;
+    });
+    const marks=decos.map(el=>el.innerHTML);
+    return marks.some(h=>h.includes('viewBox="0 0 120 44"')) && marks.some(h=>h.includes('viewBox="0 0 66 56"'));
+  }));
+  expect('rnd public fields only (no private brief copy)', await page.evaluate(()=>{
+    const ids=new Set(['rndir','aiscout','autoeng']);
+    const bots=officeAPI.getConfig().bots.filter(b=>ids.has(b.id));
+    const blob=JSON.stringify(bots);
+    return !/4000|\$4,000|Remote Work|Side Hustle|Digital Nomad|RND-001|RND-002|020-001|020-002/i.test(blob);
+  }));
 
   const chain = await page.evaluate(()=>officeAPI.chainOf('content').map(b=>b.employeeNo?b.name+' '+b.employeeNo:b.name).join(' → '));
   expect('007 chain', chain==='Content Strategist 007 → Audience Growth 003 → Ted 001 → Jamel', chain);
@@ -222,7 +256,7 @@ function expect(name, cond, extra){
     };
   });
   console.log('v5 migration', JSON.stringify(mig));
-  expect('v9.4 migration version (from v4)', mig.version===9.4, mig.version);
+  expect('v9.5 migration version (from v4)', mig.version===9.5, mig.version);
   expect('v6 adds Corey', await v4page.evaluate(()=>{const c=officeAPI.getConfig(); const b=c.bots.find(x=>x.id==='corey'); return !!(b&&b.employeeNo==='019'&&b.reportsTo==='jamel'&&b.department==='exec');}));
   expect('v5 adds studio + heads', mig.studio && mig.heads);
   expect('v5 renames legal/finance', mig.legalName==='Legal & Rights' && mig.financeName==='Finance & Budget', mig.legalName+' / '+mig.financeName);
@@ -323,7 +357,7 @@ function expect(name, cond, extra){
         keep:c.mailbox.read['real|keep-me']===true,
         note:(c.mailbox.thread['m|analyst|1|approval']||[]).map(e=>e.action+':'+e.text).join(),repo:c.settings.issueRepo,mbv:c.mailbox.v,every:c.settings.realMailEveryMs,ghevery:c.settings.githubEveryMs,report:c.settings.reportLabel};});
     console.log('v7 migration', JSON.stringify(r));
-    expect('v6->v9.4 version (live and saved)', r.version===9.4 && r.savedVersion===9.4, r.version);
+    expect('v6->v9.5 version (live and saved)', r.version===9.5 && r.savedVersion===9.5, r.version);
     expect('v6->v7 fills teammate ids, keeps user-set one', r.ted==='7ef64372-2ef1-4eb8-b3ac-9f90383f9cc1' && r.corey==='USER-SET-KEEP' && !r.jamel);
     expect('v9.4 drops seeded memo state, keeps real keys', r.keep===true && r.read==null && r.arch==null && r.flag==null && r.mbv===7, JSON.stringify(r));
     expect('v9.4 drops seeded memo thread notes', !r.note, r.note);
@@ -892,7 +926,7 @@ function expect(name, cond, extra){
     await xp.addInitScript(cfg=>{if(!localStorage.getItem('__seeded')){localStorage.setItem('__seeded','1');localStorage.setItem('dreamland-virtual-office:v2',JSON.stringify(cfg));}},v8);
     await xp.goto(fileUrl); await xp.waitForTimeout(1000);
     const vr=await xp.evaluate(()=>{const c=officeAPI.getConfig();const saved=JSON.parse(localStorage.getItem('dreamland-virtual-office:v2'));return {v:c.version,sv:saved.version};});
-    expect('v8->v9.4 version (live and saved)', vr.v===9.4&&vr.sv===9.4, JSON.stringify(vr));
+    expect('v8->v9.5 version (live and saved)', vr.v===9.5&&vr.sv===9.5, JSON.stringify(vr));
     await xctx.close();
   }
 
@@ -909,7 +943,7 @@ function expect(name, cond, extra){
       return {v:c.version,sv:saved.version,
         tsc:b.traderscout&&[b.traderscout.teammateId,b.traderscout.department,b.traderscout.reportsTo],
         stl:b.strategylab&&[b.strategylab.teammateId,b.strategylab.department,b.strategylab.reportsTo]};});
-    expect('v9->v9.4 version (live and saved)', yr.v===9.4&&yr.sv===9.4, JSON.stringify(yr));
+    expect('v9->v9.5 version (live and saved)', yr.v===9.5&&yr.sv===9.5, JSON.stringify(yr));
     expect('v9->v9.3 adds TSC and STL', Array.isArray(yr.tsc)&&yr.tsc[0]==='6e6760de-d032-4c97-a144-75d1e0ca370e'&&yr.tsc[1]==='ventures'&&yr.tsc[2]==='jamel'&&Array.isArray(yr.stl)&&yr.stl[0]==='7ea45570-c8a4-4242-8cbc-424a6c82154c'&&yr.stl[1]==='ventures'&&yr.stl[2]==='jamel', JSON.stringify(yr));
     await yctx.close();
   }
@@ -951,9 +985,39 @@ function expect(name, cond, extra){
         boxSeeded:officeAPI.mailbox().filter(m=>String(m.id).startsWith('m|')||(m.type==='problem'&&!m.real)).map(m=>m.id)
       };
     });
-    expect('v9.3->v9.4 version (live and saved)', zr.v===9.4&&zr.sv===9.4, JSON.stringify(zr));
+    expect('v9.3->v9.5 version (live and saved)', zr.v===9.5&&zr.sv===9.5, JSON.stringify(zr));
     expect('v9.4 removes synthetic problem/blocker state, keeps real and chat', zr.seededLeft.length===0 && zr.keepReal && zr.keepLiveRead && zr.keepChat && zr.liveIds.join()==='live|ted|1|report' && zr.boxSeeded.length===0, JSON.stringify(zr));
     await zctx.close();
+  }
+
+  // v9.4 -> v9.5 adds the Research & Development department and 020-022 if they were missing
+  {
+    const v94=JSON.parse(JSON.stringify(cfg0)); v94.version=9.4;
+    v94.departments=v94.departments.filter(d=>d.id!=='rnd');
+    v94.bots=v94.bots.filter(b=>b.id!=='rndir'&&b.id!=='aiscout'&&b.id!=='autoeng');
+    const rctx=await browser.newContext({viewport:{width:1200,height:800}});
+    const rp=await rctx.newPage();
+    await rp.addInitScript(cfg=>{if(!localStorage.getItem('__seeded')){localStorage.setItem('__seeded','1');localStorage.setItem('dreamland-virtual-office:v2',JSON.stringify(cfg));}},v94);
+    await rp.goto(fileUrl); await rp.waitForTimeout(1000);
+    const rr=await rp.evaluate(()=>{const c=officeAPI.getConfig();const b=Object.fromEntries(c.bots.map(x=>[x.id,x]));
+      const saved=JSON.parse(localStorage.getItem('dreamland-virtual-office:v2'));
+      const dept=c.departments.find(d=>d.id==='rnd');
+      const legalI=c.departments.findIndex(d=>d.id==='legal');
+      const rndI=c.departments.findIndex(d=>d.id==='rnd');
+      return {v:c.version,sv:saved.version,
+        dept:dept&&[dept.name,dept.headTitle],
+        afterLegal:legalI>=0&&rndI===legalI+1,
+        dir:b.rndir&&[b.rndir.teammateId,b.rndir.department,b.rndir.reportsTo,b.rndir.employeeNo,!!b.rndir.isHead],
+        scout:b.aiscout&&[b.aiscout.teammateId,b.aiscout.department,b.aiscout.reportsTo,b.aiscout.employeeNo],
+        eng:b.autoeng&&[b.autoeng.teammateId,b.autoeng.department,b.autoeng.reportsTo,b.autoeng.employeeNo],
+        boxSeeded:officeAPI.mailbox().filter(m=>String(m.id).startsWith('m|')).length};});
+    expect('v9.4->v9.5 version (live and saved)', rr.v===9.5&&rr.sv===9.5, JSON.stringify(rr));
+    expect('v9.4->v9.5 adds R&D zone after Legal', Array.isArray(rr.dept)&&rr.dept[0]==='Research & Development'&&rr.dept[1]==='Head of Research & Development'&&rr.afterLegal===true, JSON.stringify(rr));
+    expect('v9.4->v9.5 adds 020-022', Array.isArray(rr.dir)&&rr.dir[0]==='793388b8-0ac1-4941-8203-1724745636ba'&&rr.dir[1]==='rnd'&&rr.dir[2]==='jamel'&&rr.dir[3]==='020'&&rr.dir[4]===true
+      && Array.isArray(rr.scout)&&rr.scout[0]==='ef1d4dad-21e9-4de4-961d-294e0b653cde'&&rr.scout[1]==='rnd'&&rr.scout[2]==='rndir'&&rr.scout[3]==='021'
+      && Array.isArray(rr.eng)&&rr.eng[0]==='4c1cb92a-0ac1-487b-b6c8-c8986ebc2336'&&rr.eng[1]==='rnd'&&rr.eng[2]==='rndir'&&rr.eng[3]==='022', JSON.stringify(rr));
+    expect('v9.5 keeps mailbox free of seeded memos', rr.boxSeeded===0, rr.boxSeeded);
+    await rctx.close();
   }
 
   // =====================================================================
