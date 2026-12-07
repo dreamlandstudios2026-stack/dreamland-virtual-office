@@ -650,7 +650,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.4,
+  version: 9.5,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -694,7 +694,9 @@ const CONFIG = {
     { id:'it', name:'Information Technology', color:'#A5B4FC', headTitle:'Head of Information Technology',
       strategy:'Keep the tools, pages and automations that run the studio fast and reliable.' },
     { id:'legal', name:'Legal & Rights', color:'#94A3B8', headTitle:'Legal & Rights Director',
-      strategy:'Keep the studio\'s rights, clearances and contracts organized before anything ships.' }
+      strategy:'Keep the studio\'s rights, clearances and contracts organized before anything ships.' },
+    { id:'rnd', name:'Research & Development', color:'#3EB6A8', headTitle:'Head of Research & Development',
+      strategy:'Prove tools and methods in a lab corner before the studio adopts them. Findings go up; owners run what is approved.' }
   ],
   bots: [
     { id:'jamel', name:'Jamel', employeeNo:'', role:'Founder & CEO', department:'exec', reportsTo:'', human:true, isHead:true, chatUrl:'',
@@ -895,7 +897,30 @@ const CONFIG = {
       personality:'focused', gestures:['tilts the head to judge a frame','taps the tablet','pins a sketch on the board','nods','lifts the headphones'],
       catchphrase:'Every frame tells the story.',
       tasks:['Reviewing the storyboard for {project}','Marking frames that still need Jamel\'s sign-off','Writing a note back to co-pilot Corey on {project}','Checking that only approved frames go out for {project}','Pinning sketch frames on the storyboard','Reviewing the visual tone for {project}'],
-      deliverables:['a storyboard pass on {project}','a creative note for Jamel\'s approval','a signed-off frame list for {project}'] }
+      deliverables:['a storyboard pass on {project}','a creative note for Jamel\'s approval','a signed-off frame list for {project}'] },
+    { id:'rndir', teammateId:'793388b8-0ac1-4941-8203-1724745636ba', name:'R&D Director', employeeNo:'020', role:'Head of Research & Development', department:'rnd', reportsTo:'jamel', isHead:true, chatUrl:'',
+      look:{ skinTone:'#9A6240', hairStyle:'undercut', hairColor:'#14110E', hairExtras:[], outfit:'blazer', top:'#1A3A38', inner:'#F4F1EA', tie:'#3EB6A8', pants:'#1C1D24', shoes:'#121214', accent:'#3EB6A8', glasses:'wire', headset:'', monitors:2, screen:'spec' },
+      props:[{type:'scorecard',label:'Tool scorecard'},{type:'clipboard',label:'Stage-gate clipboard'},{type:'folders',label:'Findings folders'}],
+      personality:'precise', gestures:['pushes up the glasses','nods','taps a clipboard','steeples fingers','leans in to review'],
+      catchphrase:'Prove it in the lab. Then hand it to the owner.',
+      tasks:['Reviewing a findings brief','Gating a tool evaluation','Writing a recommendation note','Checking a lab test log'],
+      deliverables:['a findings brief','a recommendation note','a stage-gate decision'] },
+
+    { id:'aiscout', teammateId:'ef1d4dad-21e9-4de4-961d-294e0b653cde', name:'AI Tools Scout', employeeNo:'021', role:'AI Tools & Pipeline Scout', department:'rnd', reportsTo:'rndir', chatUrl:'',
+      look:{ skinTone:'#B07A52', hairStyle:'bob', hairColor:'#1A1410', hairExtras:['streak'], streakColor:'#5EEAD4', outfit:'cardigan', top:'#2A4A55', inner:'#E8F6F4', tie:'', pants:'#1C1D24', shoes:'#F4F4F6', accent:'#5EEAD4', glasses:'pushed-up', headset:'one-ear', monitors:2, screen:'layout' },
+      props:[{type:'schematic',label:'Pipeline schematic'},{type:'tablet',label:'Tool comparison tablet'},{type:'sticky-notes',label:'Score sticky notes'}],
+      personality:'focused', gestures:['pushes up the glasses','tilts the head to compare options','taps a tablet','points at a scorecard'],
+      catchphrase:'Score the tool. Log the test. Keep the likeness out of it.',
+      tasks:['Scoring a tool pipeline','Logging a dry test on a local asset','Comparing pipeline options','Writing a tool scorecard'],
+      deliverables:['a tool scorecard','a pipeline comparison note','a dry-test log'] },
+
+    { id:'autoeng', teammateId:'4c1cb92a-0ac1-487b-b6c8-c8986ebc2336', name:'Automation Engineer', employeeNo:'022', role:'Automation Engineer', department:'rnd', reportsTo:'rndir', chatUrl:'',
+      look:{ skinTone:'#A26842', hairStyle:'fade', hairColor:'#0E0C0A', hairExtras:[], outfit:'vest', top:'#243038', inner:'#E8F6F4', vest:'#2E5A54', tie:'', pants:'#2E3240', shoes:'#17171C', accent:'#3EB6A8', glasses:'', headset:'', pencil:true, rolledSleeves:true, monitors:3, screen:'code' },
+      props:[{type:'breadboard',label:'Mini test bench'},{type:'prototype',label:'Dry-run tool box'},{type:'ruler',label:'Check ruler'}],
+      personality:'precise', gestures:['taps a test bench','nods','scribbles a note','leans in to review'],
+      catchphrase:'Dry-run first. Then document the tool.',
+      tasks:['Building a small office-check tool','Dry-running a validator','Tightening a test script','Documenting a lab tool'],
+      deliverables:['a dry-run tool','a validator check','lab tool notes'] }
   ]
 };
 /* =====================================================================
@@ -918,7 +943,8 @@ const PROP_TYPES={
   'calendar-wall':'Content calendar','candles':'Candlestick chart','award':'Award','nameplate':'Nameplate','plant':'Plant','book':'Book stack',
   'clipboard':'Org-chart clipboard','roster-board':'Roster sticky board','keys':'Car key ring','sedan':'Toy sedan','sold-sign':'SOLD sign',
   'typewriter':'Vintage typewriter','clapperboard':'Clapperboard','drafts':'Crumpled draft pages','torii':'Mini torii gate','tiktok-phone':'Phone with analytics',
-  'viewfinder':'Director\'s viewfinder','directors-chair':'Director\'s chair'
+  'viewfinder':'Director\'s viewfinder','directors-chair':'Director\'s chair',
+  'scorecard':'Tool scorecard','schematic':'Pipeline schematic','breadboard':'Mini test bench'
 };
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function shade(hex,amt){ // amt -1..1
@@ -1096,6 +1122,9 @@ function propSVG(p,acc){
     case 'tiktok-phone': return w(`<rect x="6" y="1.5" width="8" height="14" rx="1.4" fill="#1d2233" stroke="#889"/><path d="M7.6 12 L9.4 9.2 L11 10.4 L13 5.6" stroke="#F2B705" stroke-width="1" fill="none"/><path d="M9 16.4 V18.6 M6.6 18.6 h6.8" stroke="#8892a8" stroke-width="1"/>`);
     case 'viewfinder': return w(`<circle cx="8.2" cy="10" r="5.2" fill="#2A2A30" stroke="#C9A26A" stroke-width="1.2"/><circle cx="8.2" cy="10" r="3.1" fill="none" stroke="#89C4E8" stroke-width="1.1"/><circle cx="8.2" cy="10" r="1.2" fill="#1a1a22"/><rect x="12.8" y="8.4" width="5.4" height="3.2" rx=".6" fill="#3A3A44"/><rect x="17.6" y="9" width="1.6" height="2" fill="#C9A26A"/>`);
     case 'directors-chair': return w(`<path d="M5 18 L7 8 H13 L15 18" stroke="#8A6038" stroke-width="1.3" fill="none"/><path d="M4 18 h12 M6.6 12.4 h6.8" stroke="#8A6038" stroke-width="1.2"/><rect x="6.6" y="3" width="6.8" height="5.4" rx=".6" fill="#C45C2A"/><text x="10" y="7" font-size="3.4" text-anchor="middle" font-weight="800" fill="#F4F1EA" font-family="Inter,sans-serif">DIR</text>`);
+    case 'scorecard': return w(`<rect x="2.5" y="1.8" width="15" height="16.4" rx="1.2" fill="#F4F1EA" stroke="#3EB6A8"/><path d="M5 5.4 h10 M5 8.2 h7 M5 11 h9" stroke="#3A4A48" stroke-width=".7"/><rect x="13.2" y="4.4" width="2.6" height="2.2" rx=".3" fill="#3EB6A8"/><rect x="13.2" y="7.4" width="2.6" height="2.2" rx=".3" fill="#F5B83D"/><rect x="13.2" y="10.4" width="2.6" height="2.2" rx=".3" fill="#7AA2FF"/>`);
+    case 'schematic': return w(`<rect x="1.5" y="2.2" width="17" height="15.6" rx="1.2" fill="#0F1A22" stroke="#3EB6A8"/><circle cx="5" cy="6" r="1.4" fill="none" stroke="#5EEAD4" stroke-width=".8"/><circle cx="15" cy="14" r="1.4" fill="none" stroke="#5EEAD4" stroke-width=".8"/><path d="M6.4 6 H10 V10 H14.2 M10 10 V14 H13.6" stroke="#7AA2FF" stroke-width=".8" fill="none"/><rect x="9" y="9" width="2" height="2" fill="#3EB6A8"/>`);
+    case 'breadboard': return w(`<rect x="1.6" y="5" width="16.8" height="11" rx="1" fill="#E8E2D4" stroke="#8A7A60"/><path d="M4 7.2 h12 M4 9.4 h12 M4 11.6 h12 M4 13.8 h12" stroke="#C9BBA0" stroke-width=".5"/><circle cx="5.2" cy="7.2" r=".55" fill="#3EB6A8"/><circle cx="8.2" cy="9.4" r=".55" fill="#7AA2FF"/><circle cx="11.4" cy="11.6" r=".55" fill="#E0609E"/><circle cx="14.2" cy="13.8" r=".55" fill="#F5B83D"/><path d="M5.2 7.2 C7 5.4 10 5.4 11.4 11.6" stroke="#2A2A30" stroke-width=".7" fill="none"/>`);
     default: return w(`<path d="M7 13 h6 l-1 5 h-4z" fill="#C97B5A"/><circle cx="10" cy="9" r="4.6" fill="#57B884"/>`);
   }
 }
@@ -1125,7 +1154,8 @@ const DECO={
   rug:`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="60" rx="8" fill="#D4A72C" opacity=".14"/><rect x="4" y="4" width="92" height="52" rx="6" fill="none" stroke="#D4A72C" stroke-opacity=".18" vector-effect="non-scaling-stroke"/></svg>`,
   window:`<svg viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10" fill="#8fb4ff" opacity=".25"/><path d="M25 0v10M50 0v10M75 0v10" stroke="#ffffff55" stroke-width=".6"/></svg>`,
   cafe:`<svg viewBox="0 0 80 50"><ellipse cx="40" cy="44" rx="30" ry="5" fill="#000" opacity=".25"/><circle cx="14" cy="34" r="7" fill="#3a4566"/><circle cx="66" cy="34" r="7" fill="#3a4566"/><rect x="37" y="22" width="6" height="20" fill="#555d75"/><ellipse cx="40" cy="20" rx="20" ry="8" fill="#C9A26A"/><rect x="34" y="13" width="5" height="6" rx="1" fill="#F4F1EA"/><rect x="42" y="14" width="5" height="5" rx="1" fill="#F4F1EA"/></svg>`,
-  lamp:`<svg viewBox="0 0 20 40"><path d="M4 10 L16 10 L13 2 L7 2Z" fill="#F1CB5B"/><rect x="9" y="10" width="2" height="26" fill="#555"/><rect x="5" y="35" width="10" height="3" rx="1" fill="#555"/></svg>`
+  lamp:`<svg viewBox="0 0 20 40"><path d="M4 10 L16 10 L13 2 L7 2Z" fill="#F1CB5B"/><rect x="9" y="10" width="2" height="26" fill="#555"/><rect x="5" y="35" width="10" height="3" rx="1" fill="#555"/></svg>`,
+  workbench:`<svg viewBox="0 0 66 56"><rect x="2" y="22" width="62" height="8" rx="1" fill="#8A6038"/><rect x="4" y="30" width="6" height="24" fill="#6E4A2A"/><rect x="56" y="30" width="6" height="24" fill="#6E4A2A"/><rect x="6" y="8" width="28" height="16" rx="1.5" fill="#1A2430" stroke="#3EB6A8" stroke-width="1.2"/><rect x="8" y="10.5" width="24" height="11" fill="#0E1822"/><path d="M10 18 L16 13 L20 16 L26 11" stroke="#5EEAD4" stroke-width="1.1" fill="none"/><rect x="36" y="12" width="24" height="12" rx="1" fill="#EEF1F7" stroke="#9aa6c0"/><path d="M39 16 h10 M39 19 h7" stroke="#3EB6A8" stroke-width="1.1"/><rect x="14" y="26" width="10" height="4" rx=".6" fill="#C9A26A"/><rect x="28" y="26" width="8" height="4" rx=".6" fill="#3EB6A8"/><circle cx="48" cy="28" r="2.2" fill="#F5B83D"/></svg>`
 };
 /* =====================================================================
    STATE & PERSISTENCE
@@ -1280,6 +1310,18 @@ function migrate(c){
     mb.live=(mb.live||[]).filter(m=>m && !seeded(m.id) && !m.simulated);
     c.mailbox=mb;
     c.version=9.4;
+  }
+  if((c.version||0)<9.5){
+    if(!c.departments.some(d=>d.id==='rnd')){
+      const rec=clone(CONFIG.departments.find(d=>d.id==='rnd'));
+      if(rec){
+        const i=c.departments.findIndex(d=>d.id==='legal');
+        if(i>=0) c.departments.splice(i+1,0,rec); else c.departments.push(rec);
+      }
+    }
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
+    c.version=9.5;
   }
   return c;
 }
@@ -1626,7 +1668,11 @@ function buildFloor(){
     // furniture (floor coordinates so it can be z-sorted with avatars)
     if(t.kind==='dept'){
       const hs=t.headSeat;
-      h+=deco('plant',t.x+10,t.y+t.h-54,26,36)+deco('plant',t.x+t.w-36,t.y+96,26,36)+deco('shelf',t.x+12,t.y+100,46,32);
+      if(t.id==='rnd'){
+        h+=deco('whiteboard',t.x+8,t.y+96,92,36,t.y+20)+deco('workbench',t.x+t.w-78,t.y+96,66,56,t.y+20)+deco('plant',t.x+10,t.y+t.h-54,26,36)+deco('lamp',t.x+t.w-28,t.y+t.h-64,14,30);
+      } else {
+        h+=deco('plant',t.x+10,t.y+t.h-54,26,36)+deco('plant',t.x+t.w-36,t.y+96,26,36)+deco('shelf',t.x+12,t.y+100,46,32);
+      }
       if(t.head){h+=chairHTML(hs,true,t.head)+deskHTML(hs,t.head,'gold')+tagHTML(LAYOUT.seats[t.head.id],t.head,'head');}
       else if(t.dept.headBotId&&IX.byId.get(t.dept.headBotId)){const hb=IX.byId.get(t.dept.headBotId),hd=IX.dept.get(hb.department);h+=chairHTML(hs,true)+deskHTML(hs,null,'gold open')+`<div class="placard" style="left:${hs.deskX-84}px;top:${hs.deskTop-16}px;width:168px;z-index:${hs.deskTop+40}" title="Sits in ${esc(hd?hd.name:'another room')}">★ Led by ${esc(hb.name)} · ${esc(hd&&hd.id==='exec'?'Exec HQ':hd?hd.name:'')}</div>`;}
       else{h+=chairHTML(hs,true)+deskHTML(hs,null,'gold open')+`<button type="button" class="hire head" data-hire="${esc(t.id)}" data-head="1" style="left:${hs.deskX-42}px;top:${hs.deskTop+34}px;z-index:${hs.deskTop+40}">＋ Hire head</button>`;}

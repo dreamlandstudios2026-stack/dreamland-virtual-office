@@ -6,6 +6,13 @@
 
 Tests: `cd tools && node test.js` (uses /usr/bin/google-chrome via playwright-core). `shots.js` takes screenshots at a fixed daytime clock (Mon Dec 7 2026, 11:07 AM PT).
 
+
+## Research & Development (v9.5)
+
+- Adds a Research & Development lab/workshop room at the end of the floor (after Legal & Rights; on a 3- or 4-column desktop it shares the last row with IT and Legal).
+- Desks: Employee 020 R&D Director (Head of Research & Development, reports to Jamel), Employee 021 AI Tools Scout (reports to 020), Employee 022 Automation Engineer (reports to 020). Chat links use each bot's teammate id, same as the other official bots.
+- A v9.4→9.5 migration adds the department and these three desks to saved offices if they were missing. Mailbox behavior is unchanged from v9.4 (real items only; no seeded alerts).
+
 ## Mailbox, replies and real delivery (v9.4)
 
 - The Executive HQ mailbox shows **only real items**: GitHub `office-report` / `office-instruction` issues (and their comments), optional `./data/real-mail.json`, and items created by a user action or `officeAPI.report`. The office no longer generates seeded Problem, Blocker, Approval, Report or Progress memos. A v9.3→9.4 migration clears already-saved synthetic Problem/Blocker (and other `m|…` seeded) mailbox state from `localStorage`.
