@@ -7,6 +7,13 @@
 Tests: `cd tools && node test.js` (uses /usr/bin/google-chrome via playwright-core). `shots.js` takes screenshots at a fixed daytime clock (Mon Dec 7 2026, 11:07 AM PT).
 
 
+
+## Side Ventures — Trading Intelligence Officer (v9.6)
+
+- Adds one desk in Side Ventures, in the bots array right after Strategy Lab, so it sits with Day Trader Bot, Trader Scout and Strategy Lab (before Joe). Name and title: Trading Intelligence Officer. The engine has no code field, so the desk is shown by name (same as Trader Scout and Strategy Lab); code TIO is not printed on the name tag. Reports to Day Trader Bot. Chat link uses teammate id `c30fe57e-cace-445a-b1a4-3d02ce7e0088`.
+- Desk props only: candlestick chart, data terminal, bar chart. No task details, strategy, figures, performance or ranking data on the public page.
+- A v9.5→9.6 migration adds this desk to saved offices if it was missing, inserting it after Strategy Lab when that desk exists. Mailbox behavior is unchanged from v9.4 (real items only; no seeded alerts).
+
 ## Research & Development (v9.5)
 
 - Adds a Research & Development lab/workshop room at the end of the floor (after Legal & Rights; on a 3- or 4-column desktop it shares the last row with IT and Legal).
