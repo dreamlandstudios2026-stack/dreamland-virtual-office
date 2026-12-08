@@ -19,7 +19,8 @@ const PROP_TYPES={
   'clipboard':'Org-chart clipboard','roster-board':'Roster sticky board','keys':'Car key ring','sedan':'Toy sedan','sold-sign':'SOLD sign',
   'typewriter':'Vintage typewriter','clapperboard':'Clapperboard','drafts':'Crumpled draft pages','torii':'Mini torii gate','tiktok-phone':'Phone with analytics',
   'viewfinder':'Director\'s viewfinder','directors-chair':'Director\'s chair',
-  'scorecard':'Tool scorecard','schematic':'Pipeline schematic','breadboard':'Mini test bench'
+  'scorecard':'Tool scorecard','schematic':'Pipeline schematic','breadboard':'Mini test bench',
+  'data-terminal':'Data terminal'
 };
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function shade(hex,amt){ // amt -1..1
@@ -200,6 +201,7 @@ function propSVG(p,acc){
     case 'scorecard': return w(`<rect x="2.5" y="1.8" width="15" height="16.4" rx="1.2" fill="#F4F1EA" stroke="#3EB6A8"/><path d="M5 5.4 h10 M5 8.2 h7 M5 11 h9" stroke="#3A4A48" stroke-width=".7"/><rect x="13.2" y="4.4" width="2.6" height="2.2" rx=".3" fill="#3EB6A8"/><rect x="13.2" y="7.4" width="2.6" height="2.2" rx=".3" fill="#F5B83D"/><rect x="13.2" y="10.4" width="2.6" height="2.2" rx=".3" fill="#7AA2FF"/>`);
     case 'schematic': return w(`<rect x="1.5" y="2.2" width="17" height="15.6" rx="1.2" fill="#0F1A22" stroke="#3EB6A8"/><circle cx="5" cy="6" r="1.4" fill="none" stroke="#5EEAD4" stroke-width=".8"/><circle cx="15" cy="14" r="1.4" fill="none" stroke="#5EEAD4" stroke-width=".8"/><path d="M6.4 6 H10 V10 H14.2 M10 10 V14 H13.6" stroke="#7AA2FF" stroke-width=".8" fill="none"/><rect x="9" y="9" width="2" height="2" fill="#3EB6A8"/>`);
     case 'breadboard': return w(`<rect x="1.6" y="5" width="16.8" height="11" rx="1" fill="#E8E2D4" stroke="#8A7A60"/><path d="M4 7.2 h12 M4 9.4 h12 M4 11.6 h12 M4 13.8 h12" stroke="#C9BBA0" stroke-width=".5"/><circle cx="5.2" cy="7.2" r=".55" fill="#3EB6A8"/><circle cx="8.2" cy="9.4" r=".55" fill="#7AA2FF"/><circle cx="11.4" cy="11.6" r=".55" fill="#E0609E"/><circle cx="14.2" cy="13.8" r=".55" fill="#F5B83D"/><path d="M5.2 7.2 C7 5.4 10 5.4 11.4 11.6" stroke="#2A2A30" stroke-width=".7" fill="none"/>`);
+    case 'data-terminal': return w(`<rect x="2" y="2" width="16" height="12" rx="1.4" fill="#101820" stroke="#C4783A" stroke-width=".8"/><rect x="3.4" y="3.4" width="13.2" height="9.2" rx=".6" fill="#0B141C"/><path d="M5 6 h6 M5 8.2 h8 M5 10.4 h5" stroke="#7DDBB0" stroke-width=".8"/><path d="M13.2 5.2 l1.6 2.2 -1.6 2.2" stroke="#F1CB5B" stroke-width=".8" fill="none"/><rect x="7.2" y="14.2" width="5.6" height="1.4" rx=".4" fill="#3A4454"/><rect x="5.4" y="15.6" width="9.2" height="1.6" rx=".4" fill="#2A3342"/>`);
     default: return w(`<path d="M7 13 h6 l-1 5 h-4z" fill="#C97B5A"/><circle cx="10" cy="9" r="4.6" fill="#57B884"/>`);
   }
 }

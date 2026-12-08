@@ -164,6 +164,25 @@ function migrate(c){
     CONFIG.bots.forEach(b=>{if(!ids.has(b.id)) c.bots.push(clone(b));});
     c.version=9.5;
   }
+  if((c.version||0)<9.6){
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    CONFIG.bots.forEach(b=>{
+      if(ids.has(b.id)) return;
+      if(b.id==='tradingintel'){
+        let idx=-1;
+        for(const id of ['strategylab','traderscout','trader']){
+          idx=c.bots.findIndex(x=>x.id===id);
+          if(idx>=0) break;
+        }
+        if(idx>=0) c.bots.splice(idx+1,0,clone(b));
+        else c.bots.push(clone(b));
+      } else {
+        c.bots.push(clone(b));
+      }
+      ids.add(b.id);
+    });
+    c.version=9.6;
+  }
   return c;
 }
 function loadConfig(){

@@ -53,7 +53,7 @@
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.5,
+  version: 9.6,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -220,6 +220,14 @@ const CONFIG = {
       catchphrase:'Test it on paper before it leaves this desk.',
       tasks:['Backtesting a model on paper','Updating the paper portfolio notes','Drafting a gated proposal for Day Trader Bot','Researching a model assumption'],
       deliverables:['a paper backtest write-up','an updated paper-portfolio note','a gated proposal for Day Trader Bot'] },
+
+    { id:'tradingintel', teammateId:'c30fe57e-cace-445a-b1a4-3d02ce7e0088', name:'Trading Intelligence Officer', employeeNo:'', role:'Trading Intelligence Officer', department:'ventures', reportsTo:'trader', chatUrl:'',
+      look:{ skinTone:'#8E5A3A', hairStyle:'fade', hairColor:'#120E0C', hairExtras:[], outfit:'vest', top:'#1C2A32', inner:'#E7EEF2', tie:'#C4783A', pants:'#2A2D33', shoes:'#17171C', accent:'#C4783A', glasses:'wire', headset:'', monitors:2, screen:'chart' },
+      props:[{type:'candles',label:'Candlestick chart'},{type:'data-terminal',label:'Data terminal'},{type:'chart',label:'Bar chart'}],
+      personality:'precise', gestures:['leans in to review','taps the terminal','pushes up the glasses','nods'],
+      catchphrase:'Charts on the terminal.',
+      tasks:['Reviewing charts at the data terminal','Checking a chart on the desk','Updating a desk chart'],
+      deliverables:['a chart note'] },
 
     { id:'pageorg', teammateId:'6a236da3-5c48-46e8-84b4-a5a90481a596', name:'Page Organizer', employeeNo:'018', role:'Web & Digital Platforms Lead', department:'marketing', reportsTo:'pubdir', chatUrl:'',
       look:{ skinTone:'#D3A27C', hairStyle:'top-knot', hairColor:'#1D1715', hairExtras:['streak'], streakColor:'#8B7CF6', outfit:'hoodie', top:'#B9AEF5', inner:'#B9AEF5', tie:'', pants:'#17171C', shoes:'#F6C6DA', accent:'#8B7CF6', glasses:'', headset:'', monitors:1, screen:'layout' },
