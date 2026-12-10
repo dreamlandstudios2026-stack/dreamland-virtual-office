@@ -40,9 +40,15 @@ function normalize(c){
     b.props=Array.isArray(b.props)?b.props.filter(p=>p&&p.type):[];
     b.gestures=Array.isArray(b.gestures)?b.gestures:[]; b.tasks=Array.isArray(b.tasks)?b.tasks.filter(Boolean):[];
     b.deliverables=Array.isArray(b.deliverables)?b.deliverables.filter(Boolean):[];
-    if(!b.tasks.length&&!b.human) b.tasks=['Working on {project}','Reviewing notes for {project}'];
-    if(!b.deliverables.length&&!b.human) b.deliverables=['an update on {project}'];
-    b.catchphrase=b.catchphrase||'On it.'; b.personality=b.personality||'precise';
+    if(b.privateDesk) b.privateDesk=true;
+    if(!b.privateDesk){
+      if(!b.tasks.length&&!b.human) b.tasks=['Working on {project}','Reviewing notes for {project}'];
+      if(!b.deliverables.length&&!b.human) b.deliverables=['an update on {project}'];
+      b.catchphrase=b.catchphrase||'On it.';
+    } else {
+      b.tasks=[]; b.deliverables=[]; b.catchphrase='';
+    }
+    b.personality=b.personality||'precise';
     b.employeeNo=b.employeeNo||''; b.chatUrl=b.chatUrl||''; b.reportsTo=b.reportsTo||'';
     if(b.checkIns) b.checkIns=true; if(b.deskOrder!=null) b.deskOrder=+b.deskOrder; if(b.lookPlaceholder) b.lookPlaceholder=true; if(b.bio) b.bio=String(b.bio); if(b.teammateId) b.teammateId=String(b.teammateId);
   });
@@ -183,6 +189,32 @@ function migrate(c){
     });
     c.version=9.6;
   }
+  if((c.version||0)<9.7){
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    const anchors={
+      chartcoach:['tradingintel','strategylab','traderscout','trader'],
+      clippergrok:['chartcoach','tradingintel','strategylab'],
+      sidehustlegrok:['clippergrok','chartcoach','tradingintel'],
+      socialmedia:['content','audience']
+    };
+    CONFIG.bots.forEach(b=>{
+      if(ids.has(b.id)) return;
+      const prefs=anchors[b.id];
+      if(prefs){
+        let idx=-1;
+        for(const id of prefs){
+          idx=c.bots.findIndex(x=>x.id===id);
+          if(idx>=0) break;
+        }
+        if(idx>=0) c.bots.splice(idx+1,0,clone(b));
+        else c.bots.push(clone(b));
+      } else {
+        c.bots.push(clone(b));
+      }
+      ids.add(b.id);
+    });
+    c.version=9.7;
+  }
   return c;
 }
 function loadConfig(){
@@ -277,7 +309,7 @@ function computeActivity(b,k){
   const type=pickW(b.checkIns
     ?[['work',30],['think',8],['checkin',cin.length?28:0],['handoff',parts.length?10:0],['coffee',8],['break',6],['idle',4]]
     :[['work',52],['think',12],['handoff',parts.length?14:0],['coffee',8],['break',5],['idle',4]],rnd(b.id,k,'act'));
-  const tasks=b.tasks.length?b.tasks:['Working on {project}'];
+  const tasks=b.tasks.length?b.tasks:(b.privateDesk?['At the desk']:['Working on {project}']);
   const task=fill(tasks[Math.floor(rnd(b.id,k,'task')*tasks.length)],b,k);
   if(type==='checkin'&&cin.length){
     const tgt=pickW(cin.map(x=>[x,x.w]),rnd(b.id,k,'cin')); const pb=IX.byId.get(tgt.id); const d=IX.dept.get(pb.department);
@@ -290,7 +322,7 @@ function computeActivity(b,k){
   }
   if(type==='handoff'){
     const p=pickW(parts.map(x=>[x,x.w]),rnd(b.id,k,'partner')); const pb=IX.byId.get(p.id);
-    const dl=b.deliverables.length?b.deliverables:['an update'];
+    const dl=b.deliverables.length?b.deliverables:(b.privateDesk?['a note']:['an update']);
     const deliv=fill(dl[Math.floor(rnd(b.id,k,'deliv')*dl.length)],b,k);
     const verb=p.rel==='up'?'brought':p.rel==='down'?'handed':'synced on';
     const text=p.rel==='peer'?`synced with ${pb.name} on ${deliv}`:`${verb} ${deliv} to ${pb.name}`;

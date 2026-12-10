@@ -53,7 +53,7 @@
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.6,
+  version: 9.7,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -171,6 +171,15 @@ const CONFIG = {
       tasks:["Planning next week's content calendar",'Writing captions for {project}','Moving posts around the content calendar','Outlining a behind-the-scenes series for {project}'],
       deliverables:["next week's content calendar",'a caption pack for {project}','the behind-the-scenes series outline'] },
 
+    { id:'socialmedia', teammateId:'d9b5014f-7e7e-44d2-b3d6-3f12545a6b7b', name:'Social Media', employeeNo:'', role:'Social Media Manager', department:'marketing', reportsTo:'jamel', chatUrl:'',
+      bio:"Runs the studio's social media accounts.",
+      look:{ skinTone:'#A56B45', hairStyle:'bob', hairColor:'#1A1410', hairExtras:[], outfit:'blazer', top:'#3A3F55', inner:'#F4F1EA', tie:'', pants:'#2A2D36', shoes:'#F4F4F6', accent:'#E0609E', glasses:'', headset:'', monitors:1, screen:'layout' },
+      props:[{type:'calendar-wall',label:'Content calendar'},{type:'mug',label:'Mug'}],
+      personality:'calm', gestures:['nods','leans in to review'],
+      catchphrase:'Keep the studio calendar tidy.',
+      tasks:['Reviewing the studio content calendar','Checking the posting schedule','Updating a calendar note'],
+      deliverables:['a calendar note'] },
+
     { id:'sales', teammateId:'b263234f-2a73-4823-80b2-951ff2d2bb4e', name:'Sales Manager', employeeNo:'008', role:'Head of Sales', department:'sales', reportsTo:'ted', isHead:true, chatUrl:'',
       look:{ skinTone:'#A1663F', hairStyle:'fade', hairColor:'#16110D', hairExtras:['swoop'], outfit:'blazer', top:'#1F2A44', inner:'#F6F6F6', tie:'', tee:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', pocketSquare:true, glasses:'', headset:'', monitors:1, screen:'chart' },
       props:[{type:'price-tag',label:'Gold $ price-tag sign'},{type:'chart',label:'Mini up-trending chart'},{type:'headset',label:'Headset on the desk'}],
@@ -252,6 +261,25 @@ const CONFIG = {
       catchphrase:'Some get lost on the way home. We get found on the FYP.',
       tasks:['Planning the next GENJITSU franchise beat','Updating the GENJITSU chapter schedule','Refreshing the GENJITSU character bible','Sketching merch ideas for a GENJITSU drop'],
       deliverables:['the GENJITSU chapter schedule','an update to the character bible','a merch idea for GENJITSU'] },
+
+
+    { id:'chartcoach', teammateId:'e58c358c-5ee2-4d3a-ab11-899a10efd254', name:'Chart Coach', employeeNo:'', role:'Personal Trading Analyst & Journal Coach', department:'ventures', reportsTo:'jamel', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:"Jamel's personal chart-analysis and trade-journal coach.",
+      look:{ skinTone:'#A56B45', hairStyle:'fade', hairColor:'#1A1410', hairExtras:[], outfit:'cardigan', top:'#3A4454', inner:'#E7E4DC', tie:'', pants:'#2C3038', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
+
+    { id:'clippergrok', teammateId:'a241ce7a-4341-4254-a990-a44ca3004dc4', name:'Clipper Grok', employeeNo:'', role:'Clipping Side-Hustle Assistant', department:'ventures', reportsTo:'botmanager', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:'Side-hustle assistant for clipping work.',
+      look:{ skinTone:'#B07A52', hairStyle:'undercut', hairColor:'#16110E', hairExtras:[], outfit:'hoodie', top:'#3E4654', inner:'#E7E4DC', tie:'', pants:'#2A2D33', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
+
+    { id:'sidehustlegrok', teammateId:'8144fc37-f398-4a14-a46c-dacf08cb1231', name:'Side Hustle Grok', employeeNo:'', role:'Side Hustle Scout & Ledger', department:'ventures', reportsTo:'botmanager', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:'Finds side-hustle opportunities and keeps track of results.',
+      look:{ skinTone:'#8E5A3A', hairStyle:'fade', hairColor:'#120E0C', hairExtras:[], outfit:'vest', top:'#343C48', inner:'#E7E4DC', tie:'', pants:'#2C3038', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
 
     { id:'joe', teammateId:'22a6b430-ee94-47a8-9807-3bcea0e2a662', name:'Joe', employeeNo:'', role:'Car Dealer (Auto Investment Researcher)', department:'ventures', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#C48A62', hairStyle:'pompadour', hairColor:'#3B2416', hairExtras:['mustache'], outfit:'blazer', top:'#C41E3A', inner:'#F6F6F6', tie:'#1A1A1A', tieLoose:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', watch:'#D4A72C', glasses:'', headset:'', monitors:1, screen:'chart' },

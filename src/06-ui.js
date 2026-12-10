@@ -113,7 +113,7 @@ function bubbleText(b,st){
   if(st.reaction&&st.bubble) return st.bubble;
   const a=st.a,p=a.partnerId&&IX.byId.get(a.partnerId);
   switch(st.type){
-    case 'work': return b.catchphrase;
+    case 'work': return b.privateDesk?'':b.catchphrase;
     case 'think': return '💭 Thinking it through…';
     case 'handoff': return `📦 ${a.rel==='peer'?'Syncing with':'Handing off to'} ${p?p.name:'a colleague'}`;
     case 'checkin': return `📋 Checking in${p?' with '+p.name:''}`;
