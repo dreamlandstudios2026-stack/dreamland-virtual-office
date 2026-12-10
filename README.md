@@ -8,6 +8,14 @@ Tests: `cd tools && node test.js` (uses /usr/bin/google-chrome via playwright-co
 
 
 
+## All-bots desks (v9.7)
+
+- Adds four desks so every official bot has a place on the office page.
+- Side Ventures, after Trading Intelligence Officer and before Joe: Chart Coach (title: Personal Trading Analyst & Journal Coach, reports to Jamel), Clipper Grok (title: Clipping Side-Hustle Assistant, reports to Bot Manager), Side Hustle Grok (title: Side Hustle Scout & Ledger, reports to Bot Manager). These three are private desks: the page shows only name, title, one generic role line and department. No tasks, deliverables or catchphrases.
+- Marketing, right after Content Strategist (007), in the same room as Audience Growth (003): Social Media (title: Social Media Manager, reports to Jamel). Kept generic: no platform names or account links.
+- A v9.6→9.7 migration adds these desks to saved offices in the same spots. Mailbox behavior is unchanged from v9.4 (real items only; no seeded alerts).
+- There is no current-task or headline field on desks, so no status headlines were added.
+
 ## Side Ventures — Trading Intelligence Officer (v9.6)
 
 - Adds one desk in Side Ventures, in the bots array right after Strategy Lab, so it sits with Day Trader Bot, Trader Scout and Strategy Lab (before Joe). Name and title: Trading Intelligence Officer. The engine has no code field, so the desk is shown by name (same as Trader Scout and Strategy Lab); code TIO is not printed on the name tag. Reports to Day Trader Bot. Chat link uses teammate id `c30fe57e-cace-445a-b1a4-3d02ce7e0088`.

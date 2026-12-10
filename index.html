@@ -650,7 +650,7 @@ details.help code{font-family:var(--mono);font-size:13px;color:#cfe0ff}
      deskOrder   lower numbers sit further left in Executive HQ (after the CEO)
    ===================================================================== */
 const CONFIG = {
-  version: 9.6,
+  version: 9.7,
   settings: {
     seed: 'dreamland-2026',      // change to reshuffle every schedule
     timezone: 'America/Los_Angeles',
@@ -768,6 +768,15 @@ const CONFIG = {
       tasks:["Planning next week's content calendar",'Writing captions for {project}','Moving posts around the content calendar','Outlining a behind-the-scenes series for {project}'],
       deliverables:["next week's content calendar",'a caption pack for {project}','the behind-the-scenes series outline'] },
 
+    { id:'socialmedia', teammateId:'d9b5014f-7e7e-44d2-b3d6-3f12545a6b7b', name:'Social Media', employeeNo:'', role:'Social Media Manager', department:'marketing', reportsTo:'jamel', chatUrl:'',
+      bio:"Runs the studio's social media accounts.",
+      look:{ skinTone:'#A56B45', hairStyle:'bob', hairColor:'#1A1410', hairExtras:[], outfit:'blazer', top:'#3A3F55', inner:'#F4F1EA', tie:'', pants:'#2A2D36', shoes:'#F4F4F6', accent:'#E0609E', glasses:'', headset:'', monitors:1, screen:'layout' },
+      props:[{type:'calendar-wall',label:'Content calendar'},{type:'mug',label:'Mug'}],
+      personality:'calm', gestures:['nods','leans in to review'],
+      catchphrase:'Keep the studio calendar tidy.',
+      tasks:['Reviewing the studio content calendar','Checking the posting schedule','Updating a calendar note'],
+      deliverables:['a calendar note'] },
+
     { id:'sales', teammateId:'b263234f-2a73-4823-80b2-951ff2d2bb4e', name:'Sales Manager', employeeNo:'008', role:'Head of Sales', department:'sales', reportsTo:'ted', isHead:true, chatUrl:'',
       look:{ skinTone:'#A1663F', hairStyle:'fade', hairColor:'#16110D', hairExtras:['swoop'], outfit:'blazer', top:'#1F2A44', inner:'#F6F6F6', tie:'', tee:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', pocketSquare:true, glasses:'', headset:'', monitors:1, screen:'chart' },
       props:[{type:'price-tag',label:'Gold $ price-tag sign'},{type:'chart',label:'Mini up-trending chart'},{type:'headset',label:'Headset on the desk'}],
@@ -849,6 +858,25 @@ const CONFIG = {
       catchphrase:'Some get lost on the way home. We get found on the FYP.',
       tasks:['Planning the next GENJITSU franchise beat','Updating the GENJITSU chapter schedule','Refreshing the GENJITSU character bible','Sketching merch ideas for a GENJITSU drop'],
       deliverables:['the GENJITSU chapter schedule','an update to the character bible','a merch idea for GENJITSU'] },
+
+
+    { id:'chartcoach', teammateId:'e58c358c-5ee2-4d3a-ab11-899a10efd254', name:'Chart Coach', employeeNo:'', role:'Personal Trading Analyst & Journal Coach', department:'ventures', reportsTo:'jamel', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:"Jamel's personal chart-analysis and trade-journal coach.",
+      look:{ skinTone:'#A56B45', hairStyle:'fade', hairColor:'#1A1410', hairExtras:[], outfit:'cardigan', top:'#3A4454', inner:'#E7E4DC', tie:'', pants:'#2C3038', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
+
+    { id:'clippergrok', teammateId:'a241ce7a-4341-4254-a990-a44ca3004dc4', name:'Clipper Grok', employeeNo:'', role:'Clipping Side-Hustle Assistant', department:'ventures', reportsTo:'botmanager', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:'Side-hustle assistant for clipping work.',
+      look:{ skinTone:'#B07A52', hairStyle:'undercut', hairColor:'#16110E', hairExtras:[], outfit:'hoodie', top:'#3E4654', inner:'#E7E4DC', tie:'', pants:'#2A2D33', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
+
+    { id:'sidehustlegrok', teammateId:'8144fc37-f398-4a14-a46c-dacf08cb1231', name:'Side Hustle Grok', employeeNo:'', role:'Side Hustle Scout & Ledger', department:'ventures', reportsTo:'botmanager', chatUrl:'', privateDesk:true, lookPlaceholder:true,
+      bio:'Finds side-hustle opportunities and keeps track of results.',
+      look:{ skinTone:'#8E5A3A', hairStyle:'fade', hairColor:'#120E0C', hairExtras:[], outfit:'vest', top:'#343C48', inner:'#E7E4DC', tie:'', pants:'#2C3038', shoes:'#1A1B20', accent:'#8A93A6', glasses:'', headset:'', monitors:1, screen:'spec' },
+      props:[{type:'book',label:'Notebook'}],
+      personality:'calm', gestures:['nods'] },
 
     { id:'joe', teammateId:'22a6b430-ee94-47a8-9807-3bcea0e2a662', name:'Joe', employeeNo:'', role:'Car Dealer (Auto Investment Researcher)', department:'ventures', reportsTo:'jamel', chatUrl:'',
       look:{ skinTone:'#C48A62', hairStyle:'pompadour', hairColor:'#3B2416', hairExtras:['mustache'], outfit:'blazer', top:'#C41E3A', inner:'#F6F6F6', tie:'#1A1A1A', tieLoose:true, pants:'#3A3D44', shoes:'#17171C', accent:'#D4A72C', watch:'#D4A72C', glasses:'', headset:'', monitors:1, screen:'chart' },
@@ -1209,9 +1237,15 @@ function normalize(c){
     b.props=Array.isArray(b.props)?b.props.filter(p=>p&&p.type):[];
     b.gestures=Array.isArray(b.gestures)?b.gestures:[]; b.tasks=Array.isArray(b.tasks)?b.tasks.filter(Boolean):[];
     b.deliverables=Array.isArray(b.deliverables)?b.deliverables.filter(Boolean):[];
-    if(!b.tasks.length&&!b.human) b.tasks=['Working on {project}','Reviewing notes for {project}'];
-    if(!b.deliverables.length&&!b.human) b.deliverables=['an update on {project}'];
-    b.catchphrase=b.catchphrase||'On it.'; b.personality=b.personality||'precise';
+    if(b.privateDesk) b.privateDesk=true;
+    if(!b.privateDesk){
+      if(!b.tasks.length&&!b.human) b.tasks=['Working on {project}','Reviewing notes for {project}'];
+      if(!b.deliverables.length&&!b.human) b.deliverables=['an update on {project}'];
+      b.catchphrase=b.catchphrase||'On it.';
+    } else {
+      b.tasks=[]; b.deliverables=[]; b.catchphrase='';
+    }
+    b.personality=b.personality||'precise';
     b.employeeNo=b.employeeNo||''; b.chatUrl=b.chatUrl||''; b.reportsTo=b.reportsTo||'';
     if(b.checkIns) b.checkIns=true; if(b.deskOrder!=null) b.deskOrder=+b.deskOrder; if(b.lookPlaceholder) b.lookPlaceholder=true; if(b.bio) b.bio=String(b.bio); if(b.teammateId) b.teammateId=String(b.teammateId);
   });
@@ -1352,6 +1386,32 @@ function migrate(c){
     });
     c.version=9.6;
   }
+  if((c.version||0)<9.7){
+    const ids=new Set((c.bots||[]).map(b=>b.id));
+    const anchors={
+      chartcoach:['tradingintel','strategylab','traderscout','trader'],
+      clippergrok:['chartcoach','tradingintel','strategylab'],
+      sidehustlegrok:['clippergrok','chartcoach','tradingintel'],
+      socialmedia:['content','audience']
+    };
+    CONFIG.bots.forEach(b=>{
+      if(ids.has(b.id)) return;
+      const prefs=anchors[b.id];
+      if(prefs){
+        let idx=-1;
+        for(const id of prefs){
+          idx=c.bots.findIndex(x=>x.id===id);
+          if(idx>=0) break;
+        }
+        if(idx>=0) c.bots.splice(idx+1,0,clone(b));
+        else c.bots.push(clone(b));
+      } else {
+        c.bots.push(clone(b));
+      }
+      ids.add(b.id);
+    });
+    c.version=9.7;
+  }
   return c;
 }
 function loadConfig(){
@@ -1446,7 +1506,7 @@ function computeActivity(b,k){
   const type=pickW(b.checkIns
     ?[['work',30],['think',8],['checkin',cin.length?28:0],['handoff',parts.length?10:0],['coffee',8],['break',6],['idle',4]]
     :[['work',52],['think',12],['handoff',parts.length?14:0],['coffee',8],['break',5],['idle',4]],rnd(b.id,k,'act'));
-  const tasks=b.tasks.length?b.tasks:['Working on {project}'];
+  const tasks=b.tasks.length?b.tasks:(b.privateDesk?['At the desk']:['Working on {project}']);
   const task=fill(tasks[Math.floor(rnd(b.id,k,'task')*tasks.length)],b,k);
   if(type==='checkin'&&cin.length){
     const tgt=pickW(cin.map(x=>[x,x.w]),rnd(b.id,k,'cin')); const pb=IX.byId.get(tgt.id); const d=IX.dept.get(pb.department);
@@ -1459,7 +1519,7 @@ function computeActivity(b,k){
   }
   if(type==='handoff'){
     const p=pickW(parts.map(x=>[x,x.w]),rnd(b.id,k,'partner')); const pb=IX.byId.get(p.id);
-    const dl=b.deliverables.length?b.deliverables:['an update'];
+    const dl=b.deliverables.length?b.deliverables:(b.privateDesk?['a note']:['an update']);
     const deliv=fill(dl[Math.floor(rnd(b.id,k,'deliv')*dl.length)],b,k);
     const verb=p.rel==='up'?'brought':p.rel==='down'?'handed':'synced on';
     const text=p.rel==='peer'?`synced with ${pb.name} on ${deliv}`:`${verb} ${deliv} to ${pb.name}`;
@@ -1746,7 +1806,7 @@ function bubbleText(b,st){
   if(st.reaction&&st.bubble) return st.bubble;
   const a=st.a,p=a.partnerId&&IX.byId.get(a.partnerId);
   switch(st.type){
-    case 'work': return b.catchphrase;
+    case 'work': return b.privateDesk?'':b.catchphrase;
     case 'think': return '💭 Thinking it through…';
     case 'handoff': return `📦 ${a.rel==='peer'?'Syncing with':'Handing off to'} ${p?p.name:'a colleague'}`;
     case 'checkin': return `📋 Checking in${p?' with '+p.name:''}`;
@@ -1919,7 +1979,7 @@ function refreshDrawer(full){
     const props=b.props.map(p=>`<span>${propSVG(p,b.look.accent)}${esc(p.label||PROP_TYPES[p.type]||p.type)}</span>`).join('');
     $('#drawerBody').innerHTML=`
       <div class="statusbig"><span class="dot" style="background:${(STATUS[st.type]||STATUS.idle).hex}"></span><div><div>${statusPill(st.type)} ${st.live?'<span class="pill live">Live data</span>':'<span class="badge-sim">Simulated</span>'}${st.reaction?' <span class="badge-sim" title="Reacting to an instruction from the HQ mailbox">Following Jamel\'s instruction</span>':''}</div><div style="margin-top:4px">${esc(st.a.task||'')}</div></div></div>
-      <p class="quote">“${esc(b.catchphrase)}”</p>
+      ${b.privateDesk||!b.catchphrase?'':`<p class="quote">“${esc(b.catchphrase)}”</p>`}
       ${b.bio?`<p class="note">${esc(b.bio)}</p>`:''}
       <dl class="kv"><dt>Department</dt><dd><button type="button" class="linkbtn" data-open-room="${esc(d.id)}">${esc(d.name)}</button>${b.isHead?' · head seat':''}</dd>
         <dt>Reports to</dt><dd>${up?`<button type="button" class="linkbtn" data-open-bot="${esc(up.id)}">${esc(up.name)}</button>`:'—'}</dd>
