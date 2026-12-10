@@ -25,13 +25,13 @@ function expect(name, cond, extra){
 
   const avatars = await page.locator('.av').count();
   const rooms = await page.locator('.room').count();
-  expect('avatars', avatars>=27, avatars);
+  expect('avatars', avatars>=31, avatars);
   expect('rooms include studio+ventures+rnd', rooms>=11 && await page.locator('.room[data-room="studio"]').count()===1 && await page.locator('.room[data-room="ventures"]').count()===1 && await page.locator('.room[data-room="rnd"]').count()===1, rooms);
 
   const cfg0 = await page.evaluate(()=>officeAPI.getConfig());
   const by = Object.fromEntries(cfg0.bots.map(b=>[b.id,b]));
   const ids = cfg0.bots.map(b=>b.id);
-  const need = ['botmanager','djscribbles','genjitsu','joe','creator','legaldir','findir','proddir','pubdir','pageorg','trader','traderscout','strategylab','ben','corey','rndir','aiscout','autoeng','tradingintel'];
+  const need = ['botmanager','djscribbles','genjitsu','joe','creator','legaldir','findir','proddir','pubdir','pageorg','trader','traderscout','strategylab','ben','corey','rndir','aiscout','autoeng','tradingintel','chartcoach','clippergrok','sidehustlegrok','socialmedia'];
   expect('roster ids', need.every(id=>ids.includes(id)), need.filter(id=>!ids.includes(id)).join(','));
   expect('labels 010/011/012', by.genjitsu.employeeNo==='010' && by.genjitsu.role==='Genjitsu Manager' && by.genjitsu.reportsTo==='architect'
     && by.djscribbles.employeeNo==='011' && by.djscribbles.role==='Ghostwriter and Screenwriter' && by.djscribbles.reportsTo==='architect'
@@ -44,7 +44,7 @@ function expect(name, cond, extra){
   expect('creator in studio under 015', by.creator.department==='studio' && by.creator.reportsTo==='proddir' && by.creator.employeeNo==='017' && by.creator.lookPlaceholder);
   expect('page organizer under 016', by.pageorg.role==='Web & Digital Platforms Lead' && by.pageorg.reportsTo==='pubdir' && by.pageorg.employeeNo==='018');
   expect('side ventures', by.joe.department==='ventures' && by.joe.reportsTo==='jamel' && by.trader.department==='ventures' && by.trader.reportsTo==='jamel' && cfg0.departments.some(d=>d.id==='ventures'&&d.placeholder));
-  expect('version 9.6', cfg0.version===9.6, cfg0.version);
+  expect('version 9.7', cfg0.version===9.7, cfg0.version);
   expect('trader scout + strategy lab in ventures', by.traderscout && by.traderscout.teammateId==='6e6760de-d032-4c97-a144-75d1e0ca370e' && by.traderscout.department==='ventures' && by.traderscout.reportsTo==='jamel' && by.traderscout.employeeNo==='' && by.strategylab && by.strategylab.teammateId==='7ea45570-c8a4-4242-8cbc-424a6c82154c' && by.strategylab.department==='ventures' && by.strategylab.reportsTo==='jamel' && by.strategylab.employeeNo==='');
   expect('corey 019 in HQ under Jamel', by.corey && by.corey.employeeNo==='019' && by.corey.role==='Creative Director' && by.corey.department==='exec' && by.corey.reportsTo==='jamel' && by.corey.deskOrder===2 && by.corey.teammateId==='8a7f8074-13be-4412-a5dc-ba53bfd2341d');
   const coreyChain = await page.evaluate(()=>officeAPI.chainOf('corey').map(b=>b.employeeNo?b.name+' '+b.employeeNo:b.name).join(' → '));
@@ -115,6 +115,48 @@ function expect(name, cond, extra){
     if(!b) return false;
     const blob=JSON.stringify(b);
     return !/BUY|SELL|HOLD|SPY|70\/30|\$|percent|ranking|performance|recalibrat|scoring database|formula|TIO-001/i.test(blob);
+  }));
+
+
+  expect('four new teammate ids', by.chartcoach && by.chartcoach.teammateId==='e58c358c-5ee2-4d3a-ab11-899a10efd254'
+    && by.clippergrok && by.clippergrok.teammateId==='a241ce7a-4341-4254-a990-a44ca3004dc4'
+    && by.sidehustlegrok && by.sidehustlegrok.teammateId==='8144fc37-f398-4a14-a46c-dacf08cb1231'
+    && by.socialmedia && by.socialmedia.teammateId==='d9b5014f-7e7e-44d2-b3d6-3f12545a6b7b');
+  expect('new desk titles, departments, reports-to', by.chartcoach.name==='Chart Coach' && by.chartcoach.role==='Personal Trading Analyst & Journal Coach' && by.chartcoach.department==='ventures' && by.chartcoach.reportsTo==='jamel'
+    && by.clippergrok.name==='Clipper Grok' && by.clippergrok.role==='Clipping Side-Hustle Assistant' && by.clippergrok.department==='ventures' && by.clippergrok.reportsTo==='botmanager'
+    && by.sidehustlegrok.name==='Side Hustle Grok' && by.sidehustlegrok.role==='Side Hustle Scout & Ledger' && by.sidehustlegrok.department==='ventures' && by.sidehustlegrok.reportsTo==='botmanager'
+    && by.socialmedia.name==='Social Media' && by.socialmedia.role==='Social Media Manager' && by.socialmedia.department==='marketing' && by.socialmedia.reportsTo==='jamel');
+  expect('private desks keep only the generic role line', await page.evaluate(()=>{
+    const want={
+      chartcoach:"Jamel's personal chart-analysis and trade-journal coach.",
+      clippergrok:'Side-hustle assistant for clipping work.',
+      sidehustlegrok:'Finds side-hustle opportunities and keeps track of results.'
+    };
+    const bad=/earnings|campaign|ticker|youtube|tiktok|instagram|account|platform|scanner|payout|revenue/i;
+    return Object.keys(want).every(id=>{
+      const b=officeAPI.getConfig().bots.find(x=>x.id===id);
+      if(!b||!b.privateDesk) return false;
+      if(b.bio!==want[id]) return false;
+      if((b.tasks||[]).length|| (b.deliverables||[]).length || b.catchphrase) return false;
+      const blob=JSON.stringify({name:b.name,role:b.role,bio:b.bio,department:b.department,props:b.props});
+      return !bad.test(blob);
+    });
+  }));
+  expect('social media desk stays generic', await page.evaluate(()=>{
+    const b=officeAPI.getConfig().bots.find(x=>x.id==='socialmedia');
+    if(!b) return false;
+    const blob=JSON.stringify(b);
+    const low=blob.toLowerCase();
+    return b.bio==="Runs the studio's social media accounts." && !['youtube','tiktok','instagram','facebook','twitter','http://','https://'].some(w=>low.includes(w));
+  }));
+  expect('side ventures order puts private desks after TIO and before Joe', await page.evaluate(()=>{
+    const v=officeAPI.getConfig().bots.filter(b=>b.department==='ventures').map(b=>b.id);
+    const i=id=>v.indexOf(id);
+    return i('tradingintel')>=0 && i('chartcoach')===i('tradingintel')+1 && i('clippergrok')===i('chartcoach')+1 && i('sidehustlegrok')===i('clippergrok')+1 && i('joe')===i('sidehustlegrok')+1;
+  }));
+  expect('social media sits in Marketing after Content Strategist', await page.evaluate(()=>{
+    const m=officeAPI.getConfig().bots.filter(b=>b.department==='marketing').map(b=>b.id);
+    return m.indexOf('content')>=0 && m.indexOf('socialmedia')===m.indexOf('content')+1 && m.includes('audience');
   }));
 
   const chain = await page.evaluate(()=>officeAPI.chainOf('content').map(b=>b.employeeNo?b.name+' '+b.employeeNo:b.name).join(' → '));
@@ -281,7 +323,7 @@ function expect(name, cond, extra){
     };
   });
   console.log('v5 migration', JSON.stringify(mig));
-  expect('v9.6 migration version (from v4)', mig.version===9.6, mig.version);
+  expect('v9.7 migration version (from v4)', mig.version===9.7, mig.version);
   expect('v6 adds Corey', await v4page.evaluate(()=>{const c=officeAPI.getConfig(); const b=c.bots.find(x=>x.id==='corey'); return !!(b&&b.employeeNo==='019'&&b.reportsTo==='jamel'&&b.department==='exec');}));
   expect('v5 adds studio + heads', mig.studio && mig.heads);
   expect('v5 renames legal/finance', mig.legalName==='Legal & Rights' && mig.financeName==='Finance & Budget', mig.legalName+' / '+mig.financeName);
@@ -382,7 +424,7 @@ function expect(name, cond, extra){
         keep:c.mailbox.read['real|keep-me']===true,
         note:(c.mailbox.thread['m|analyst|1|approval']||[]).map(e=>e.action+':'+e.text).join(),repo:c.settings.issueRepo,mbv:c.mailbox.v,every:c.settings.realMailEveryMs,ghevery:c.settings.githubEveryMs,report:c.settings.reportLabel};});
     console.log('v7 migration', JSON.stringify(r));
-    expect('v6->v9.6 version (live and saved)', r.version===9.6 && r.savedVersion===9.6, r.version);
+    expect('v6->v9.7 version (live and saved)', r.version===9.7 && r.savedVersion===9.7, r.version);
     expect('v6->v7 fills teammate ids, keeps user-set one', r.ted==='7ef64372-2ef1-4eb8-b3ac-9f90383f9cc1' && r.corey==='USER-SET-KEEP' && !r.jamel);
     expect('v9.4 drops seeded memo state, keeps real keys', r.keep===true && r.read==null && r.arch==null && r.flag==null && r.mbv===7, JSON.stringify(r));
     expect('v9.4 drops seeded memo thread notes', !r.note, r.note);
@@ -951,7 +993,7 @@ function expect(name, cond, extra){
     await xp.addInitScript(cfg=>{if(!localStorage.getItem('__seeded')){localStorage.setItem('__seeded','1');localStorage.setItem('dreamland-virtual-office:v2',JSON.stringify(cfg));}},v8);
     await xp.goto(fileUrl); await xp.waitForTimeout(1000);
     const vr=await xp.evaluate(()=>{const c=officeAPI.getConfig();const saved=JSON.parse(localStorage.getItem('dreamland-virtual-office:v2'));return {v:c.version,sv:saved.version};});
-    expect('v8->v9.6 version (live and saved)', vr.v===9.6&&vr.sv===9.6, JSON.stringify(vr));
+    expect('v8->v9.7 version (live and saved)', vr.v===9.7&&vr.sv===9.7, JSON.stringify(vr));
     await xctx.close();
   }
 
@@ -968,7 +1010,7 @@ function expect(name, cond, extra){
       return {v:c.version,sv:saved.version,
         tsc:b.traderscout&&[b.traderscout.teammateId,b.traderscout.department,b.traderscout.reportsTo],
         stl:b.strategylab&&[b.strategylab.teammateId,b.strategylab.department,b.strategylab.reportsTo]};});
-    expect('v9->v9.6 version (live and saved)', yr.v===9.6&&yr.sv===9.6, JSON.stringify(yr));
+    expect('v9->v9.7 version (live and saved)', yr.v===9.7&&yr.sv===9.7, JSON.stringify(yr));
     expect('v9->v9.3 adds TSC and STL', Array.isArray(yr.tsc)&&yr.tsc[0]==='6e6760de-d032-4c97-a144-75d1e0ca370e'&&yr.tsc[1]==='ventures'&&yr.tsc[2]==='jamel'&&Array.isArray(yr.stl)&&yr.stl[0]==='7ea45570-c8a4-4242-8cbc-424a6c82154c'&&yr.stl[1]==='ventures'&&yr.stl[2]==='jamel', JSON.stringify(yr));
     await yctx.close();
   }
@@ -1010,7 +1052,7 @@ function expect(name, cond, extra){
         boxSeeded:officeAPI.mailbox().filter(m=>String(m.id).startsWith('m|')||(m.type==='problem'&&!m.real)).map(m=>m.id)
       };
     });
-    expect('v9.3->v9.6 version (live and saved)', zr.v===9.6&&zr.sv===9.6, JSON.stringify(zr));
+    expect('v9.3->v9.7 version (live and saved)', zr.v===9.7&&zr.sv===9.7, JSON.stringify(zr));
     expect('v9.4 removes synthetic problem/blocker state, keeps real and chat', zr.seededLeft.length===0 && zr.keepReal && zr.keepLiveRead && zr.keepChat && zr.liveIds.join()==='live|ted|1|report' && zr.boxSeeded.length===0, JSON.stringify(zr));
     await zctx.close();
   }
@@ -1036,7 +1078,7 @@ function expect(name, cond, extra){
         scout:b.aiscout&&[b.aiscout.teammateId,b.aiscout.department,b.aiscout.reportsTo,b.aiscout.employeeNo],
         eng:b.autoeng&&[b.autoeng.teammateId,b.autoeng.department,b.autoeng.reportsTo,b.autoeng.employeeNo],
         boxSeeded:officeAPI.mailbox().filter(m=>String(m.id).startsWith('m|')).length};});
-    expect('v9.4->v9.6 version (live and saved)', rr.v===9.6&&rr.sv===9.6, JSON.stringify(rr));
+    expect('v9.4->v9.7 version (live and saved)', rr.v===9.7&&rr.sv===9.7, JSON.stringify(rr));
     expect('v9.4->v9.5 adds R&D zone after Legal', Array.isArray(rr.dept)&&rr.dept[0]==='Research & Development'&&rr.dept[1]==='Head of Research & Development'&&rr.afterLegal===true, JSON.stringify(rr));
     expect('v9.4->v9.5 adds 020-022', Array.isArray(rr.dir)&&rr.dir[0]==='793388b8-0ac1-4941-8203-1724745636ba'&&rr.dir[1]==='rnd'&&rr.dir[2]==='jamel'&&rr.dir[3]==='020'&&rr.dir[4]===true
       && Array.isArray(rr.scout)&&rr.scout[0]==='ef1d4dad-21e9-4de4-961d-294e0b653cde'&&rr.scout[1]==='rnd'&&rr.scout[2]==='rndir'&&rr.scout[3]==='021'
@@ -1068,10 +1110,41 @@ function expect(name, cond, extra){
     });
     const vi=tr.ventures;
     const placed=vi.indexOf('strategylab')>=0 && vi.indexOf('tradingintel')===vi.indexOf('strategylab')+1;
-    expect('v9.5->v9.6 version (live and saved)', tr.v===9.6&&tr.sv===9.6, JSON.stringify(tr));
+    expect('v9.5->v9.7 version (live and saved)', tr.v===9.7&&tr.sv===9.7, JSON.stringify(tr));
     expect('v9.5->v9.6 adds TIO in Side Ventures reporting to Day Trader Bot', Array.isArray(tr.tio)&&tr.tio[0]==='Trading Intelligence Officer'&&tr.tio[1]==='Trading Intelligence Officer'&&tr.tio[2]==='ventures'&&tr.tio[3]==='trader'&&tr.tio[4]==='c30fe57e-cace-445a-b1a4-3d02ce7e0088'&&tr.tio[5]===''&&tr.copies===1&&placed, JSON.stringify(tr));
     expect('v9.6 keeps mailbox free of seeded memos', tr.boxSeeded===0, tr.boxSeeded);
     await tctx.close();
+  }
+
+  // v9.6 -> v9.7 adds Chart Coach, Clipper Grok, Side Hustle Grok and Social Media in the same spots
+  {
+    const v96=JSON.parse(JSON.stringify(cfg0)); v96.version=9.6;
+    v96.bots=v96.bots.filter(b=>!['chartcoach','clippergrok','sidehustlegrok','socialmedia'].includes(b.id));
+    const nctx=await browser.newContext({viewport:{width:1200,height:800}});
+    const np=await nctx.newPage();
+    await np.addInitScript(cfg=>{if(!localStorage.getItem('__seeded')){localStorage.setItem('__seeded','1');localStorage.setItem('dreamland-virtual-office:v2',JSON.stringify(cfg));}},v96);
+    await np.goto(fileUrl); await np.waitForTimeout(1000);
+    const nr=await np.evaluate(()=>{
+      const c=officeAPI.getConfig();
+      const saved=JSON.parse(localStorage.getItem('dreamland-virtual-office:v2'));
+      const b=Object.fromEntries(c.bots.map(x=>[x.id,x]));
+      const ventures=c.bots.filter(x=>x.department==='ventures').map(x=>x.id);
+      const marketing=c.bots.filter(x=>x.department==='marketing').map(x=>x.id);
+      return {
+        v:c.version, sv:saved.version,
+        ids:[b.chartcoach&&b.chartcoach.teammateId,b.clippergrok&&b.clippergrok.teammateId,b.sidehustlegrok&&b.sidehustlegrok.teammateId,b.socialmedia&&b.socialmedia.teammateId],
+        ventures, marketing,
+        privateOk:['chartcoach','clippergrok','sidehustlegrok'].every(id=>b[id]&&b[id].privateDesk&&!(b[id].tasks||[]).length&&!(b[id].deliverables||[]).length&&!b[id].catchphrase),
+        boxSeeded:officeAPI.mailbox().filter(m=>String(m.id).startsWith('m|')).length
+      };
+    });
+    const v=nr.ventures, m=nr.marketing;
+    const placed=v.indexOf('tradingintel')>=0 && v.indexOf('chartcoach')===v.indexOf('tradingintel')+1 && v.indexOf('clippergrok')===v.indexOf('chartcoach')+1 && v.indexOf('sidehustlegrok')===v.indexOf('clippergrok')+1 && v.indexOf('joe')===v.indexOf('sidehustlegrok')+1;
+    const soc=m.indexOf('content')>=0 && m.indexOf('socialmedia')===m.indexOf('content')+1;
+    expect('v9.6->v9.7 version (live and saved)', nr.v===9.7&&nr.sv===9.7, JSON.stringify(nr));
+    expect('v9.6->v9.7 adds four desks in place', nr.ids.join()==='e58c358c-5ee2-4d3a-ab11-899a10efd254,a241ce7a-4341-4254-a990-a44ca3004dc4,8144fc37-f398-4a14-a46c-dacf08cb1231,d9b5014f-7e7e-44d2-b3d6-3f12545a6b7b' && placed && soc && nr.privateOk, JSON.stringify(nr));
+    expect('v9.7 keeps mailbox free of seeded memos', nr.boxSeeded===0, nr.boxSeeded);
+    await nctx.close();
   }
 
   // =====================================================================
